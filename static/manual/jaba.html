@@ -1,0 +1,704 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JABA - JMT manual</title><link rel="stylesheet" href="manual.css">
+<script>window.MathJax={tex:{tags:'ams'}}</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body>
+<header class="top"><a class="brand" href="/">Java Modelling Tools</a><a href="index.html">User manual</a><span class="sp"></span><a href="/documentation/">Documentation</a><a href="/papers/JMT_users_Manual.pdf">PDF</a></header>
+<div class="layout"><nav class="side"><h2>Contents</h2><ul><li><a href="index.html">Overview</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="jmva.html">JMVA</a></li><li><a href="jsimgraph.html">JSIMgraph</a></li><li><a href="jsimwiz.html">JSIMwiz</a></li><li><a href="jmch.html">JMCH</a></li><li class="cur"><a href="jaba.html">JABA</a><ul><li><a href="#overview-2">6.1 Overview</a></li><li><a href="#model-definition-1">6.2 Model definition</a></li><li><a href="#sec:jaba:Menu">6.3 Menu entries</a></li><li><a href="#examples-2">6.4 Examples</a></li></ul></li><li><a href="jwat.html">JWAT</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav><main><section id="jaba-asymptotic-bound-analysis" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> JABA (Asymptotic Bound Analysis)</h1>
+<p><span id="cha:jaba" label="cha:jaba"></span></p>
+<section id="overview-2" class="level2" data-number="6.1">
+<h2 data-number="6.1"><span class="header-section-number">6.1</span> Overview</h2>
+<p>Product-form queueing network models are used for modelling the performance of many type of systems, from large computing infrastructures to distributed applications. The complexity of modern systems makes the application of exact solution techniques, such as the convolution algorithm or the MVA, prohibitively expensive in terms of computational resource requirements. Also approximate solution techniques become less accurate or more expensive with the growing complexity of the models. The alternative is represented by <em>asymptotic</em> techniques that can efficiently determine asymptotic values for several performance indices such as throughput, response time and queue lengths. The asymptotic techniques are particularly useful in tuning studies where one needs to evaluate the performance gains of different tuning alternatives. The key to determine the asymptotic performances is the knowledge of the queueing center(s) with the highest utilization, i.e. the <em>bottleneck station(s)</em>. Multiclass models can exhibit multiple simultaneous bottlenecks depending of the population mix <span class="citation" data-cites="BaSer96">(Balbo and Serazzi 1996)</span><span class="citation" data-cites="BaSer97">(Balbo and Serazzi 1997)</span>. While identifying the bottleneck stations under a single-class workload is a well-established practice, no simple methodology for multiclass models has yet been found. JABA provides such a technique, called <em>Polyhedral Analysis</em> , using convex polytopes based approach presented in <span class="citation" data-cites="polytopes">(Casale and Serazzi 2004)</span>. An example of application of this technique to identify the bottlenecks in a two-class workload and of the enhancement of the performance of the system is provided in <span class="citation" data-cites="CS11">(Casale and Serazzi 2011)</span>.</p>
+<p>Among the non-bottleneck stations, we distinguish two different types: <em>dominated</em> and <em>masked-off</em> stations. This distinction is important since the <em>masked-off</em> stations, despite having lower utilization than the bottleneck center(s), may still exhibit the largest queue-length and hence the highest response times. <em>Dominated</em> stations, instead, typically play a marginal role in determining system performance, and have always the smallest utilization and queue-lengths.</p>
+<section id="starting-the-alphanumeric-jaba-solver" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1"><span class="header-section-number">6.1.1</span> Starting the alphanumeric JABA solver</h3>
+<p>Selecting <img src="images/JABAIcon.png" alt="image" /> button on the starting screen, <a href="#fig:jaba:Classes" data-reference-type="autoref" data-reference="fig:jaba:Classes">[fig:jaba:Classes]</a> the JABA window shows up.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_classes.png" id="fig:jaba:Classes" alt="Classes tab" />
+<figcaption aria-hidden="true">Classes tab</figcaption>
+</figure>
+</div>
+<p>Three main areas are shown:</p>
+<div class="description*">
+<p>it is organized into three groups of functions. To use a menu, click on the menu heading and choose the appropriate option. For the description of menu entries, see <a href="#sec:jaba:Menu" data-reference-type="autoref" data-reference="sec:jaba:Menu">[sec:jaba:Menu]</a></p>
+<p>contains some buttons to speed up access to JABA functions (e.g. New model, Open, Save…See <a href="#sec:jaba:Menu" data-reference-type="autoref" data-reference="sec:jaba:Menu">[sec:jaba:Menu]</a> for details). If you move the mouse pointer over a button a tooltip will be shown up.</p>
+<p>this is the core of the window. All JABA parameters are grouped in different tabs. You can modify only a subset of them by selecting the proper tab, as will be shown later.</p>
+</div>
+</section>
+</section>
+<section id="model-definition-1" class="level2" data-number="6.2">
+<h2 data-number="6.2"><span class="header-section-number">6.2</span> Model definition</h2>
+<p>Models with two or three customer classes provide estimates of wich stations are potential bottleneck. For a brief description of basic terminology please refer to <a href="glossary.html#cha:glossary" data-reference-type="autoref" data-reference="cha:glossary">[cha:glossary]</a>.</p>
+<p>The workload is characterized for each station by the service demands of every customer class. Al least JABA works with 2 classes of custumers therefore a matrix of service demands is required <span class="citation" data-cites="Lazowska">(Lazowska et al. 1984)</span>.</p>
+<section id="defining-a-new-model-1" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1"><span class="header-section-number">6.2.1</span> Defining a new model</h3>
+<p>To define a new model select toolbar button <img src="images/jaba_new.png" alt="image" /> or the <em>New</em> command from <em>File</em> menu. The following parameters must be defined:</p>
+<div class="enumerate*">
+<p><code>Classes</code></p>
+<p><code>Stations</code> (service centers)</p>
+<p><code>Service demands</code> (or Service Times and Visits)</p>
+<p>Optional short <code>Comment</code></p>
+</div>
+<p>The execution of JABA produces the following graphs:</p>
+<div class="itemize*">
+<p>Saturation Sector - graphics</p>
+<p>Convex Hull - graphics</p>
+<p>Utilization - graphics</p>
+</div>
+<p>and a textual report concerning the coordinates of the saturation sectors:</p>
+<div class="itemize*">
+<p>Saturation Sectors - text</p>
+</div>
+<section id="input-tabs-1" class="level4" data-number="6.2.1.1">
+<h4 data-number="6.2.1.1"><span class="header-section-number">6.2.1.1</span> Input tabs</h4>
+<p>As shown in <a href="#fig:jaba:Classes" data-reference-type="autoref" data-reference="fig:jaba:Classes">[fig:jaba:Classes]</a>, the parameters that must be entered in order to define a new model are divided in four tabs: <code>Classes</code>, <code>Stations</code>, <code>Service Demands</code> and <code>Comment</code>.</p>
+<p>The number of tabs become five, if you click <em>Service Times and Visits</em> button in <code>Service Demands Tab</code>. As will be discussed in <a href="#sec:jaba:ServiceDemand" data-reference-type="autoref" data-reference="sec:jaba:ServiceDemand">[sec:jaba:ServiceDemand]</a>, the <code>Service Demands Tab</code> will be hidden and it will appear <code>Service Times Tab</code> and <code>Visit Tab</code>. You can navigate across tabs:</p>
+<div class="itemize*">
+<p>using sequential wizard buttons, if enabled, at the bottom of the window (<a href="#fig:jaba:Wizardbuttons" data-reference-type="autoref" data-reference="fig:jaba:Wizardbuttons">[fig:jaba:Wizardbuttons]</a>)</p>
+<p>using sequential buttons located in menu</p>
+<p>using the tab selector, clicking on the corresponding tab (<a href="#fig:jaba:Tabselector" data-reference-type="autoref" data-reference="fig:jaba:Tabselector">[fig:jaba:Tabselector]</a>)</p>
+</div>
+<div class="center">
+<figure>
+<img src="images/jaba_wizBut.png" id="fig:jaba:Wizardbuttons" alt="Wizard buttons" />
+<figcaption aria-hidden="true">Wizard buttons</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jaba_tabSel.png" id="fig:jaba:Tabselector" alt="Tab selector" />
+<figcaption aria-hidden="true">Tab selector</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="classes-tab-1" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2"><span class="header-section-number">6.2.2</span> Classes Tab</h3>
+<p>A screenshot of this tab can be seen in <a href="#fig:jaba:Classes" data-reference-type="autoref" data-reference="fig:jaba:Classes">[fig:jaba:Classes]</a>. This tab allows to set the number of customer classes. It is possible to define only two or three classes.</p>
+<p>The number of classes in the model can be specified in the corresponding input area, shown in <a href="#fig:jaba:ClassNum" data-reference-type="autoref" data-reference="fig:jaba:ClassNum">[fig:jaba:ClassNum]</a> and can be modified using the keyboard or the spin controls.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_classNum.png" id="fig:jaba:ClassNum" alt="Number of classes" />
+<figcaption aria-hidden="true">Number of classes</figcaption>
+</figure>
+</div>
+<p>Using the delete button <img src="images/jaba_x.png" alt="image" /> associated to a specific class, a class can be removed provided that there will be at least one class after the deletion. Similar result may be obtained using spin controls, decreasing classes number; in this case last inserted class will be removed.</p>
+<p>Default class names are <em>Class1</em>, <em>Class2</em>, … <em>ClassN</em>. The model can be personalized by changing these names.</p>
+</section>
+<section id="stations-tab-1" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3"><span class="header-section-number">6.2.3</span> Stations Tab</h3>
+<p>The number of stations of the model can be specified in the corresponding input area (<a href="#fig:jaba:stationNum" data-reference-type="autoref" data-reference="fig:jaba:stationNum">[fig:jaba:stationNum]</a>) and can be modified using the keyboard or the spin controls.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_stationNum.png" id="fig:jaba:stationNum" alt="Number of stations" />
+<figcaption aria-hidden="true">Number of stations</figcaption>
+</figure>
+</div>
+<p>Using the delete button <img src="images/jaba_x.png" alt="image" /> associated to a specific station, a station can be removed provided that there will be at least one station after the deletion. Similar result may be obtained decreasing the number of stations using spin controls; in this case the last inserted station will be removed.</p>
+<p>Default station names are <em>Station1</em>, <em>Station2</em>, … <em>StationN</em>. In order to personalize your model, you can change and give names other than default ones.</p>
+<p>In <a href="#fig:jaba:stations" data-reference-type="autoref" data-reference="fig:jaba:stations">[fig:jaba:stations]</a> there is only one station with default name <em>Station4</em> and there are three stations with personalized names: <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_4stations.png" id="fig:jaba:stations" alt="Defining the stations name" />
+<figcaption aria-hidden="true">Defining the stations name</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec:jaba:ServiceDemand" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4"><span class="header-section-number">6.2.4</span> Service Demands, Service Times and Visits Tabs</h3>
+<p>Service Demands can be defined in two ways:</p>
+<div class="itemize*">
+<p>directly, by entering Service Demands (<span class="math inline">\(D_{kc}\)</span>)</p>
+<p>indirectly, by entering Service Times (<span class="math inline">\(S_{kc}\)</span>) and Visits (<span class="math inline">\(V_{kc}\)</span>)</p>
+</div>
+<p>Service demand <span class="math inline">\(D_{kc}\)</span> is the total service requirement, that is the average amount of time that a customer of class <span class="math inline">\(c\)</span> spends in service at station <span class="math inline">\(k\)</span> during a complete interaction with the system, i.e. a complete execution. Service time <span class="math inline">\(S_{kc}\)</span> is the average time spent by a customer of class <span class="math inline">\(c\)</span> at station <span class="math inline">\(k\)</span> for a single visit at that station while <span class="math inline">\(V_{kc}\)</span> is the average number of visits at that resource for each interaction with the system.</p>
+<p>Remember that <span class="math inline">\(D_{kc} = V_{kc} * S_{kc}\)</span> so it is simple to compute the service demands matrix starting from service times and visits matrices. Inverse calculation is performed with the following algorithm: <span class="math display">\[V_{kj} = \left\{
+\begin{array}{ccl} 1 &amp; \textrm{if} &amp; D_{kc} &gt; 0 \\
+0 &amp; \textrm{if} &amp; D_{kc} = 0 \end{array}\right.\]</span> <span class="math display">\[S_{kc} = \left\{ \begin{array}{ccl} D_{kc} &amp; \textrm{if} &amp; D_{kc}
+&gt; 0 \\ 0 &amp; \textrm{if} &amp; D_{kc} = 0 \end{array}\right.\]</span></p>
+<section id="service-demands-tab-1" class="level4" data-number="6.2.4.1">
+<h4 data-number="6.2.4.1"><span class="header-section-number">6.2.4.1</span> Service Demands Tab</h4>
+<p>In this tab you can insert directly Service Demands <span class="math inline">\(D_{kc}\)</span> for each pair {station <span class="math inline">\(k\)</span>-class <span class="math inline">\(c\)</span>} in the model. <a href="#fig:jaba:ServiceDemandsTab" data-reference-type="autoref" data-reference="fig:jaba:ServiceDemandsTab">[fig:jaba:ServiceDemandsTab]</a> shown a reference screenshot can be seen: notice that a value for every <span class="math inline">\(D_{kc}\)</span> element of the <span class="math inline">\(D\)</span>-matrix has already been specified because the default value assigned to newly created stations is zero.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_serviceDemands.png" id="fig:jaba:ServiceDemandsTab" alt="The Service Demands Tab" />
+<figcaption aria-hidden="true">The Service Demands Tab</figcaption>
+</figure>
+</div>
+<p>In <a href="#fig:jaba:ServiceDemandsTab" data-reference-type="autoref" data-reference="fig:jaba:ServiceDemandsTab">[fig:jaba:ServiceDemandsTab]</a>, each job of <em>Class1</em> requires an average service demand time of 6 sec to <em>CPU</em>, 16.53 sec to <em>Disk1</em>, 8 sec to <em>Disk2</em> and 9.75 sec to <em>Station4</em>.<br />
+</p>
+</section>
+<section id="service-times-and-visits-tabs-1" class="level4" data-number="6.2.4.2">
+<h4 data-number="6.2.4.2"><span class="header-section-number">6.2.4.2</span> Service Times and Visits Tabs</h4>
+<p>In the former tab you can insert the Service Times <span class="math inline">\(S_{kc}\)</span> for each pair {station <span class="math inline">\(k\)</span>-class <span class="math inline">\(c\)</span>} in the model, in the latter you can enter the visits number <span class="math inline">\(V_{kc}\)</span> (See <a href="#fig:jaba:visits" data-reference-type="autoref" data-reference="fig:jaba:visits">[fig:jaba:visits]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jaba_visits.png" id="fig:jaba:visits" alt="Visits Tab" />
+<figcaption aria-hidden="true">Visits Tab</figcaption>
+</figure>
+</div>
+<p>The layout of these tabs is similar to the one of the <code>Service Demand Tab</code> described in the previous paragraph. The default value for each element of the Service Times (<span class="math inline">\(S\)</span>) matrix is zero, while it’s one for Visits’ matrix elements.</p>
+</section>
+</section>
+<section id="comment-tab-1" class="level3" data-number="6.2.5">
+<h3 data-number="6.2.5"><span class="header-section-number">6.2.5</span> Comment Tab</h3>
+<p>In this Tab, a short - optional - comment about the model can be inserted; it will be saved with the other model parameters.</p>
+</section>
+<section id="sec:jaba:saturationSectorGraphic" class="level3" data-number="6.2.6">
+<h3 data-number="6.2.6"><span class="header-section-number">6.2.6</span> Saturation Sector - Graph</h3>
+<p>Using the <code>Solve</code> command the Saturation Sector graph appears.</p>
+<section id="subsec:saturation+two-class+workload" class="level4" data-number="6.2.6.1">
+<h4 data-number="6.2.6.1"><span class="header-section-number">6.2.6.1</span> Two-class workload</h4>
+<p>The population of the system (i.e., the number of customers of the different classes in execution) is defined with the vector <strong>N</strong>=(<span class="math inline">\(N_1 , N_2\)</span>) where <span class="math inline">\(N_1\)</span> is the number of customers belonging to class1 and <span class="math inline">\(N_2\)</span> is the number of customers of class2. We define the <em>population mix</em> corresponding to the population <strong>N</strong> as the vector <span class="math inline">\(\mbox{\boldmath$\beta$} = \lbrace \beta_1 , \beta_2 \rbrace\)</span> whose components are all non-negative and are given by <span class="math display">\[\beta_r \; = \frac{N_r}{N} \;\;\;\;\; \sum_r {\beta_r} \; = 1\]</span></p>
+<p>We study the asymptotic behavior of a system under a particular type of population growth that consists of letting the total number of customers N in the system to grow to infinity keeping constant the population mix <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> and that we call proportional population growth. In multiclass queueing networks the ratio between the (global) utilizations of two arbitrary service stations is not constant, but depends on the population mix. Thus, in general, different population mixes can yield different bottlenecks. Under this assumption of population growth, we define as <em>system bottlenecks</em> the stations for which the following expression holds: <span class="math display">\[\label{eq:system+bottleneck}
+\lim_{N \to \infty} U_i ({\bf{N}}) = \lim_{N \to \infty} \sum_r {U_{ir}({\bf{N}})} = 1.\]</span> These stations will be referred also as <em>saturating stations</em>. In general, different values of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> may yield different sets of system bottlenecks. Special types of system bottlenecks are the <em>natural bottlenecks</em> . The class-r natural bottleneck is the station that saturates when the workload consists only of class-r customers (<span class="math inline">\(\beta_r = 1\)</span>) and the number of customers grows to infinity.<br />
+In the more general case in which different classes have distinct natural bottlenecks, proportional population growths corresponding to different population mixes may identify different sets of bottleneck stations. This means that, keeping the total population N of the system constant (and large) and varying the population mix, we may observe the <em>bottleneck migration</em> phenomenon. In this situation, it is possible to find a set of mixes, represented as an interval [<span class="math inline">\(\beta&#39;_1 , \beta&#39;&#39;_1\)</span>], where multiple stations are bottlenecks, i.e., saturate concurrently. We define this interval as <em>saturation sector</em> and its edges correspond to <em>switching points</em> where stations may change their bottleneck/non-bottleneck status. Depending on the values of the service demands a system may have one or more saturation sectors.</p>
+<p>JABA represents the saturation sectors and the switching points through a two-dimensional graph, see e.g. <a href="#fig:jaba:saturationSector" data-reference-type="autoref" data-reference="fig:jaba:saturationSector">[fig:jaba:saturationSector]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_saturationSector.png" id="fig:jaba:saturationSector" alt="Saturation Sector graph. The labels refer to the stations that saturate in the corresponding interval." />
+<figcaption aria-hidden="true">Saturation Sector graph. The labels refer to the stations that saturate in the corresponding interval.</figcaption>
+</figure>
+</div>
+<p>In the example of Fig.<a href="#fig:jaba:saturationSector" data-reference-type="ref" data-reference="fig:jaba:saturationSector">6.9</a> we may observe that <em>Disk1</em> is a bottleneck for the mixes population from <span class="math inline">\(\beta&#39;_1 = 0.242\)</span> to <span class="math inline">\(\beta&#39;&#39;_1=1\)</span>. The station <em>Disk2</em> is a bottleneck for the mixes population from <span class="math inline">\(\beta&#39;_1 = 0\)</span> to <span class="math inline">\(\beta&#39;&#39;_1=0.501\)</span>. The switching points are (0.242, 0.758) and (0.501, 0.499). The blue sector represents the mixes where two stations are bottlenecks concurrently. Green sectors represent the mixes where only one station saturates. In the case where more than two stations saturate concurrently, red color will be used.</p>
+</section>
+<section id="three-class-workload" class="level4" data-number="6.2.6.2">
+<h4 data-number="6.2.6.2"><span class="header-section-number">6.2.6.2</span> Three-class workload</h4>
+<p>Sometimes a two-class model does not describe properly the workload you want to study, because more than two clusters of customers can be identified. In this case JABA allows you to define a three-class model to fit better the behavior of the customers of the system. Exactly for the two-class, also for the three-class model the stations for which holds <a href="#eq:system+bottleneck" data-reference-type="autoref" data-reference="eq:system+bottleneck">[eq:system+bottleneck]</a> are called <em>system bottlenecks</em> and will be referred also as <em>saturating stations</em>. In this context <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> is a three-dimensional vector and different values of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> may lead to different sets of <em>system bottlenecks</em>. JABA uses a triangle to show for each value of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> which stations will be bottlenecks. The vertices of this triangle represent the values [1,0,0], [0,1,0] and [0,0,1] of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span>. The inside of this triangle will be divided into sub-areas and each area represents a population mix range where one, two or more stations are bottleneck at the same time. It is clearly understandable that in this situation there are no no more <em>switching points</em> (such as in the two-class model) but instead <em>switching segments</em> . In the example of <a href="#fig:jaba:saturationSector3Class" data-reference-type="autoref" data-reference="fig:jaba:saturationSector3Class">[fig:jaba:saturationSector3Class]</a> we can observe a big area,on the top of the triangle, that rapresents the range of mix population where only <em>Station4</em> is a bottleneck. In the center of the triangle there is a little red area that represent the range of mix population where <em>Disk1</em>, <em>Disk2</em> and <em>Station4</em> are all bottleneck. The color of a sub-area has the following meaning:</p>
+<div class="itemize*">
+<p>just one station is bottleneck for the values of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> identified by a <em>yellow</em> area.</p>
+<p>two stations are bottleneck for the values of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> identified by a <em>brown</em> area.</p>
+<p>more than two stations are bottleneck for the values of <span class="math inline">\(\mbox{\boldmath$\beta$}\)</span> identified by a <em>red</em> area.</p>
+</div>
+<p>This graph is useful for understanding when stations became bottlenecks; sometimes is not simple to get the exact values of the <em>switching segment</em>, in order to obtain them select the “Saturation Sector - Text” tab <a href="#sec:jaba:saturationSectorText" data-reference-type="autoref" data-reference="sec:jaba:saturationSectorText">[sec:jaba:saturationSectorText]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_saturationSector3Class.png" id="fig:jaba:saturationSector3Class" alt="Saturation Sector graph" />
+<figcaption aria-hidden="true">Saturation Sector graph</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec:jaba:convexHullGraphic" class="level3" data-number="6.2.7">
+<h3 data-number="6.2.7"><span class="header-section-number">6.2.7</span> Convex Hull - Graph</h3>
+<p>Using the <code>Solve</code> command and selecting the “Convex Hull - Graph” tab the Convex Hull graph will be shown.</p>
+<p>The Convex Hull graph implements the <em>polyhedral analysis</em> technique, a technique, based on the theory of convex polyhedra, for identifying the bottlenecks of multi-class queueing networks with constant-rate servers.</p>
+<section id="polyhedral-technique" class="level4" data-number="6.2.7.1">
+<h4 data-number="6.2.7.1"><span class="header-section-number">6.2.7.1</span> Polyhedral technique</h4>
+<p>Let <span class="math inline">\({\bf{R}}=\lbrace 1, 2,\dots, r\rbrace\)</span> be the set of customer classes indices and <span class="math inline">\({\bf{M}}=\lbrace 1, 2,\dots, m\rbrace\)</span> the set of station indices. The average service demand required by class-r customers on station i will be indicated with <span class="math inline">\(D_{i,r}\)</span>. The following matrix describes compactly the system <span class="math display">\[{\bf{D}} =
+\left[ {\begin{array}{cccc}
+ D_{1,1} &amp; D_{1,2} &amp; \cdots &amp; D_{1,r} \\
+ D_{2,1} &amp; D_{2,2} &amp; \cdots &amp; D_{2,r}  \\
+ \vdots  &amp; \vdots  &amp; \ddots &amp; \vdots  \\
+ D_{m,1} &amp; D_{m,2} &amp; \cdots &amp; D_{m,r}  \\
+ \end{array} } \right]\]</span> This technique introduces a taxonomy of stations. <em>Potential bottleneck</em> set <span class="math inline">\(\mbox{\boldmath$\Phi$}\)</span> is the set of stations that can become bottlenecks for some feasible population of the system. The stations that cannot become bottlenecks for any feasible population are grouped in the set of non-bottleneck stations <span class="math inline">\(\mbox{\boldmath$\Psi$} = {\bf{M}} \setminus \mbox{\boldmath$\Phi$}\)</span>. Among these it is possible to distinguish two kinds of stations: a station <span class="math inline">\(j \in \mbox{\boldmath$\Psi$}\)</span> is said to be <em>dominated</em> by <span class="math inline">\(i \in {\bf{M}}\)</span> iff <span class="math inline">\(D_{jr} &lt; D_{ir}, \forall r \in {\bf{R}}\)</span> and all non-dominated stations <span class="math inline">\(k \in \mbox{\boldmath$\Psi$}\)</span> are called <em>masked-off</em> stations. It is known <span class="citation" data-cites="polytopes">(Casale and Serazzi 2004)</span> that all potential bottlenecks lie on the boundary of the <em>characteristic polytope</em> of the system . Viewing the matrix <span class="math inline">\(\bf{D}\)</span> as a set of <span class="math inline">\(m\)</span> points in a r-dimensional space, the <em>characteristic polytope</em> of a system is the convex-hull of the set of points <span class="math inline">\({\bf{D}} \cup proj({\bf{D}})\)</span>, where <span class="math inline">\(proj({\bf{D}})\)</span> is the set of all vectors derived by a by setting to zero <span class="math inline">\(k\)</span> of its components, for all possible <span class="math inline">\(k = 1, \dots, r\)</span> and for all possible positions.</p>
+<p>JABA shows which stations of a system may saturate building the <em>characteristic polytope</em>.</p>
+</section>
+<section id="two-class-workload" class="level4" data-number="6.2.7.2">
+<h4 data-number="6.2.7.2"><span class="header-section-number">6.2.7.2</span> Two-class workload</h4>
+<p>In two-class models each station corresponds to a point on a graph whose co-ordinates are represented by the service demand of the two customer classes. For example, a station with service demands 10 sec for class 1 and 15 sec for class 2 is represented as a point with coordinates (10,15).</p>
+<div class="center">
+<figure>
+<img src="images/jaba_convexHull.png" id="fig:jaba:convexHull" alt="Convex Hull graph" />
+<figcaption aria-hidden="true">Convex Hull graph</figcaption>
+</figure>
+</div>
+<p>In the example of <a href="#fig:jaba:convexHull" data-reference-type="autoref" data-reference="fig:jaba:convexHull">[fig:jaba:convexHull]</a>, we can see that <em>Disk1</em> and <em>Disk2</em> (depicted in red) lie on the boundary of the convex hull, thus are potential bottlenecks. <em>CPU</em> (green) is instead a <em>dominated</em> non-bottleneck station, since it is dominated by <em>Station4</em> and <em>Disk1</em>. <em>Station4</em> (blue) is also in the interior of the convex hull, but it is not <em>dominated</em>, so it is a <em>masked-off</em> station.</p>
+<p>In order to gain exact information about the coordinates of a point it is sufficient to move the mouse on it and additional information will appear after the station name. Clicking (left button) on the line that it connects two bottleneck stations you can obtain information about the saturation sector such as the interval of mix population that make possible the bottleneck and also the throughput of the two classes.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_convexHullSaturationSector.png" id="fig:jaba:convexHullSaturationSector" alt="Convex Hull graph while saturation sector is selected" />
+<figcaption aria-hidden="true">Convex Hull graph while saturation sector is selected</figcaption>
+</figure>
+</div>
+<p><span id="sec:jaba:convexHullDrag" label="sec:jaba:convexHullDrag"></span> Now suppose that we have to analyze the upgrade of the station <em>Station4</em>, the new <em>Station4</em> will have half demand for both the customer’s classes compared to the old one. In order to do this we can change the value in the demand’s table of JABA or click on the point (left button) and drag it in the new position. While dragging the point temporary co-ordinates are shown and when the point is released all data are update and a new graph is painted. As showed in the <a href="#fig:jaba:convexHullaCrowded" data-reference-type="autoref" data-reference="fig:jaba:convexHullaCrowded">[fig:jaba:convexHullaCrowded]</a>, it is possible that a area of the graph could be crowded of points and it is difficult to read the name of the station; at first we can try to change the zoom, we can therefore zooming in or out with a right-click on the graph.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_convexHullCrowded.png" id="fig:jaba:convexHullaCrowded" alt="Convex Hull graph with a crowded area" />
+<figcaption aria-hidden="true">Convex Hull graph with a crowded area</figcaption>
+</figure>
+</div>
+<p>If the zooming is no enough we can try filtering the zone and freeing only some points. In order to filter the area is enough to select it keeping the mouse’s left button pressed. The background of the selected area will become light-blue and the labels of points will disappear. Now we try to reduce the filtered area adding some free area; to do that we select the area that we wish to free keeping the mouse’s right button pressed. In the following example we have set the tallest point free. Only the name of the station that is in the free area is showed.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_convexHullFree.png" id="fig:jaba:convexHullaFree" alt="Convex Hull graph with a filtered area" />
+<figcaption aria-hidden="true">Convex Hull graph with a filtered area</figcaption>
+</figure>
+</div>
+</section>
+<section id="three-class-workload-1" class="level4" data-number="6.2.7.3">
+<h4 data-number="6.2.7.3"><span class="header-section-number">6.2.7.3</span> Three-class workload</h4>
+<p>If you define a three-class model the convex-hull is a 3d object (<a href="#fig:jaba:convexHull3d" data-reference-type="autoref" data-reference="fig:jaba:convexHull3d">[fig:jaba:convexHull3d]</a>), dragging this three-dimensional object JABA allows you to rotate it showing its different faces. Beside the graph JABA will show a set of options that allow you to</p>
+<div class="itemize*">
+<p>set the render mode (solid, wireframe, points)</p>
+<p>hide or show the names of the stations</p>
+<p>hide or show the non-bottleneck stations</p>
+<p>select a station</p>
+</div>
+<div class="center">
+<figure>
+<img src="images/jaba_convexHull3d.png" id="fig:jaba:convexHull3d" alt="Convex Hull graph with a 3 class workload" />
+<figcaption aria-hidden="true">Convex Hull graph with a 3 class workload</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="utilization---graph" class="level3" data-number="6.2.8">
+<h3 data-number="6.2.8"><span class="header-section-number">6.2.8</span> Utilization - Graph</h3>
+<p>If you are working on a two-class model using the <code>Solve</code> command and selecting the “Utilization - Graph” tab the Utilization graph will be shown. Using a graphical method JABA shows you the behavior of the utilization of the stations varying the population mix of the system.</p>
+<section id="graphical-method" class="level4" data-number="6.2.8.1">
+<h4 data-number="6.2.8.1"><span class="header-section-number">6.2.8.1</span> Graphical method</h4>
+<p>This method takes as input the description of the system and produces a graph showing the behavior of the utilization for every stations.</p>
+<p>Considering a system with two class of customers and <span class="math inline">\(m\)</span> stations the following matrix describes compactly the system <span class="math display">\[{\bf{D}} =
+\left[ {\begin{array}{cc}
+ D_{1,1} &amp; D_{1,2} \\
+ \cdots &amp; \cdots  \\
+ D_{m,1} &amp; D_{m,2} \\
+ \end{array} } \right]\]</span></p>
+<p>Where <span class="math inline">\(D_{i,j}\)</span> is the average service demand required by class-j customers on station <span class="math inline">\(i\)</span>.</p>
+<p>In order to explain this method we will use a running example with the matrix <span class="math display">\[{\bf{D}} =
+\left[ {\begin{array}{cc}
+ 9 &amp; 8 \\
+ 16.530 &amp; 13.180 \\
+ 8 &amp; 20 \\
+ 9.750 &amp; 14.620 \\
+ \end{array} } \right]\]</span></p>
+<p>The output of the method will be a graph of <span class="math inline">\(m\)</span> functions. Every function is related with a station, it shows the value of the utilization of the related station for every possible population mix of customers. In order to plot the functions will be used a Cartesian-plane, on the abscissas the percentage of class-1 customers and on the ordinates the utilization <a href="#fig:jaba:cartesianPlaneUtilization" data-reference-type="autoref" data-reference="fig:jaba:cartesianPlaneUtilization">[fig:jaba:cartesianPlaneUtilization]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_cartesianPlaneUtilization.png" id="fig:jaba:cartesianPlaneUtilization" alt="The Cartesian plane used to plot the Utilization-Graph." />
+<figcaption aria-hidden="true">The Cartesian plane used to plot the Utilization-Graph.</figcaption>
+</figure>
+</div>
+<p>The following proposition describes the behavior of the utilization function and it is very useful for our goal.<br />
+<em><strong>Proposition 1:</strong></em> the utilization of every stations is a <em>polygonal chain</em> and slope changes may occur only when the abscissa is equal to the first component of a <em>switching-points</em> (the output of <em>Saturation Sector Graph</em>).</p>
+<p>In order to highlight this behavior we divide the abscissa-axis into segments using the <em>switching-points</em>, from now on we will indicate with <span class="math inline">\({\bf{S}} = \lbrace 1, \dots, s \rbrace\)</span> the set of this segments. In <a href="#fig:jaba:abscissaDivisionUtilization" data-reference-type="autoref" data-reference="fig:jaba:abscissaDivisionUtilization">[fig:jaba:abscissaDivisionUtilization]</a> it is shown this division for our running example.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_abscissaDivisionUtilization.png" id="fig:jaba:abscissaDivisionUtilization" alt="Division of the abscissa-axis of the Utilization-Graph." />
+<figcaption aria-hidden="true">Division of the abscissa-axis of the Utilization-Graph.</figcaption>
+</figure>
+</div>
+<p>Thanks to <em>Proposition 1</em> all we need is</p>
+<div class="itemize*">
+<p>for every segment <span class="math inline">\(s\)</span> in <span class="math inline">\({\bf{S}}\)</span> the slope of the utilization of every station <span class="math inline">\(i\)</span>, indicated as <span class="math inline">\(slope_{s,i}\)</span></p>
+<p>for every station <span class="math inline">\(i\)</span> the value of the utilization when the abscissa is equal to zero, indicated as <span class="math inline">\(U_i(0)\)</span></p>
+</div>
+<p>Indicating with <span class="math inline">\(b_s\)</span> the station that saturates in the segment <span class="math inline">\(s \in S\)</span> <a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>, the following formulas give us these information <span class="math display">\[\label{eq:slop+equation}
+    slope_{s,i} = 
+    \begin{cases}
+        0  &amp; \mbox{if s is a saturation sector}\\
+        \frac{D_{i,1}}{D_{b_s,1}} - \frac{D_{i,2}}{D_{b_s,2}} &amp; \mbox{otherwise}
+    \end{cases}\]</span></p>
+<p><span class="math display">\[\label{eq:u0}
+    U_i(0) = \frac{D_{i,2}}{D_{b_1,2}}\]</span></p>
+<p>Using <a href="#eq:slop+equation" data-reference-type="autoref" data-reference="eq:slop+equation">[eq:slop+equation]</a> and <a href="#eq:u0" data-reference-type="autoref" data-reference="eq:u0">[eq:u0]</a> JABA plots for every station the behavior of the utilization, <a href="#fig:jaba:utilizationGraph" data-reference-type="autoref" data-reference="fig:jaba:utilizationGraph">[fig:jaba:utilizationGraph]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_utilizationGraph.png" id="fig:jaba:utilizationGraph" alt="Utilization graph" />
+<figcaption aria-hidden="true">Utilization graph</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="all-in-one---graph" class="level3" data-number="6.2.9">
+<h3 data-number="6.2.9"><span class="header-section-number">6.2.9</span> All In One - graph</h3>
+<p>If you are working on a two-class model using the <code>Solve</code> command and selecting the <code>All In One</code> tab the Saturation-Sector graph, the Convex-Hull graph and the Utilization graph will be shown together. If you use this type of composite graph, it is interesting to point out that you may change with the mouse a point in the Convex Hull (i.e., a value of the service demand of a station) and immediately you will see the effects on the other two graphs (i.e., Saturation Sector and Utilization graphs) since they are updated online.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_allInOne.png" id="fig:jaba:allInOne" alt="All In One graph" />
+<figcaption aria-hidden="true"><em>All In One</em> graph</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec:jaba:saturationSectorText" class="level3" data-number="6.2.10">
+<h3 data-number="6.2.10"><span class="header-section-number">6.2.10</span> Saturation Sector - Text</h3>
+<p>It’s a simple report about the saturation sector, for each saturation sector you can find:</p>
+<div class="itemize*">
+<p>The station that are bottleneck</p>
+<p>The switching point or the switching segment bound points.</p>
+</div>
+<p>This tab could be helpful in the Saturation Sector graph of three classes of costumers.<a href="#sec:jaba:saturationSectorGraphic" data-reference-type="autoref" data-reference="sec:jaba:saturationSectorGraphic">[sec:jaba:saturationSectorGraphic]</a></p>
+</section>
+<section id="modification-of-a-model-1" class="level3" data-number="6.2.11">
+<h3 data-number="6.2.11"><span class="header-section-number">6.2.11</span> Modification of a model</h3>
+<p>To modify system parameters return to the main window and enter new data or moving a station in Convex Hull - graph tab (see <a href="#sec:jaba:convexHullGraphic" data-reference-type="autoref" data-reference="sec:jaba:convexHullGraphic">[sec:jaba:convexHullGraphic]</a>). After the modifications, if you use <code>Solve</code> command, the new graphs will show. You can <code>save</code> this new model with the previous name - overwriting the previous one - or <code>save</code> it with a different name or in a different directory.</p>
+</section>
+</section>
+<section id="sec:jaba:Menu" class="level2" data-number="6.3">
+<h2 data-number="6.3"><span class="header-section-number">6.3</span> Menu entries</h2>
+<section id="file-1" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1"><span class="header-section-number">6.3.1</span> File</h3>
+<section id="new-1" class="level4" data-number="6.3.1.1">
+<h4 data-number="6.3.1.1"><span class="header-section-number">6.3.1.1</span> New</h4>
+<p>Use this command in order to create a new JABA model.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jaba_new.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+N</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="open-1" class="level4" data-number="6.3.1.2">
+<h4 data-number="6.3.1.2"><span class="header-section-number">6.3.1.2</span> Open</h4>
+<p>Use this command to open an existing model. You can only open one model at time, to edit two or more models start more than one instance of JABA. If current model was modified since its creation or last save action, a popup window will be shown for confirmation.</p>
+<p>It’s possible to open not only models saved with JABA (*.jaba), but also with other programs of the suite (for example JMVA *.jmva, JSIM *.jsim and JMODEL *.jmodel). Whenever a foreign data file is opened, a conversion is performed and error/warnings occurred during conversion will be reported in a window.</p>
+<p>Models are stored in XML format, see <em>JMT system manual</em> for a detailed description.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jaba_open.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+O</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="save-1" class="level4" data-number="6.3.1.3">
+<h4 data-number="6.3.1.3"><span class="header-section-number">6.3.1.3</span> Save</h4>
+<p>Use this command in order to save the active document with its current name in the selected directory.</p>
+<p>When you save a document for the first time, JABA displays the Save As dialog box so you can rename your document. If you save a model after its resolution, results are stored with model definition data.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jaba_save.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+S</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exit-1" class="level4" data-number="6.3.1.4">
+<h4 data-number="6.3.1.4"><span class="header-section-number">6.3.1.4</span> Exit</h4>
+<p>Use this command in order to end a JABA session. You can also use the Close command on the application Control menu. If current model was modified since its creation or last save action, a popup window will be shown for confirmation.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+Q</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="action-1" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2"><span class="header-section-number">6.3.2</span> Action</h3>
+<section id="solve-1" class="level4" data-number="6.3.2.1">
+<h4 data-number="6.3.2.1"><span class="header-section-number">6.3.2.1</span> Solve</h4>
+<p>Use this command when model description is terminated and you want to start the solution of the model. At the end of the process the Saturation Sector - graph <a href="#sec:jaba:saturationSectorGraphic" data-reference-type="autoref" data-reference="sec:jaba:saturationSectorGraphic">[sec:jaba:saturationSectorGraphic]</a> will show.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jaba_solve.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+L</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="randomize-1" class="level4" data-number="6.3.2.2">
+<h4 data-number="6.3.2.2"><span class="header-section-number">6.3.2.2</span> Randomize</h4>
+<p>Use this command in order to insert random values into Service Demands - or Service Times - table.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jaba_randomize.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+R</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="help-1" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3"><span class="header-section-number">6.3.3</span> Help</h3>
+<section id="jaba-help" class="level4" data-number="6.3.3.1">
+<h4 data-number="6.3.3.1"><span class="header-section-number">6.3.3.1</span> JABA Help</h4>
+<p>Not still avaiable.</p>
+</section>
+</section>
+</section>
+<section id="examples-2" class="level2" data-number="6.4">
+<h2 data-number="6.4"><span class="header-section-number">6.4</span> Examples</h2>
+<p>In this section we will describe some examples of model parametrization and solution using JABA exact solver. Step-by-step instructions are provided in two examples:</p>
+<div class="enumerate*">
+<p>A two class model (<a href="#sec:jaba:example1" data-reference-type="autoref" data-reference="sec:jaba:example1">[sec:jaba:example1]</a>)</p>
+<p>A three class model (<a href="#sec:jaba:example2" data-reference-type="autoref" data-reference="sec:jaba:example2">[sec:jaba:example2]</a>)</p>
+</div>
+<section id="sec:jaba:example1" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1"><span class="header-section-number">6.4.1</span> Example 1 - A two class model</h3>
+<p>Solve the two class model specified in <a href="#fig:jaba:Example1topology" data-reference-type="autoref" data-reference="fig:jaba:Example1topology">[fig:jaba:Example1topology]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example1.png" id="fig:jaba:Example1topology" alt="Example 1 - network topology" />
+<figcaption aria-hidden="true">Example 1 - network topology</figcaption>
+</figure>
+</div>
+<p>There are three stations (named <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>). Service demands for each station are reported in <a href="#tab:jaba:example1ServDemand" data-reference-type="autoref" data-reference="tab:jaba:example1ServDemand">[tab:jaba:example1ServDemand]</a>.</p>
+<div class="center">
+<div id="tab:jaba:example1ServDemand">
+<table>
+<caption>Example 1 - service demand</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">FirstClass</td>
+<td style="text-align: right;"><span class="math inline">\(2.60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.81\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">SecondClass</td>
+<td style="text-align: right;"><span class="math inline">\(7.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.51\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.70\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="step-1---classes-tab-4" class="level4" data-number="6.4.1.1">
+<h4 data-number="6.4.1.1"><span class="header-section-number">6.4.1.1</span> Step 1 - Classes Tab</h4>
+<div class="itemize*">
+<p>use New command to create a new JABA document</p>
+<p>by default, you have already two classes</p>
+<p>if you like, substitute default <em>Class1</em> and <em>Class2</em> name with a customized one (<em>FirstClass</em> and <em>SecondClass</em> in our example)</p>
+</div>
+<p>At the end of this step, the <code>Classes Tab</code> should look like <a href="#fig:jaba:example1Classes" data-reference-type="autoref" data-reference="fig:jaba:example1Classes">[fig:jaba:example1Classes]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example1Class.png" id="fig:jaba:example1Classes" alt="Example 1 - input data (Classes Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Classes Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-2---stations-tab-4" class="level4" data-number="6.4.1.2">
+<h4 data-number="6.4.1.2"><span class="header-section-number">6.4.1.2</span> Step 2 - Stations Tab</h4>
+<div class="itemize*">
+<p>use <code>Next &gt;</code> command to switch to <code>Stations Tab</code></p>
+<p>digit number 3 into stations number textbox or select number 3 using spin controls or push <em>New Station</em> button twice. Now your model has three stations with a default name</p>
+<p>if you want you can change station names. Substitute <em>CPU</em> for default name <em>Station1</em>, substitute <em>Disk1</em> for default name <em>Station2</em>, substitute <em>Disk2</em> for default name <em>Station3</em></p>
+</div>
+<p>At the end of this step, the <code>Stations Tab</code> should look like <a href="#fig:jaba:example1Stations" data-reference-type="autoref" data-reference="fig:jaba:example1Stations">[fig:jaba:example1Stations]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example1Stations.png" id="fig:jaba:example1Stations" alt="Example 1 - input data (Stations Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Stations Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-3---service-demand-tabs" class="level4" data-number="6.4.1.3">
+<h4 data-number="6.4.1.3"><span class="header-section-number">6.4.1.3</span> Step 3 - Service Demand Tabs</h4>
+<div class="itemize*">
+<p>use <code>Next &gt;</code> command to switch to <code>Service Demands Tab</code></p>
+<p>you can input all Demands in the table.</p>
+<p>press <em>Service Time and Visit</em> button if you don’t know the Service Demands of the three stations. After button pressure, the <code>Service Demands Tab</code> will be hidden and <code>Service times Tab</code> and <code>Visit Tab</code> will appear. Now Service Times and number of Visits should be typed.</p>
+</div>
+<p>At this point, the <code>Service Demands Tab</code> should look like <a href="#fig:jaba:example1ServiceDemand" data-reference-type="autoref" data-reference="fig:jaba:example1ServiceDemand">[fig:jaba:example1ServiceDemand]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example1ServiceDemand.png" id="fig:jaba:example1ServiceDemand" alt="Example 1 - input data (Service Demand Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Service Demand Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-4---saturation-sectors---graphics" class="level4" data-number="6.4.1.4">
+<h4 data-number="6.4.1.4"><span class="header-section-number">6.4.1.4</span> Step 4 - Saturation Sectors - Graphics</h4>
+<p>Use <code>Solve</code> command to start the solution of input model. In the <em>Saturation Sector - Grlaphic Tab</em> will be displayed a graph like the one of <a href="#fig:jaba:example1SatSector" data-reference-type="autoref" data-reference="fig:jaba:example1SatSector">[fig:jaba:example1SatSector]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example1SatSector.png" id="fig:jaba:example1SatSector" alt="Example 1 - Saturation Sectors Graphics" />
+<figcaption aria-hidden="true">Example 1 - Saturation Sectors Graphics</figcaption>
+</figure>
+</div>
+<p>This graph show the range of mix population where two or more stations are both bottleneck. In this example <em>Disk1</em> and <em>Disk2</em> are both bottleneck when <em>FirstClass</em> is among <em>0.545 - 0.689</em> and <em>SecondClass</em> is among <em>0.311 - 0.455</em></p>
+</section>
+<section id="step-5---convex-hull---graphics" class="level4" data-number="6.4.1.5">
+<h4 data-number="6.4.1.5"><span class="header-section-number">6.4.1.5</span> Step 5 - Convex Hull - Graphics</h4>
+<p>Using <code>Next &gt;</code> command to switch to <code>Convex Hull - Graphics</code> and a graph like <a href="#fig:jaba:example1ConvexHull" data-reference-type="autoref" data-reference="fig:jaba:example1ConvexHull">[fig:jaba:example1ConvexHull]</a> will be shown.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example1ConvexHull.png" id="fig:jaba:example1ConvexHull" alt="Example 1 - Convex Hull - Graphics" />
+<figcaption aria-hidden="true">Example 1 - Convex Hull - Graphics</figcaption>
+</figure>
+</div>
+<p>This graph implements the polyhedra analysis technique. The points on this graph represent the stations. Dominated stations are green, masked-off ones are blue and bottlenek ones are red. If you click on a station, additional information will be shown, otherwise you can drag a station and see what will change in your model.</p>
+</section>
+<section id="step-6---saturation-sectors---text" class="level4" data-number="6.4.1.6">
+<h4 data-number="6.4.1.6"><span class="header-section-number">6.4.1.6</span> Step 6 - Saturation Sectors - Text</h4>
+<p>If you use <code>Next &gt;</code> command again you will see the <em>Saturation Sectors - Text</em>, a simple textual report about the Saturation Sectors.</p>
+</section>
+</section>
+<section id="sec:jaba:example2" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2"><span class="header-section-number">6.4.2</span> Example 2 - A three class model</h3>
+<p>Solve the multiclass open model specified in <a href="#fig:jaba:Example2topology" data-reference-type="autoref" data-reference="fig:jaba:Example2topology">[fig:jaba:Example2topology]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example2.png" id="fig:jaba:Example2topology" alt="Example 2 - network topology" />
+<figcaption aria-hidden="true">Example 2 - network topology</figcaption>
+</figure>
+</div>
+<p>The model is characterized by three <span class="math inline">\(A\)</span> , <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>. There are three stations, identified with names <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>. Service times and visits for stations are shown in <a href="#tab:jaba:example2ServTimes" data-reference-type="autoref" data-reference="tab:jaba:example2ServTimes">[tab:jaba:example2ServTimes]</a> and <a href="#tab:jaba:example2Visits" data-reference-type="autoref" data-reference="tab:jaba:example2Visits">[tab:jaba:example2Visits]</a>.</p>
+<div class="center">
+<div id="tab:jaba:example2ServTimes">
+<table>
+<caption>Example 2 - service times</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+<th style="text-align: right;"></th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Class <span class="math inline">\(A\)</span> [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.01\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.30\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Class <span class="math inline">\(B\)</span> [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.62\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.80\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Class <span class="math inline">\(C\)</span> [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.09\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="center">
+<div id="tab:jaba:example2Visits">
+<table>
+<caption>Example 2 - number of visits</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+<th style="text-align: right;"></th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Class <span class="math inline">\(A\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(101.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40.0\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Class <span class="math inline">\(B\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(44.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27.0\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Class <span class="math inline">\(C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35.0\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="step-1---classes-tab-5" class="level4" data-number="6.4.2.1">
+<h4 data-number="6.4.2.1"><span class="header-section-number">6.4.2.1</span> Step 1 - Classes Tab</h4>
+<p>It is the same procedure of the Example 1 (<a href="#sec:jaba:example1" data-reference-type="autoref" data-reference="sec:jaba:example1">[sec:jaba:example1]</a>). You have only to add one more class.</p>
+</section>
+<section id="step-2---stations-tab-5" class="level4" data-number="6.4.2.2">
+<h4 data-number="6.4.2.2"><span class="header-section-number">6.4.2.2</span> Step 2 - Stations Tab</h4>
+<p>It is the same procedure of the Example 1 (<a href="#sec:jaba:example1" data-reference-type="autoref" data-reference="sec:jaba:example1">[sec:jaba:example1]</a>).</p>
+</section>
+<section id="step-3---service-times-and-visits-tabs-1" class="level4" data-number="6.4.2.3">
+<h4 data-number="6.4.2.3"><span class="header-section-number">6.4.2.3</span> Step 3 - Service Times and Visits Tabs</h4>
+<div class="itemize*">
+<p>use <code>Next &gt;</code> command to switch to <code>Service Demands Tab</code></p>
+<p>press <em>Service Time and Visit</em> button if you don’t know the Service Demands of the three stations, Now Service Times and number of Visits should be typed. After button pressure, the <code>Service Demands Tab</code> will be hidden and <code>Service times Tab</code> and <code>Visit Tab</code> will appear</p>
+<p>you can input all Service Times in the table.</p>
+</div>
+<p>At this point, the <code>Service Times Tab</code> should look like <a href="#fig:jaba:example2Service" data-reference-type="autoref" data-reference="fig:jaba:example2Service">[fig:jaba:example2Service]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example2Service.png" id="fig:jaba:example2Service" alt="Example 2 - input data (Service Times Tab)" />
+<figcaption aria-hidden="true">Example 2 - input data (Service Times Tab)</figcaption>
+</figure>
+</div>
+<div class="itemize*">
+<p>use <code>Next &gt;</code> command to switch to <code>Visits Tab</code></p>
+<p>input number of visits for each center in the table.</p>
+</div>
+<p>At the end of this step, the <code>Visits Tab</code> looks like <a href="#fig:jaba:example2Visits" data-reference-type="autoref" data-reference="fig:jaba:example2Visits">[fig:jaba:example2Visits]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example2Visits.png" id="fig:jaba:example2Visits" alt="Example 2 - input data (Visits Tab)" />
+<figcaption aria-hidden="true">Example 2 - input data (Visits Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-4---saturation-sectors---graphics-1" class="level4" data-number="6.4.2.4">
+<h4 data-number="6.4.2.4"><span class="header-section-number">6.4.2.4</span> Step 4 - Saturation Sectors - Graphics</h4>
+<p>Use <code>Solve</code> command to start the solution of the input model. In the <em>Saturation Sector - graph Tab</em> will be displayed a graph like the one of <a href="#fig:jaba:example2SatSector" data-reference-type="autoref" data-reference="fig:jaba:example2SatSector">[fig:jaba:example2SatSector]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jaba_example2SatSector.png" id="fig:jaba:example2SatSector" alt="Example 2 - Saturation Sectors Graphics" />
+<figcaption aria-hidden="true">Example 2 - Saturation Sectors Graphics</figcaption>
+</figure>
+</div>
+<p>This graph show the range of mix population where two or more stations are both bottleneck. For example the orange area is a renge of mix population in which <em>Disk1</em> and <em>Disk2</em> are both bottlenek.</p>
+</section>
+<section id="step-5---saturation-sectors---text" class="level4" data-number="6.4.2.5">
+<h4 data-number="6.4.2.5"><span class="header-section-number">6.4.2.5</span> Step 5 - Saturation Sectors - Text</h4>
+<p>If you use <code>Next &gt;</code> command again you will see the <em>Saturation Sectors - Text</em>, a simple textual report about the Saturation Sectors.</p>
+</section>
+</section>
+</section>
+</section><div class="pager"><a href="jmch.html">&larr; JMCH</a><a href="jwat.html">JWAT &rarr;</a></div></main></div></body></html>

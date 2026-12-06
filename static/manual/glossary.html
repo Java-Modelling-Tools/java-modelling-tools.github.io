@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossary - JMT manual</title><link rel="stylesheet" href="manual.css">
+<script>window.MathJax={tex:{tags:'ams'}}</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body>
+<header class="top"><a class="brand" href="/">Java Modelling Tools</a><a href="index.html">User manual</a><span class="sp"></span><a href="/documentation/">Documentation</a><a href="/papers/JMT_users_Manual.pdf">PDF</a></header>
+<div class="layout"><nav class="side"><h2>Contents</h2><ul><li><a href="index.html">Overview</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="jmva.html">JMVA</a></li><li><a href="jsimgraph.html">JSIMgraph</a></li><li><a href="jsimwiz.html">JSIMwiz</a></li><li><a href="jmch.html">JMCH</a></li><li><a href="jaba.html">JABA</a></li><li><a href="jwat.html">JWAT</a></li><li class="cur"><a href="glossary.html">Glossary</a><ul></ul></li></ul></nav><main><section id="cha:glossary" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Basic Definitions</h1>
+<div class="description*">
+<p>Algorithms for computing approximate solutions of multiclass closed queuing networks providing significant time and space reduction by substituting non-recursive approximations for queue lengths (per resource <span class="math inline">\(r\)</span> and per class <span class="math inline">\(c\)</span>) seen by an arriving customer <span class="math inline">\(A_{r,c}(\vec{N})\)</span>.</p>
+<p>Rate at which customers of an open class arrive to the system.</p>
+<p>Closed workload class composed of customers that do not require interactions with users during their execution (i.e., the users think time is zero).</p>
+<p>The station with the highest utilization in the system.</p>
+<p>A group of customers with service demands on the different stations statistically equal. Open classes are specified by the <em>arrival rate</em> <span class="math inline">\(\lambda\)</span> (job/s), closed classes consist of a constant number of jobs <span class="math inline">\(N\)</span> specified as the <em>population size</em> (job).</p>
+<p>A <em>class switch</em> station allows the customers to change class according to the probabilities described in a <em>class switch matrix</em></p>
+<p>Workload class in which customers that have completed service leave the system and are instantaneously replaced by a new customer. A closed model has a fixed population of requests.</p>
+<p>or <strong>Job</strong> or <strong>Transaction</strong> or <strong>Request</strong>. It is the element that will require service to stations. For example, it can be an <span>http request</span>, a <span>database query</span>, a <span>ftp download command</span>, or an I/O request.</p>
+<p>Customers at a delay station are each (logically) allocated their own server, so there is no competition for service (no queue). The time spent by a customer at a delay station is exactly its service demand. In delay stations, for consistency with Little’s law, the <em>utilization</em> is computed as the <em>average number of customers</em> in the station, and thus it may be <em>greater than 1</em></p>
+<p>A station S is dominated if exist at least one station Q whose service demands for each class of customer are highest or equal (but at least one highest) than those of S.</p>
+<p>Its intensity is specified by two parameters: the number of active terminals (customers), and the average length of time that customers use terminals ("think time") between interactions.</p>
+<p>A load dependent service station can be thought of as a service station whose service rate (the reciprocal of its service time) is a function of the customer population in its queue.</p>
+<p>A load independent service station is a station whose service time <span class="math inline">\(S\)</span> is <em>independent</em> of the actual load of the station (i.e., of the number of customers in the station).</p>
+<p>a station that is not a Potential Bottleneck or a Dominated station. A Masked-off station may exhibit the largest queue-length and hence the highest response time.</p>
+<p>Iterative technique used to evaluate closed queuing networks.</p>
+<p>Models with several customer classes, each of which has its own workload intensity and its own service demand at each center. Within each class, the customers are indistinguishable.</p>
+<p>Average number of customers at station <span class="math inline">\(r\)</span>, either waiting in queue <em>and</em> receiving service.</p>
+<p>It is the aggregate measure of the <em>Number of customers</em> over all the stations.</p>
+<p>The average number of visits that a customer makes to each resource during a complete execution.</p>
+<p>or <span><strong>Transaction Workload</strong></span>. Workload class in which there is an external source with an arbitrary number of customers that are sent to the system according to a given distribution. The number of customers in the model varies over time and can be arbitrarily large depending on the congestion level of the resources and on the arrival process.</p>
+<p>Constant number of requests belonging to a closed class.</p>
+<p>The ratio between <span class="math inline">\(N_i\)</span>, the <em>number of customers</em> of closed class <span class="math inline">\(i\)</span>, and the total number of customers in the system: <span class="math inline">\(\beta_i = N_i / \sum_k
+N_k\)</span>. It can be defined either for open and closed models.</p>
+<p>A station that can become bottleneck for some feasible population mixes.</p>
+<p>A network of queues is a collection of service resources, which represent system resources, and customers, which represent users or transactions.</p>
+<p>A resource consisting of two components: queue and server. Customers at a queueing resource compete for the use of the server. The time spent by a customer at a queueing resource has <em>two</em> components: time spent waiting in queue and time spent receiving service.</p>
+<p>User-specified station where a customer flow through when it has completed its execution, i.e., it has performed an entire cycle of service in the system. The system throughput, system response time, and the visits <span class="math inline">\(V_k\)</span> are computed with respect to the visits at the reference station (<em>usually</em> assumed as 1).</p>
+<p>Average time that a customer spent at station <span class="math inline">\(k\)</span> during its complete execution. It includes time spent queueing and time spent receiving service. It does not correspond to <em>Response Time</em> <span class="math inline">\(R_k\)</span> of a station since <span class="math inline">\(W_k = R_k * V_k\)</span>.</p>
+<p>Average time required by a customer to flow through a station <span class="math inline">\(k\)</span> (includes queue time and service time).</p>
+<p>average time spent in system by a customer before dropping at the selected sink.</p>
+<p>When the arrival rate at a resource is greater than or equal to the maximum service rate, the resource is said to be saturated (i. e., its utilization is equal to 1).</p>
+<p>A set of Population Mixes (i.e., fraction of customers of the different classes that are in execution) in which <em>two or more</em> stations are <em>saturated concurrently</em>, i.e., are <em>bottlenecks</em>.</p>
+<p>The utilization of a queuing center is the proportion of time the resource is busy or, equivalently, the average number of customers in service there (definition valid also for delay centers).</p>
+<p>average service requirement of a customer, that is the total amount of service required by a complete execution at resource <span class="math inline">\(k\)</span>. In the model it is necessary to provide separate service demand for each pair service center-class. It is given by <span class="math inline">\(D_k = V_k * S_k\)</span>.</p>
+<p>Average service requirement of a request of a given class per visit at resource <span class="math inline">\(k\)</span>.</p>
+<p>or <strong>Service Center</strong> or <strong>Resource</strong>. It represents an element of the network. Customers arrive at the station and then, if necessary, wait in queue, receive service from server, and depart from the station.</p>
+<p>It is a performance metric that allows to take into consideration <em>both</em> the system throughput <span class="math inline">\(X\)</span> and the system response time <span class="math inline">\(R\)</span> <span class="citation" data-cites="Klei79">(Kleinrock 1979)</span>. It is defined as <span class="math inline">\(X/R\)</span>. A system is in the optimal operational point when the value of the power is maximized. For a station <span class="math inline">\(c\)</span> of an open model consisting of a single queue station that works in the optimal operational point it will be: <span class="math inline">\(\lambda_c=0.5\: S,\; U_c=0.5, N_c=1\)</span>.</p>
+<p>Correspond to the intuitive notion of response time perceived by users, that is, the time interval between the instant of the submission of a request to a system and the instant the corresponding reply arrives completely at the user. It is the aggregate measure of <em>Residence Times</em>: <span class="math inline">\(R= \sum_k W_k\)</span>.</p>
+<p>Rate at which customers perform an entire interaction with the system (i.e., a complete execution). It is the throughput observed at a user-defined <em>reference station</em>.</p>
+<p>Rate at which customers are executed by station <span class="math inline">\(r\)</span> accounting also periods where the server is idle. That is, <span class="math inline">\(X_r\)</span> is the mean number of completions in a time unit from station<span class="math inline">\(r\)</span>.</p>
+<p>rate at which customers departs from the system with respect to the selected sink, i.e., the number of requests completed in a time unit that reach a given sink.</p>
+<p>Proportion of time in which the station <span class="math inline">\(r\)</span> is busy or, in the case of a <em>delay</em> station, it may be interpreted as the average number of customers in the station (see Little Law <span class="citation" data-cites="Little">(Little 1961)</span>).</p>
+<p>Average number of visits that a customer makes at station <span class="math inline">\(k\)</span> during a complete execution; it is computed as the ratio of the number of completions at resource <span class="math inline">\(k\)</span> to the number of system completions as observed at a user-defined reference station. If resource <span class="math inline">\(k\)</span> is a delay center representing the users, usually it is assigned a unitary value to the number of visits to this station.</p>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" role="doc-bibliography">
+<div id="ref-AMVA" class="csl-entry" role="doc-biblioentry">
+Balbo, G., S. C. Bruell, L. Cerchio, D. Chialberto, and L. Molinatti. Oct.1981. <em>Mean Value Analysis of Closed Load Dependent Queueing Networks</em>. Dipartimento di Informatica, Universita’ di Torino.
+</div>
+<div id="ref-BaSer96" class="csl-entry" role="doc-biblioentry">
+Balbo, G., and G. Serazzi. 1996. <span>“Asymptotic Analysis of Multiclass Closed Queueing Networks: Common Bottlenecks.”</span> <em>Performance Evaluation</em> 26 (1): 51–72.
+</div>
+<div id="ref-BaSer97" class="csl-entry" role="doc-biblioentry">
+———. 1997. <span>“Asymptotic Analysis of Multiclass Closed Queueing Networks: Multiple Bottlenecks.”</span> <em>Performance Evaluation</em> 30 (1): 115–52.
+</div>
+<div id="ref-BCMP" class="csl-entry" role="doc-biblioentry">
+Baskett, F., K. M. Chandy, R. R. Muntz, and F. G. Palacios. 1975. <span>“Open, Closed and Mixed Networks of Queues with Different Classes of Customers.”</span> <em>J.ACM</em> 22: 248–60.
+</div>
+<div id="ref-Bau93" class="csl-entry" role="doc-biblioentry">
+Bause, F. 1993. <span>“Queueing Petri Nets: A Formalism for the Combined Qualitative and Quantitative Analysis of Systems.”</span> In <em>Proc. Of the 5th Int.l Workshop on Petri Nets and Performance Models</em>, 14–23. Toulouse (France): IEEE Press.
+</div>
+<div id="ref-BK02" class="csl-entry" role="doc-biblioentry">
+Bause, F., and P. S. Kritzinger. 2002. <em>Stochastic Petri Nets: An Introduction to the Theory</em>. Vieweg Verlag.
+</div>
+<div id="ref-BCS07" class="csl-entry" role="doc-biblioentry">
+Bertoli, M., G. Casale, and G. Serazzi. 2007. <span>“The JMT Simulator for Performance Evaluation of Non-Product-Form Queueing Networks.”</span> In <em>Simulation Symposium, 2007. ANSS ’07. 40th Annual</em>, 3–10.
+</div>
+<div id="ref-Box84" class="csl-entry" role="doc-biblioentry">
+Boxma, O. J., F. P. Kelly, and A. G. Konheim. 1984. <span>“The Product Form for Sojourn Time Distributions in Cyclic Exponential Queues.”</span> <em>Journal of the ACM (JACM)</em> 31 (1): 128–33.
+</div>
+<div id="ref-BKT" class="csl-entry" role="doc-biblioentry">
+Bryant, Raymond M., Anthony E. Krzesinski, and Peter Teunissen. 1983. <span>“The MVA Pre-Empt Resume Priority Approximation.”</span> In <em>Proceedings of the 1983 ACM SIGMETRICS Conference on Measurement and Modeling of Computer Systems</em>, 12–27. SIGMETRICS ’83. New York, NY, USA: Association for Computing Machinery. <a href="https://doi.org/10.1145/800040.801391">https://doi.org/10.1145/800040.801391</a>.
+</div>
+<div id="ref-PrioMVA" class="csl-entry" role="doc-biblioentry">
+Bryant, Raymond M, Anthony E Krzesinski, M Seetha Lakshmi, and K Mani Chandy. 1984. <span>“The MVA Priority Approximation.”</span> <em>ACM Transactions on Computer Systems (TOCS)</em> 2 (4): 335–59.
+</div>
+<div id="ref-Cas06" class="csl-entry" role="doc-biblioentry">
+Casale, G. 2006. <span>“An Efficient Algorithm for the Exact Analysis of Multiclass Queueing Networks with Large Population Sizes.”</span> <em>SIGMETRICS/Performance</em>, 169–80.
+</div>
+<div id="ref-Cas09" class="csl-entry" role="doc-biblioentry">
+———. 2009. <span>“CoMoM: Efficient Class-Oriented Evaluation of Multiclass Performance Models.”</span> <em>IEEE Transactions on Software Engineering</em> 35: 162–77.
+</div>
+<div id="ref-Cas11" class="csl-entry" role="doc-biblioentry">
+———. 2011. <span>“Exact Analysis of Performance Models by the Method of Moments.”</span> <em>Perf. Evaluation</em> 68 (6): 487–506.
+</div>
+<div id="ref-polytopes" class="csl-entry" role="doc-biblioentry">
+Casale, G., and G. Serazzi. 2004. <span>“Bottlenecks Identification in Multiclass Queueing Networks Using Convex Polytopes.”</span> In <em>Proc. Of IEEE MASCOTS Symposium</em>, 223–30. IEEE Press.
+</div>
+<div id="ref-CS11" class="csl-entry" role="doc-biblioentry">
+———. 2011. <span>“Quantitative System Evaluation with Java Modelling Tools.”</span> In <em>Proc. Icpe11: ACM-SPEC Int.l Conf. On Performance Engineering</em>, 449–54. ACM.
+</div>
+<div id="ref-CasZS07" class="csl-entry" role="doc-biblioentry">
+Casale, G., E. Z. Zhang, and E. Smirni. 2007. <span>“Characterization of Moments and Autocorrelation in MAPs.”</span> <em>ACM Perf. Eval. Rev., Special Issue on MAMA Workshop</em> 35 (1): 27–29.
+</div>
+<div id="ref-CNe82" class="csl-entry" role="doc-biblioentry">
+Chandi, K. M., and D. Neuse. 1982. <span>“Linearizer: A Heuristic Algorithm for Queueing Network Models of Computing Systems.”</span> <em>Comm. Of the ACM</em> 25 (2): 126–34.
+</div>
+<div id="ref-CL" class="csl-entry" role="doc-biblioentry">
+Chandy, S., and M. S Lakshmi. 1983. <span>“An Approximation Technique for Queueing Networks with Preemptive Priority Queues.”</span> Tech. Rept. Dept. Computer Sciences, The Univ. of Texas at Austin, Austin, Tex.
+</div>
+<div id="ref-Chow83" class="csl-entry" role="doc-biblioentry">
+Chow, W. M. 1983. <span>“Approximations for Large Scale Closed Queueing Networks.”</span> <em>Performance Evaluation</em> 3 (1): 1–12.
+</div>
+<div id="ref-RECAL" class="csl-entry" role="doc-biblioentry">
+Conway, A. E., and N. D. Georganas. 1986. <span>“RECAL—a New Efficient Algorithm for the Exact Analysis of Multiple- Chain Closed Queuing Networks.”</span> In. J.ACM, Vol 33, pp.768-791.
+</div>
+<div id="ref-Fis73" class="csl-entry" role="doc-biblioentry">
+Fishman, G. S. 1973. <span>“Statistical Analysis for Queueing Simulations.”</span> <em>Management Science, Series A (Theory)</em> 20 (3): 363–69.
+</div>
+<div id="ref-GafAM78" class="csl-entry" role="doc-biblioentry">
+Gafarian, A. V., C. J. Ancker, and T. Morisaku. 1978. <span>“Evaluation of Commonly Used Rules for Detecting <span>‘Steady State’</span> in Computer Simulation.”</span> <em>Naval Research Logistics Quarterly</em> 25: 511–30.
+</div>
+<div id="ref-HeiW81" class="csl-entry" role="doc-biblioentry">
+Heidelberger, P., and P. D. Welch. 1981. <span>“A Spectral Method for Confidence Interval Generation and Run Length Control in Simulations.”</span> <em>Commun. ACM</em> 24 (4): 233–45.
+</div>
+<div id="ref-Klei75" class="csl-entry" role="doc-biblioentry">
+Kleinrock, L. 1975. <em>Queueing Systems</em>. Wiley Interscience.
+</div>
+<div id="ref-Klei79" class="csl-entry" role="doc-biblioentry">
+———. 1979. <span>“Power and Deterministic Rules of Thumb for Probabilistic Problems in Computer Communications.”</span> <em>Proc. International Conference on Communication</em>, 43.1.1–10.
+</div>
+<div id="ref-Lazowska" class="csl-entry" role="doc-biblioentry">
+Lazowska, E. D., J. Zahorjan, G. S. Graham, and K. Sevcik. 1984. <em>Quantitative System Performance</em>. Prentice-Hall.
+</div>
+<div id="ref-Little" class="csl-entry" role="doc-biblioentry">
+Little, J. D. C. 1961. <span>“A Proof of the Queueing Formula l<span class="math inline">\(=\lambda\)</span>w.”</span> <em>Operations Research</em> 9: 383–87.
+</div>
+<div id="ref-MBCDF95" class="csl-entry" role="doc-biblioentry">
+Marsan, M. A., G. Balbo, G. Conte, S. Donatelli, and G. Franceschinis. 1995. <em>Modelling with Generalised Stochastic Petri Nets</em>. John Wiley; Sons.
+</div>
+<div id="ref-Neuts89" class="csl-entry" role="doc-biblioentry">
+Neuts, M. F. 1989. <em>Structured Stochastic Matrices of m/g/1 Type and Their Applications</em>. Marcel Dekker.
+</div>
+<div id="ref-Paw90" class="csl-entry" role="doc-biblioentry">
+Pawlikowski, K. 1990. <span>“Steady-Sate Simulation of Queueing Processes: A Survey of Problems and Solutions.”</span> <em>ACM Computing Surveys</em> 2 (22): 123–68.
+</div>
+<div id="ref-Petri62" class="csl-entry" role="doc-biblioentry">
+Petri, C. A. 1962. <span>“Kommunikation Mit Automaten.”</span> PhD thesis, Universitat Bonn.
+</div>
+<div id="ref-MVA" class="csl-entry" role="doc-biblioentry">
+Reiser, M., and S. S. Lavenberg. April 1980. <span>“Mean-Value Analysis of Closed Multichain Queuing Networks.”</span> In. J.ACM, Vol 27, No 2, pp.313-322.
+</div>
+<div id="ref-Rob05" class="csl-entry" role="doc-biblioentry">
+Robinson, S. 2005. <span>“Automated Analysis of Simulation Output Data.”</span> In <em>In Proc. Winter Sim. Conf. 2005</em>, 763–70.
+</div>
+<div id="ref-Sch82" class="csl-entry" role="doc-biblioentry">
+Schruben, L. 1982. <span>“Detecting Initialization Bias in Simulation Output.”</span> <em>Operations Research</em> 30: 569–90.
+</div>
+<div id="ref-Bard79" class="csl-entry" role="doc-biblioentry">
+Schweitzer, P. J. 1979. <span>“Approximate Analysis of Multiclass Closed Networks of Queues.”</span> In <em>Proceedings of Int.l Conf. On Stochastic Control and Optimization</em>, 25–29.
+</div>
+<div id="ref-DeM90" class="csl-entry" role="doc-biblioentry">
+Souza e Silva, E. de, and R. R. Muntz. 1990. <span>“A Note on the Computational Cost of the Linearizer Algorithm for Queueing Networks.”</span> <em>IEEE Transactions on Computers</em> 39 (6): 840–42.
+</div>
+<div id="ref-Spr98" class="csl-entry" role="doc-biblioentry">
+Spratt, S. C. 1998. <em>Heuristics for the Startup Problem</em>. Unpublished M.S. Thesis, Department of Systems Engineering, University of Virginia.
+</div>
+<div id="ref-Ste09" class="csl-entry" role="doc-biblioentry">
+Stewart, W. J. 2009. <em>Probability, Markov Chains, Queues, and Simulation</em>. Princeton University Press.
+</div>
+<div id="ref-WeibullFit" class="csl-entry" role="doc-biblioentry">
+Tizgui, Ijjou, Fatima Guezar, Hassane Bouzahir, and Brahim Benaid. 2017. <span>“Comparison of Methods in Estimating Weibull Parameters for Wind Energy Applications.”</span> <em>International Journal of Energy Sector Management</em> 11 (September). <a href="https://doi.org/10.1108/IJESM-06-2017-0002">https://doi.org/10.1108/IJESM-06-2017-0002</a>.
+</div>
+<div id="ref-SCA" class="csl-entry" role="doc-biblioentry">
+Toronto. Computer Systems Research Group, University of, and KC Sevcik. 1977. <span>“Priority Scheduling Disciplines in Queueing Network Models of Computer Systems.”</span> In <em>IFIP Congress</em>.
+</div>
+<div id="ref-Tri02" class="csl-entry" role="doc-biblioentry">
+Trivedi, K. S. 2002. <em>Probability and Statistics with Reliability, Queuing and Computer Science Applications</em>. Wiley.
+</div>
+<div id="ref-TreeMVA" class="csl-entry" role="doc-biblioentry">
+Tucci, Salvatore, and Charles H. Sauer. 1985. <span>“The Tree MVA Algorithm.”</span> <em>Performance Evaluation</em> 5 (3): 187–96. https://doi.org/<a href="https://doi.org/10.1016/0166-5316(85)90012-4">https://doi.org/10.1016/0166-5316(85)90012-4</a>.
+</div>
+<div id="ref-WhiCS00" class="csl-entry" role="doc-biblioentry">
+White, Jr.K. P., M. J. Cobb, and S. C. Spratt. 2000. <span>“A Comparison of Five Steadystate Truncation Heuristics for Simulation,”</span> 755–60.
+</div>
+<div id="ref-WilP78" class="csl-entry" role="doc-biblioentry">
+Wilson, J. R., and A. A. B. Pritsker. 1978. <span>“A Survey of Research on the Simulation Startup Problem.”</span> <em>Simulation</em> 31 (2): 55–58.
+</div>
+<div id="ref-Zah88" class="csl-entry" role="doc-biblioentry">
+Zahorjan, J., D. L. Eager, and H. M. Sweillam. 1988. <span>“Accuracy, Speed, and Convergence of Approximate Mean Value Analysis.”</span> <em>Performance Evaluation</em> 8 (4): 255–70.
+</div>
+</div>
+</section><div class="pager"><a href="jwat.html">&larr; JWAT</a></div></main></div></body></html>

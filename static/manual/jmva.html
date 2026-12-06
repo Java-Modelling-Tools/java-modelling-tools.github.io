@@ -1,0 +1,1590 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JMVA - JMT manual</title><link rel="stylesheet" href="manual.css">
+<script>window.MathJax={tex:{tags:'ams'}}</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body>
+<header class="top"><a class="brand" href="/">Java Modelling Tools</a><a href="index.html">User manual</a><span class="sp"></span><a href="/documentation/">Documentation</a><a href="/papers/JMT_users_Manual.pdf">PDF</a></header>
+<div class="layout"><nav class="side"><h2>Contents</h2><ul><li><a href="index.html">Overview</a></li><li><a href="introduction.html">Introduction</a></li><li class="cur"><a href="jmva.html">JMVA</a><ul><li><a href="#introduction-1">2.1 Introduction</a></li><li><a href="#model-definition">2.2 Model definition</a></li><li><a href="#apppalg">2.3 AMVA - Approximate algorithms for closed models</a></li><li><a href="#sec:jmva:Menu">2.4 Menu entries</a></li><li><a href="#examples">2.5 Examples</a></li><li><a href="#command-line-for-jmva">2.6 Command line for JMVA</a></li></ul></li><li><a href="jsimgraph.html">JSIMgraph</a></li><li><a href="jsimwiz.html">JSIMwiz</a></li><li><a href="jmch.html">JMCH</a></li><li><a href="jaba.html">JABA</a></li><li><a href="jwat.html">JWAT</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav><main><section id="cha:jmva" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> JMVA – Exact and Approximate Solution Techniques</h1>
+<section id="introduction-1" class="level2" data-number="2.1">
+<h2 data-number="2.1"><span class="header-section-number">2.1</span> Introduction</h2>
+<p>JMVA solves open, closed and mixed product form queuing networks <span class="citation" data-cites="BCMP">(Baskett et al. 1975)</span>. Several solution algorithms are available. Open models are solved applying the classical queuing networks algorithms (QN), see e.g. <span class="citation" data-cites="Klei75">(Kleinrock 1975)</span> <span class="citation" data-cites="Ste09">(Stewart 2009)</span><span class="citation" data-cites="Tri02">(Trivedi 2002)</span>. The <em>exact</em> solution algorithms available for closed queuing networks are: MVA (Mean-Value Analysis) <span class="citation" data-cites="MVA">(Reiser and Lavenberg April 1980)</span>, RECAL (Recursion by Chain Algorithm) <span class="citation" data-cites="RECAL">(Conway and Georganas 1986)</span>, MoM (Method of Moments) <span class="citation" data-cites="Cas06">(Casale 2006)</span> <span class="citation" data-cites="Cas11">(Casale 2011)</span>, CoMoM (Class-Oriented Method of Moments) <span class="citation" data-cites="Cas09">(Casale 2009)</span>, TreeMVA <span class="citation" data-cites="TreeMVA">(Tucci and Sauer 1985)</span>. In order to avoid numerical instabilities of the solutions when the model contains load dependent stations, the implemented exact MVA algorithm is a <em>stabilized</em> version <span class="citation" data-cites="AMVA">(Balbo et al. Oct.1981)</span> of the classic MVA version. The <em>approximate</em> AMVA algorithms available are: Chow <span class="citation" data-cites="Chow83">(Chow 1983)</span>, Bard-Schweitzer <span class="citation" data-cites="Bard79">(Schweitzer 1979)</span>, Linearizer <span class="citation" data-cites="CNe82">(Chandi and Neuse 1982)</span>, DeSouza-Muntz Linearizer <span class="citation" data-cites="DeM90">(Souza e Silva and Muntz 1990)</span>, Aggregate Queue Length (AQL) <span class="citation" data-cites="Zah88">(Zahorjan, Eager, and Sweillam 1988)</span> .<br />
+The use of some of the exact and approximate solution algorithms is motivated by the <em>very large</em> time and space requirements of the exact MVA algorithm when the models have large dimensions (high number of classes, of resources, and of customers), a case commonly encountered in modern web and cloud applications.</p>
+<p>Resources may be of two types: <em>queueing</em> (either with <code>load independent</code> or <code>load dependent</code> service times) and <code>delay</code>. The model is described in alphanumeric way: user is guided through the definition process by steps of a <em>wizard</em> interface. <em>What-if</em> analyses, where a sequence of model is solved for different values of the parameters, are also possible (see <a href="#sec:jmva:whatif" data-reference-type="autoref" data-reference="sec:jmva:whatif">[sec:jmva:whatif]</a>). The solutions provided by several approximate algorithms and by the exact MVA can be compared through suitable graphical representation.</p>
+<p>A graphical interface to describe the model in a user-friendly environment is also available, see JSIM<em>graph</em> for details.</p>
+<section id="starting-the-alphanumeric-mva-solver" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1"><span class="header-section-number">2.1.1</span> Starting the alphanumeric MVA solver</h3>
+<p>Selecting <img src="images/JMVAIcon.png" alt="image" /> button on the starting screen, <a href="#fig:jmva:Classes" data-reference-type="autoref" data-reference="fig:jmva:Classes">[fig:jmva:Classes]</a> window shows up.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_InitialWindowJMVA.png.png" id="fig:jmva:Classes" alt="Classes tab" />
+<figcaption aria-hidden="true">Classes tab</figcaption>
+</figure>
+</div>
+<p>Three main areas are shown:</p>
+<dl>
+<dt>Menu :</dt>
+<dd>
+<p>it is organized into three groups of functions. To use a menu, click on the menu heading and choose the appropriate option. For the description of menu entries, see <a href="#sec:jmva:Menu" data-reference-type="autoref" data-reference="sec:jmva:Menu">[sec:jmva:Menu]</a></p>
+</dd>
+<dt>Toolbar :</dt>
+<dd>
+<p>it contains some buttons to speed up access to JMVA functions (e.g. New model, Open, Save…See <a href="#sec:jmva:Menu" data-reference-type="autoref" data-reference="sec:jmva:Menu">[sec:jmva:Menu]</a> for details). If you move the mouse pointer over a button a tooltip will be shown up.</p>
+</dd>
+<dt>Page Area :</dt>
+<dd>
+<p>this is the core of the window. All MVA parameters are grouped in different tabs. You can modify only a subset of them by selecting the right tab, as will be shown later.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="model-definition" class="level2" data-number="2.2">
+<h2 data-number="2.2"><span class="header-section-number">2.2</span> Model definition</h2>
+<p>Models with one or multiple customer classes provide estimates of performance measures. For a brief description of basic terminology please refer to <a href="glossary.html#cha:glossary" data-reference-type="autoref" data-reference="cha:glossary">[cha:glossary]</a>.</p>
+<p>In the case of single class models, the workload is characterized by two inputs: the set of service demands, one for each resource, and the workload intensity. On the other hand, in multiple class models, a matrix of service demands is requested <span class="citation" data-cites="Lazowska">(Lazowska et al. 1984)</span>.</p>
+<section id="defining-a-new-model" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1"><span class="header-section-number">2.2.1</span> Defining a new model</h3>
+<p>To define a new model select toolbar button <img src="images/jmva_new.png" alt="image" /> or the <em>New</em> command from <em>File</em> menu. The following parameters must be defined:</p>
+<div class="enumerate*">
+<p><code>Classes</code> with their workload intensities (number of customer <span class="math inline">\(N\)</span> for closed classes and arrival rate <span class="math inline">\(\lambda\)</span> for open classes)</p>
+<p><code>Stations</code> (service centers)</p>
+<p><code>Service times</code> and <code>Visits</code> (or <code>Service demands</code>)</p>
+<p><code>Reference Stations</code></p>
+<p><code>What-if</code></p>
+<p>Optional short <code>Comment</code></p>
+</div>
+<p>The execution of JMVA provides, for each class and each station, the following performance indices:</p>
+<div class="itemize*">
+<p>Throughput</p>
+<p>Queue Length</p>
+<p>Residence Time</p>
+<p>Utilization</p>
+<p>System Power (throughput/response time for <em>each class</em>) <span class="citation" data-cites="Klei79">(Kleinrock 1979)</span></p>
+</div>
+<p>The following <em>aggregate</em> indices are provided:</p>
+<div class="itemize*">
+<p>System Throughput</p>
+<p>System Response Time</p>
+<p>Average number of customers in the system</p>
+<p>System Power: Aggregate System Throughput (i.e., sum of the per-class throughputs) / Aggregate System Response Time (i.e., sum of the per-class response times weighted by the relative throughputs)</p>
+</div>
+<section id="input-tabs" class="level4" data-number="2.2.1.1">
+<h4 data-number="2.2.1.1"><span class="header-section-number">2.2.1.1</span> Input tabs</h4>
+<p>As can be seen in <a href="#fig:jmva:Classes" data-reference-type="autoref" data-reference="fig:jmva:Classes">[fig:jmva:Classes]</a>, the parameters that must be entered in order to define a new model are divided in the following tabs: <code>Classes, Stations, Service times, Visits</code>, (or <code>Service Demands</code>), <code>Reference Stations, What-if</code>, and <code>Comment</code>.</p>
+<p>You may input the <code>Service Times</code> and <code>Visits</code> for the stations, if you know, or alternatively the <code>Service Demands</code> (that are the products of <code>Service times</code> and <code>Visits</code>). As a function of your choice, the <code>Service Demands</code> <em>Tab</em> or the <code>Service Times</code> and <code>Visits</code> <em>Tab</em>s will be hidden, see <a href="#sec:jmva:ServiceDemand" data-reference-type="autoref" data-reference="sec:jmva:ServiceDemand">[sec:jmva:ServiceDemand]</a>. You can navigate through tabs:</p>
+<div class="itemize*">
+<p>using sequential wizard buttons, if enabled, at the bottom of the window (<a href="#fig:jmva:Wizardbuttons" data-reference-type="autoref" data-reference="fig:jmva:Wizardbuttons">[fig:jmva:Wizardbuttons]</a>)</p>
+<p>using sequential buttons located in menu</p>
+<p>using the tab selector, clicking on the corresponding tab (<a href="#fig:jmva:Tabselector" data-reference-type="autoref" data-reference="fig:jmva:Tabselector">[fig:jmva:Tabselector]</a>)</p>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_wizBut.png" id="fig:jmva:Wizardbuttons" alt="Wizard buttons" />
+<figcaption aria-hidden="true">Wizard buttons</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<embed src="images/jmva_tabSel.pdf.png" id="fig:jmva:Tabselector" />
+<figcaption aria-hidden="true">Tab selector</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="classes-tab" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2"><span class="header-section-number">2.2.2</span> Classes Tab</h3>
+<p>An example screenshot of this tab can be seen in <a href="#fig:jmva:Classes" data-reference-type="autoref" data-reference="fig:jmva:Classes">[fig:jmva:Classes]</a>. This tab allows to characterize customer classes of the model. Your model will be a single class model if and only if there will be only one class, closed or open. On the contrary multiple class models will have at least two classes, closed and/or open.</p>
+<p>The number of classes in the model can be specified in the corresponding input area, shown in <a href="#fig:jmva:ClassNum" data-reference-type="autoref" data-reference="fig:jmva:ClassNum">[fig:jmva:ClassNum]</a> and can be modified using the keyboard or using the spin controls.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_classNum.png" id="fig:jmva:ClassNum" alt="Number of classes" />
+<figcaption aria-hidden="true">Number of classes</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_3classes.png.png" id="fig:jmva:3Classes" alt="Defining the classes types" />
+<figcaption aria-hidden="true">Defining the classes types</figcaption>
+</figure>
+</div>
+<p>Using the delete button <img src="images/jmva_x.png" alt="image" /> associated to a specific class, a class can be removed provided that there will be at least one class after the deletion. Similar result may be obtained using spin controls, decreasing classes number; in this case last inserted class will be removed.</p>
+<p>Default class names are <em>Class1</em>, <em>Class2</em>, … <em>ClassR</em>. A model can be customized by changing these names: this can be done by clicking directly on the name that should be changed.</p>
+<p>In <a href="#fig:jmva:3Classes" data-reference-type="autoref" data-reference="fig:jmva:3Classes">[fig:jmva:3Classes]</a> there are three classes of customers, two closed and one open. The third class has the default name <em>Class3</em> while the other two classes have customized names, namely <em>ClosedClass</em> and <em>OpenClass</em>.</p>
+<p>A class type can be <code>Open</code> or <code>Closed</code>. It is important to define each class type because a closed class workload is described by a constant number of customers in each class, while the open classes workload is described by the customer arrival rate for each class which does not imply limits on the maximum number of customers.</p>
+<p>As can be seen in <a href="#fig:jmva:3Classes" data-reference-type="autoref" data-reference="fig:jmva:3Classes">[fig:jmva:3Classes]</a>, a class type can be selected in a combo-box. The input boxes <em>No. of Customers (<span class="math inline">\(N\)</span>)</em> referring to closed classes accept only positive integer numbers; the input boxes of the <em>Arrival Rate (<span class="math inline">\(\lambda\)</span>)</em> referring to open classes, accepting positive real numbers (<a href="#fig:jmva:workload" data-reference-type="autoref" data-reference="fig:jmva:workload">[fig:jmva:workload]</a>).</p>
+<p>The <em>Priority</em> column is by default set to 0 to indicate no priority. If increased to a positive integer for a class, it will give more priority to that class. Larger priority values mean that the higher priority classes will receive service with precedence over classes with lower priority values. Identical priority values mean that the classes will receive equal treatment at stations.</p>
+<p>ATTENTION: In order to consider priorities at a given station, a <em>Station Type</em> such as <code>FCFS Preemptive Resume</code> or <code>FCFS Non-Preemptive Head-of-Line</code> must be selected under the <em>Stations</em> panel.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_NL.png" id="fig:jmva:workload" alt="Workload definition of the number of customers of a closed class (N=100) and the arrival rate of an open class (\lambda=3.14)" />
+<figcaption aria-hidden="true">Workload definition of the number of customers of a closed class (<span class="math inline">\(N=100\)</span>) and the arrival rate of an open class (<span class="math inline">\(\lambda=3.14\)</span>)</figcaption>
+</figure>
+</div>
+</section>
+<section id="stations-tab" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3"><span class="header-section-number">2.2.3</span> Stations Tab</h3>
+<p>The number of stations of the model can be specified in the corresponding input area (<a href="#fig:jmva:stationNum" data-reference-type="autoref" data-reference="fig:jmva:stationNum">[fig:jmva:stationNum]</a>) and can be modified using the keyboard or the spin controls.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_stationNum.png" id="fig:jmva:stationNum" alt="Number of stations" />
+<figcaption aria-hidden="true">Number of stations</figcaption>
+</figure>
+</div>
+<p>Using the delete button <img src="images/jmva_x.png" alt="image" /> associated to a specific station, a station can be removed provided that there will be at least one station after the deletion. A similar result may be obtained using spin controls, decreasing stations number; in this case last inserted station will be removed.</p>
+<p>Default station names are <em>Station1</em>, <em>Station2</em>, … <em>StationM</em>. In order to personalize your model, you can change and give names other than default ones.</p>
+<p>In <a href="#fig:jmva:stations" data-reference-type="autoref" data-reference="fig:jmva:stations">[fig:jmva:stations]</a> there is only one station with default name <em>Station4</em> and there are three stations with customized names: <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_4stations.png" id="fig:jmva:stations" alt="Defining the stations type" />
+<figcaption aria-hidden="true">Defining the stations type</figcaption>
+</figure>
+</div>
+<p>A station type can be:</p>
+<ul>
+<li><p><code>Load Independent</code>. A regular queueing station with a finite number of servers.</p></li>
+<li><p><code>Load Dependent</code>. <code>Load Dependent</code> stations are <strong>not supported</strong> for <strong>open class</strong> workloads.</p></li>
+<li><p><code>Delay</code>. A queueing station with an infinite number of servers, used to model pure delays with no queueing.</p></li>
+<li><p><code>Load Independent: FCFS Preemptive Resume</code>. A load-independent station that processes priority according to a preemptive resume policy. That is, upon arrival of a job, the job in service will be preempted and resumed later.</p></li>
+<li><p><code>Load Independent: FCFS Non-Preemptive Head-of-Line</code>. A load-independent station that, upon arrival of a job with higher priority, still continues to finish the job in service irrespectively of its priority value. Priorities will be used only at the instant of completion of the job in service to select the next job to execute.</p></li>
+</ul>
+<p>It is important to define each station <code>type</code> because if a station is <code>Load Dependent</code> a set of <code>service demand</code> - or a set of <code>service times</code> and <code>number of visits</code> - must be defined (one service demand/time for each possible value of queue length inside the station). In <a href="#sec:jmva:ServiceDemand" data-reference-type="autoref" data-reference="sec:jmva:ServiceDemand">[sec:jmva:ServiceDemand]</a> we will explain this concept with more details.</p>
+</section>
+<section id="sec:jmva:ServiceDemand" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4"><span class="header-section-number">2.2.4</span> Service Demands, Service Times and Visits Tabs</h3>
+<p>Service Demands can be defined in two ways:</p>
+<div class="itemize*">
+<p>directly, by entering Service Demands (<span class="math inline">\(D_{kc}\)</span>)</p>
+<p>indirectly, by entering Service Times (<span class="math inline">\(S_{kc}\)</span>) and Visits (<span class="math inline">\(V_{kc}\)</span>)</p>
+</div>
+<p>Service demand <span class="math inline">\(D_{kc}\)</span> is the total service requirement, that is the average amount of time that a customer of class <span class="math inline">\(c\)</span> spends in service at station <span class="math inline">\(k\)</span> during one interaction with the system, i.e. it completes execution. Service time <span class="math inline">\(S_{kc}\)</span> is the average <em>execution</em> time spent by a customer of class <span class="math inline">\(c\)</span> at station <span class="math inline">\(k\)</span> for a single visit at that station (it <em>does not include</em> the waiting time in queue!) while <span class="math inline">\(V_{kc}\)</span> is the average number of visits at that station during a complete execution of the job.</p>
+<p>Remember that it is <span class="math inline">\(D_{kc} = V_{kc} * S_{kc}\)</span> so it is simple to compute the service demands matrix starting from service times and visits matrices. Inverse calculation is performed with the following algorithm: <span class="math display">\[V_{kj} = \left\{
+\begin{array}{ccl} 1 &amp; \textrm{if} &amp; D_{kc} &gt; 0 \\
+0 &amp; \textrm{if} &amp; D_{kc} = 0 \end{array}\right.\]</span> <span class="math display">\[S_{kc} = \left\{ \begin{array}{ccl} D_{kc} &amp; \textrm{if} &amp; D_{kc}
+&gt; 0 \\ 0 &amp; \textrm{if} &amp; D_{kc} = 0 \end{array}\right.\]</span></p>
+<p>ATTENTION: if you define a model with the parameters <code>Service Times</code> and <code>Visits</code>, and later you will use the <code>Service Demands</code>, the values of the <code>Visits</code> will be lost (because, as above explained, they are set to 1).</p>
+<section id="service-demands-tab" class="level4" data-number="2.2.4.1">
+<h4 data-number="2.2.4.1"><span class="header-section-number">2.2.4.1</span> Service Demands Tab</h4>
+<p>In this tab, you can insert directly the <code>Service Demands</code> <span class="math inline">\(D_{kc}\)</span> for each pair {station <span class="math inline">\(k\)</span>, class <span class="math inline">\(c\)</span>}. In <a href="#fig:jmva:ServiceDemandsTab" data-reference-type="autoref" data-reference="fig:jmva:ServiceDemandsTab">[fig:jmva:ServiceDemandsTab]</a> a reference screenshot can be seen: notice that the values of the <span class="math inline">\(D_{kc}\)</span> elements of the <span class="math inline">\(D\)</span>-matrix have already been specified because the <em>default</em> value assigned to <em>newly</em> created stations is <em>zero</em>.</p>
+<div class="center">
+<figure>
+<embed src="images/jmva_serviceDemands.pdf.png" id="fig:jmva:ServiceDemandsTab" />
+<figcaption aria-hidden="true">Example of the <code>Service Demands</code> Tab</figcaption>
+</figure>
+</div>
+<p>In the example of <a href="#fig:jmva:ServiceDemandsTab" data-reference-type="autoref" data-reference="fig:jmva:ServiceDemandsTab">[fig:jmva:ServiceDemandsTab]</a>, each job of type <em>ClosedClass</em> requires an average service demand time of 6 sec to <em>CPU</em>, 10 sec to <em>Disk1</em>, 8 sec to <em>Disk2</em> and 2.5 sec to <em>Station4</em>. On the other hand, a job of type <em>OpenClass</em> requires on average 0.1 sec of <em>CPU</em> time, 0.3 sec of <em>Disk1</em> time, 0.2 sec of <em>Disk2</em> time and 0.15 sec of <em>Station4</em> time to be processed by the system.</p>
+<p>If the model contains any load dependent station, the behavior of <a href="#fig:jmva:LD" data-reference-type="autoref" data-reference="fig:jmva:LD">[fig:jmva:LD]</a> will be shown.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_ld.png" id="fig:jmva:LD" alt="Defining a load dependent station service demand" />
+<figcaption aria-hidden="true">Defining a <em>load dependent</em> station service demand</figcaption>
+</figure>
+</div>
+<p>By double-clicking on <em>LD Settings…</em> button a window will show up and that can be used to insert the values of the service demands for each possible number of customer inside the station. That values can be computed by evaluating an analytic function as shown in <a href="#fig:jmva:LDEdit" data-reference-type="autoref" data-reference="fig:jmva:LDEdit">[fig:jmva:LDEdit]</a>. The list of supported operators and more details are reported in <a href="#sec:jmva:JEP" data-reference-type="autoref" data-reference="sec:jmva:JEP">[sec:jmva:JEP]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_ldEdit.png" id="fig:jmva:LDEdit" alt="Load Dependent editing window" />
+<figcaption aria-hidden="true">Load Dependent editing window</figcaption>
+</figure>
+</div>
+</section>
+<section id="service-times-and-visits-tabs" class="level4" data-number="2.2.4.2">
+<h4 data-number="2.2.4.2"><span class="header-section-number">2.2.4.2</span> Service Times and Visits Tabs</h4>
+<div class="center">
+<figure>
+<embed src="images/jmva_visits.pdf.png" id="fig:jmva:visits" />
+<figcaption aria-hidden="true">Visits Tab</figcaption>
+</figure>
+</div>
+<p>In the former tab you can insert the <code>Service Times</code> <span class="math inline">\(S_{kc}\)</span> for each pair {station <span class="math inline">\(k\)</span>-class <span class="math inline">\(c\)</span>} in the model, in the latter you can enter the visit count <span class="math inline">\(V_{kc}\)</span> (See <a href="#fig:jmva:visits" data-reference-type="autoref" data-reference="fig:jmva:visits">[fig:jmva:visits]</a>).</p>
+<p>The layout of these tabs is similar to the one of the <code>Service Demand Tab</code> described in the previous paragraph. The default value for each element of the <code>Service Times</code> (<span class="math inline">\(S\)</span>) matrix is zero, while it is one for <code>Visits</code>’ matrix elements.</p>
+<p>If current model contains load dependent stations, the behavior of <code>Service Times Tab</code> for their parameterization will be identical to the one described on the previous paragraph for <code>Service Demands Tab</code>. On the other hand <code>Visits Tab</code> behavior will not change as load dependency is a property of service times and not of visits.</p>
+</section>
+</section>
+<section id="sec:jmva:referstat" class="level3" data-number="2.2.5">
+<h3 data-number="2.2.5"><span class="header-section-number">2.2.5</span> Reference Stations Tab</h3>
+<p>The concept of <code>Reference Station</code> is often obscure, and sometimes doubts arise about the actual need of its introduction. A user may argue that s/he may define and solve a model without knowing the existence of such a station. S/he may think that it is sufficient to parameterize the workload (type of classes and intensity), the Service Times and Visits, the Stations, and then select a solution algorithm. However, the knowledge of these parameters implies several assumption that were made <em>implicitly</em>:</p>
+<ul>
+<li><p>the user knows the number of times that a job visit each station during its complete execution</p></li>
+<li><p>the existence of a station external to the model that jobs leave when submitted for execution and join when their execution is completed and exit the model</p></li>
+<li><p>this external station, that may be explicitly represented in the model (typically is a delay station representing the users) or assumed existing by default, by definition is <em>visited only</em> <em>once</em> by the jobs that have completed their execution</p></li>
+<li><p>this external station, referred to as <code>Reference Station</code>, is used to measure the <em>throughput X</em> and <em>response time R</em> (or <em>cycle time</em>) at the <em>system level</em></p></li>
+</ul>
+<p>However, depending on the problem to be solved, it is sometimes necessary to adopt a different level of detail for the analysis of performance than the one of the entire system (typically represented by the Users Station). So, you may need to consider a <code>Reference Station</code> different from the one defined above (external to the system) that could have a number of visits greater than one. To compute the correct values of throughput and response time with respect to this new station it is necessary to scale the value of the visits of all the stations of the model in order to made the visits to it equal to one.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_layRefStat1.png" id="fig:jmva:layoutRefStat1" alt="Example of a three tier intranet with a Reference Station representing the Users" />
+<figcaption aria-hidden="true">Example of a three tier intranet with a <code>Reference Station</code> representing the <em>Users</em></figcaption>
+</figure>
+</div>
+<p>In the model of Fig.<a href="#fig:jmva:layoutRefStat1" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat1">2.13</a> is reported a three tier intranet in which the Reference Station is explicitly represented through the Users station (a delay station).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_refstatJsimUser.png" id="fig:jmva:layoutRefStat2" alt="Selection of the Users station as Reference Station" />
+<figcaption aria-hidden="true">Selection of the <code>Users</code> station as <code>Reference Station</code></figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_SysRespTUSER.png" id="fig:jmva:layoutRefStat3" alt="System Response Time of the model of Fig.2.13 with the Users Station as Reference Station." />
+<figcaption aria-hidden="true"><code>System Response Time</code> of the model of Fig.<a href="#fig:jmva:layoutRefStat1" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat1">2.13</a> with the <code>Users</code> Station as <code>Reference Station</code>.</figcaption>
+</figure>
+</div>
+<p>In Fig.<a href="#fig:jmva:layoutRefStat2" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat2">2.14</a> is shown the selection of the <code>Users</code> station as <code>Reference Station</code>. The corresponding <code>System Response Time</code> is 97.055 sec. A job during its complete execution visit the <code>Web Server</code> 10 times (<span class="math inline">\(V_{Web Server} = 10\)</span>). If the problem requires the computation of the <code>System Response Time</code> with respect to the <code>Web Server</code> (i.e., the time between two consecutive passages in the <code>Web Server</code> by the same job) with the scaling of the visits the new value of <code>System Response Time</code> will be 9.751 sec (see Fig.<a href="#fig:jmva:layoutRefStat4" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat4">2.16</a>).<br />
+</p>
+<div class="center">
+<figure>
+<img src="images/jmva_SysRespTWS.png" id="fig:jmva:layoutRefStat4" alt="System Response Time of the model of Fig.2.13 with the Web Server Station as Reference Station." />
+<figcaption aria-hidden="true"><code>System Response Time</code> of the model of Fig.<a href="#fig:jmva:layoutRefStat1" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat1">2.13</a> with the <code>Web Server</code> Station as <code>Reference Station</code>.</figcaption>
+</figure>
+</div>
+<p><strong>WARNINGS</strong>:<br />
+— if the workload consists of multiple <em>closed classes</em> <strong>all</strong> the classes must have the <em>same</em> <code>Reference Station</code><br />
+— the <em>visits</em> to the <code>Reference Station</code> of <em>all</em> the classes must be different from 0<br />
+— the <code>Reference Station</code> of <em>open classes</em> is selected by default on the <code>Source Station</code><br />
+— if you parameterize the model with the <code>Service Demands</code> <span class="math inline">\(D_i\)</span>, then it is not important which station is selected as <code>Reference</code> because all of them are visited only <em>once</em> with service times <span class="math inline">\(S_i\)</span> equal to the <span class="math inline">\(D_i\)</span>.</p>
+</section>
+<section id="sec:jmva:whatif" class="level3" data-number="2.2.6">
+<h3 data-number="2.2.6"><span class="header-section-number">2.2.6</span> What-if Tab</h3>
+<p>This Tab is used to perform a <code>what-if</code> analysis, i.e., to solve multiple models with different values of a <code>control parameter</code>. <a href="#fig:jmva:whatifDisabled" data-reference-type="autoref" data-reference="fig:jmva:whatifDisabled">[fig:jmva:whatifDisabled]</a> shows the what-if panel when what-if analysis is disabled. In <a href="#fig:jmva:whatifDisabled" data-reference-type="autoref" data-reference="fig:jmva:whatifDisabled">[fig:jmva:whatifDisabled]</a> is shown this panel when what-if analysis is disabled.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_whatifDisabled.png" id="fig:jmva:whatifDisabled" alt="What-if Tab - to enable the analysis of several models" />
+<figcaption aria-hidden="true">What-if Tab - to enable the analysis of several models</figcaption>
+</figure>
+</div>
+<p>The first parameter to be set is the <code>control parameter</code> i.e. the parameter that will be changed to solve different models in a selected range. Five choices are possible:</p>
+<div class="description*">
+<p>disables what-if analysis, so only a single queueing network model, specified in the previous steps, will be solved. This is the <em>default</em> option.</p>
+<p>different models will be executed by changing the <code>number of customers</code> of a single <code>closed</code> class or of every closed class proportionally. This option is available only when current model has at least one closed class.</p>
+<p>different models will be executed by changing <code>arrival rate</code> of a single <code>open</code> class or of every open class proportionally. This option is available only when the current model has at least one open class.</p>
+<p>the total number of customers will be kept constant, but the population mix (i.e. the ratio between <code>number of customers</code> of selected closed class <span class="math inline">\(i\)</span> and the total number of customers in the system <span class="math inline">\(\beta_i = N_i / \sum_k
+N_k\)</span>). This option is available only when the current model has two closed classes.</p>
+<p>different models will be solved changing the <code>service demand</code> value of a given station for a given class or for all classes proportionally. This option is available only for <code>load independent</code> and <code>delay</code> stations.</p>
+</div>
+<p>Whenever a control parameter is selected, the window layout will be changed to allow the selection of a valid range of values for it. For example in <a href="#fig:jmva:whatifDemands" data-reference-type="autoref" data-reference="fig:jmva:whatifDemands">[fig:jmva:whatifDemands]</a>, the <code>Service Demands</code> control parameter was selected. On the bottom of the window, a summarizing table is presented: depending on the selected control parameter, that table is used to show the <em>initial state</em> of the involved parameters. Every class currently selected for what-if analysis is shown in red.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_whatifDemands.png" id="fig:jmva:whatifDemands" alt="What-if Tab - Service Demands" />
+<figcaption aria-hidden="true">What-if Tab - Service Demands</figcaption>
+</figure>
+</div>
+<p>A brief description of each field is now presented:</p>
+<div class="description*">
+<p>available only with <code>Service Demands</code> control parameter. This combo box allows to select at which station service demand values will be modified.</p>
+<p>allows to select for which class the selected parameter will be changed. A special value, namely <code>All classes proportionally</code>, is used to modify the control parameter for each class keeping constant the proportion between different classes<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. This special value is not available in <code>Population Mix</code> analysis as we are changing the proportion of jobs between two closed classes.</p>
+<p>the initial value of what-if analysis. It was chosen to leave this value fixed to the initial value specified by the user in the previous steps to avoid confusions, so this field acts as a reminder. The only exception is when <code>Population Mix</code> is changed, in that case it is allowed to modify this value too.</p>
+<p>the final value of what-if analysis. Please notice that this value can be greater or smaller than <code>From</code> value and is expressed in the same measure unit. Whenever <code>All classes proportionally</code> option is selected, both <code>From</code> and <code>To</code> values are expressed as percentages of initial values (specified in the previous steps and reminded in the table at the bottom of the panel, see <a href="#fig:jmva:whatifDemands" data-reference-type="autoref" data-reference="fig:jmva:whatifDemands">[fig:jmva:whatifDemands]</a>), in the other situations they are considered as absolute values for the chosen parameter.</p>
+<p>this is the chosen number of executions i.e. the number of different models that will be solved. When control parameter is <code>Customer Numbers</code> or <code>Population Mix</code>, the model can be correctly specified only for integer values of population. JMVA will perform a fast computation to find the maximum allowed number of executions given current <code>From</code> and <code>To</code> values: if the user specifies a value bigger than that, JMVA will use the computed value.</p>
+</div>
+</section>
+<section id="comment-tab" class="level3" data-number="2.2.7">
+<h3 data-number="2.2.7"><span class="header-section-number">2.2.7</span> Comment <em>Tab</em></h3>
+<p>In this Tab, a short - optional - comment about the model can be inserted; it will be saved with the other model parameters.</p>
+</section>
+<section id="sec:jmva:JEP" class="level3" data-number="2.2.8">
+<h3 data-number="2.2.8"><span class="header-section-number">2.2.8</span> Expression Evaluator</h3>
+<p>An expression evaluator is used for the definition of service demands or service times of a load dependent station. It allows to specify times as an analytic function of <span class="math inline">\(n\)</span> where <span class="math inline">\(n\)</span> is the number of customer inside the station.</p>
+<p>Expression are evaluated using <em>JFEP</em><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> (Java Fast Expression Parser) package which supports all operators enumerated in <a href="#tab:jmva:Operators" data-reference-type="autoref" data-reference="tab:jmva:Operators">[tab:jmva:Operators]</a> and all functions enumerated in <a href="#tab:jmva:Functions" data-reference-type="autoref" data-reference="tab:jmva:Functions">[tab:jmva:Functions]</a>.</p>
+<div class="center">
+<div id="tab:jmva:Operators">
+<table>
+<caption>List of all supported operators ordered by priority</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Operator</th>
+<th style="text-align: center;">Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Power</td>
+<td style="text-align: center;"><span class="math inline">\(^{\wedge}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Unary Plus, Unary Minus</td>
+<td style="text-align: center;"><span class="math inline">\(+n\)</span>, <span class="math inline">\(-n\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Modulus</td>
+<td style="text-align: center;"><span class="math inline">\(\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Division</td>
+<td style="text-align: center;"><span class="math inline">\(/\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Multiplication</td>
+<td style="text-align: center;"><span class="math inline">\(*\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Addition, Subtraction</td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span>, <span class="math inline">\(-\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="center">
+<div id="tab:jmva:Functions">
+<table>
+<caption>List of supported functions for the load dependent service times</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Function</th>
+<th style="text-align: center;">Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Sine</td>
+<td style="text-align: center;">sin()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Cosine</td>
+<td style="text-align: center;">cos()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Tangent</td>
+<td style="text-align: center;">tan()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Arc Sine</td>
+<td style="text-align: center;">asin()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Arc Cosine</td>
+<td style="text-align: center;">acos()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Arc Tangent</td>
+<td style="text-align: center;">atan()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Hyperbolic Sine</td>
+<td style="text-align: center;">sinh()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Hyperbolic Cosine</td>
+<td style="text-align: center;">cosh()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Hyperbolic Tangent</td>
+<td style="text-align: center;">tanh()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Inverse Hyperbolic Sine</td>
+<td style="text-align: center;">asinh()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Inverse Hyperbolic Cosine</td>
+<td style="text-align: center;">acosh()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Inverse Hyperbolic Tangent</td>
+<td style="text-align: center;">atanh()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Exponential</td>
+<td style="text-align: center;">exp()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Natural Logarithm</td>
+<td style="text-align: center;">ln()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Logarithm base 10</td>
+<td style="text-align: center;">log()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Absolute Value / Magnitude</td>
+<td style="text-align: center;">abs()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Random number <span class="math inline">\([0,1]\)</span></td>
+<td style="text-align: center;">rand()</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Square Root</td>
+<td style="text-align: center;">sqrt()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Sum</td>
+<td style="text-align: center;">sum()</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="model-solution" class="level3" data-number="2.2.9">
+<h3 data-number="2.2.9"><span class="header-section-number">2.2.9</span> Model Solution</h3>
+<p><span id="sec:jmva:solution" label="sec:jmva:solution"></span> The window of Fig.<a href="#fig:jmva:exactme" data-reference-type="ref" data-reference="fig:jmva:exactme">2.19</a> allows the selection of the algorithm to be used to solve the models. If the model is open, standard queuing network algorithms are used (identified with QN). If the model is closed, several exact and approximate solution algorithms are proposed. Fig.<a href="#fig:jmva:exactme" data-reference-type="ref" data-reference="fig:jmva:exactme">2.19</a> shows the exact algorithms. Once selected the algorithm,</p>
+<div class="center">
+<figure>
+<img src="images/jmva_exactme.png" id="fig:jmva:exactme" alt="Drop-down box for the selection of the exact solution algorithm for closed classes" />
+<figcaption aria-hidden="true">Drop-down box for the selection of the exact solution algorithm for closed classes</figcaption>
+</figure>
+</div>
+<p>use <code>Solve</code> command to solve the model. If the model specifies a what-if analysis, please refer to <a href="#sec:jmva:solutionWhatif" data-reference-type="autoref" data-reference="sec:jmva:solutionWhatif">[sec:jmva:solutionWhatif]</a>. Model results will be shown on a separate window, like the one of <a href="#fig:jmva:results" data-reference-type="autoref" data-reference="fig:jmva:results">[fig:jmva:results]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_results.png" id="fig:jmva:results" alt="Model Solution (Throughput Tab)" />
+<figcaption aria-hidden="true">Model Solution (Throughput Tab)</figcaption>
+</figure>
+</div>
+<p>Using the tab selector, all the other computed performance indices can be seen: Throughput, Queue lengths, Residence Times, Utilizations and a synopsis panel with schematic report of input model. Both results and synopsis tab data can be copied to clipboard with the standard <code>CTRL+C</code> keyboard shortcut.</p>
+<p>When open classes are used, the resource saturation control is performed. For multiple class models, the following inequality must be satisfied: <span class="math display">\[{\max_k {\sum_c{\lambda_c * D_{kc}}}} &lt; 1\]</span> where <span class="math inline">\(c\)</span> is the class index and <span class="math inline">\(k\)</span> is the station index. This inequality ensures that no service center is saturated as a result of the combined loads of all the classes. Let us consider, as example, the model with the classes shown in <a href="#fig:jmva:3Classes" data-reference-type="autoref" data-reference="fig:jmva:3Classes">[fig:jmva:3Classes]</a> with the <span class="math inline">\(D\)</span>-matrix shown in <a href="#fig:jmva:ServiceDemandsTab" data-reference-type="autoref" data-reference="fig:jmva:ServiceDemandsTab">[fig:jmva:ServiceDemandsTab]</a> Since <span class="math inline">\(\lambda = 3.14 &lt; 3.33 =
+1 / 0.3 = 1 / D_{max}\)</span> the model is not in saturation and the <code>Solve</code> command will be executed correctly.</p>
+<p>In this example, substituting <span class="math inline">\(D_{\textrm{Disk1-OpenClass}}\)</span> with values <span class="math inline">\(\geq 1/3.14 \approx 0.318\)</span> will cause the saturation of resource <em>Disk1</em> and the error message of <a href="#fig:jmva:saturation" data-reference-type="autoref" data-reference="fig:jmva:saturation">[fig:jmva:saturation]</a> will appear.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_saturation.png" id="fig:jmva:saturation" alt="Input data error message " />
+<figcaption aria-hidden="true">Input data error message </figcaption>
+</figure>
+</div>
+</section>
+<section id="sec:jmva:solutionWhatif" class="level3" data-number="2.2.10">
+<h3 data-number="2.2.10"><span class="header-section-number">2.2.10</span> Model Solution - What-if analysis</h3>
+<p>Use the <code>Solve</code> command to solve the model. During model solution, a progress window, see <a href="#fig:jmva:progress" data-reference-type="autoref" data-reference="fig:jmva:progress">[fig:jmva:progress]</a>, shows up. It displays the cumulative number of models currently solved, the total number of models to be solved and the elapsed time.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_progress.png" id="fig:jmva:progress" alt="Model Solution progress window" />
+<figcaption aria-hidden="true">Model Solution progress window</figcaption>
+</figure>
+</div>
+<p>At the end of the solution, results will be shown in a separate window, see <a href="#fig:jmva:graphical" data-reference-type="autoref" data-reference="fig:jmva:graphical">[fig:jmva:graphical]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_Graphical.png" id="fig:jmva:graphical" alt="Model Solution - Graphical Results Tab" />
+<figcaption aria-hidden="true">Model Solution - Graphical Results Tab</figcaption>
+</figure>
+</div>
+<p>This tab allows to show in a plot the relation between the chosen control parameter (see <a href="#sec:jmva:whatif" data-reference-type="autoref" data-reference="sec:jmva:whatif">[sec:jmva:whatif]</a>) and the performance indices computed by the analytic engine.</p>
+<p>The combo box <code>Performance Index</code> allows to select the performance index to be plotted in the graph, while in the table below, users can select the resource and the class considered.</p>
+<div class="itemize*">
+<p>The first column is fixed and lists all available colors to be used in the graph.</p>
+<p>The second column, named <code>Class</code>, is used to select the class considered in the graph. The special value <code>Aggregate</code> is used for the aggregate measure for all classes. If input model is single-class, the class is selected by default for each row.</p>
+<p>The final column, named <code>Station</code>, is used to select the station considered in the graph. The special value <code>Aggregate</code> is used for the aggregate measure for the entire network. Note that the <code>Aggregate</code> value is not valid when the <code>Utilization</code> performance index is selected.</p>
+</div>
+<p>In addition to the <em>center</em> performance indices (i.e. <code>Throughput</code>, <code>Queue length</code>, <code>Residence Times</code>, <code>Utilization</code>), three <em>system</em> performance indices are provided in the <code>Performance Index</code> combo box (<code>System Response Time</code>, <code>System Throughput</code>, <code>Number of Customers</code>). This <em>system</em> indices can be easily obtained by selecting the special <code>Aggregate</code> value for both <code>Class</code> and <code>Station</code> columns of the corresponding center indices (see <a href="glossary.html#cha:glossary" data-reference-type="autoref" data-reference="cha:glossary">[cha:glossary]</a> for the definition of the performance indices), but they were provided here as <em>shortcuts</em>. As we are referring to aggregate measures, the selection of reference class and station is not significant and, in this case, the table in the left of <a href="#fig:jmva:graphical" data-reference-type="autoref" data-reference="fig:jmva:graphical">[fig:jmva:graphical]</a> will not be shown.</p>
+<p>On the bottom-left corner of the window, users can modify minimum and maximum value of both the horizontal and vertical axes of the plot. JMVA is designed to automatically best-fit the plot in the window but this controls allow the user to specify a custom range or zoom on the plot. Another fast method to perform a zoom operation is to left-click and drag a rectangle on the graphic window (see <a href="#fig:jmva:zoomDrag" data-reference-type="autoref" data-reference="fig:jmva:zoomDrag">[fig:jmva:zoomDrag]</a>) or right-click on it and select <code>Zoom in</code> or <code>Zoom out</code> options. To automatically reset the best-fit scale users can right-click on the graphic window and select <code>Original view</code> option.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_whatIfDrag.png" id="fig:jmva:zoomDrag" alt="Zoom operation on the plot" />
+<figcaption aria-hidden="true">Zoom operation on the plot</figcaption>
+</figure>
+</div>
+<p>The graphic window allows to export plots as image to be included in documents and presentations. To save current graph as image, right-click on the graphic and select <code>Save as…</code> option. A dialog will be shown to request the name of the file and the format. Currently supported format are Portable Network Graphics - PNG - (raster) and Encapsulated PostScript - EPS - (vectorial, currently only black and white).</p>
+<p>The second tab of the solution window, shown in <a href="#fig:jmva:textualResults" data-reference-type="autoref" data-reference="fig:jmva:textualResults">[fig:jmva:textualResults]</a>, is used to display the solutions of each execution of the analytic algorithm.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_textualResults.png" id="fig:jmva:textualResults" alt="Model Solution - Textual Results Tab" />
+<figcaption aria-hidden="true">Model Solution - Textual Results Tab</figcaption>
+</figure>
+</div>
+<p>This Tab has the same structure of the results window without What-if analysis (described in <a href="#sec:jmva:solution" data-reference-type="autoref" data-reference="sec:jmva:solution">[sec:jmva:solution]</a>) but allows to select the execution to be shown in the field <code>Execution Number</code>. By entering requested execution number in the spinner, or using the <em>up</em> and <em>down</em> arrows, user can cycle between all the computed performance indices for each execution. Just below the spinner, a label gives information on the value of the control parameter for the currently selected execution.</p>
+</section>
+<section id="modification-of-a-model" class="level3" data-number="2.2.11">
+<h3 data-number="2.2.11"><span class="header-section-number">2.2.11</span> Modification of a model</h3>
+<p>To modify system parameters return to the main window and enter new data. After the modifications, if you use <code>Solve</code> command, a new window with model result will show. You can <code>save</code> this new model with the previous name - overwriting the previous one - or <code>save</code> it with a different name or in a different directory.</p>
+</section>
+</section>
+<section id="apppalg" class="level2" data-number="2.3">
+<h2 data-number="2.3"><span class="header-section-number">2.3</span> AMVA - Approximate algorithms for closed models</h2>
+<p>The exact MVA is an iterative algorithm. The solution of a closed model with N customers requires the values of indexes computed for the same model with N-1 customers. Thus, to obtain the performance indexes with N customers it is required to solve N models with customer number increasing from 0 to N. The key equation, with a single class workload, that introduces the iterative characteristic of MVA is: <span class="math display">\[A_i(N)=N_i(N-1)
+\label{appeq}\]</span> that states that the number of customers <span class="math inline">\(A_i(N)\)</span> seen by a customer at arrival to station <span class="math inline">\(i\)</span> in a closed model with N customers is equal to the mean number <span class="math inline">\(N_i\)</span> of customers in station <span class="math inline">\(i\)</span> of the same model with <span class="math inline">\(N-1\)</span> customers. As a consequence, the computation time and space required are non negligible, and become very very large with models having multiple class workloads, and high number of resources and customers.<br />
+Approximate algorithms recursively estimate station queue lengths for models with one less customer to compute statistics for models with full population until convergence is reached. The <em>stopping criterion</em> (referred to as <code>Tolerance</code> in the AMVA window, see, e.g., Fig.<a href="#fig:jmva:whatifmet" data-reference-type="ref" data-reference="fig:jmva:whatifmet">2.27</a>) is based on the differences between successive queue lengths that must be less than the tolerance value. The AMVA algorithms replace eq.<a href="#appeq" data-reference-type="ref" data-reference="appeq">[appeq]</a> (or its versions for multiple class workloads) with <em>non-recursive</em> approximations of the type <span class="math display">\[A_i(N) \sim h [N_i(N)]
+\label{appcirca}\]</span> with suitable functions for <span class="math inline">\(h\)</span>.<br />
+</p>
+<div class="center">
+<figure>
+<img src="images/jmva_dropboxmetodi.png" id="fig:jmva:dropbox" alt="Drop-down box for the selection of the approximate solution algorithm" />
+<figcaption aria-hidden="true">Drop-down box for the selection of the <em>approximate</em> solution algorithm</figcaption>
+</figure>
+</div>
+<p>The approximate methods available are listed in the drop-down box of the JMVA window (see Fig.<a href="#fig:jmva:dropbox" data-reference-type="ref" data-reference="fig:jmva:dropbox">2.26</a>). Different algorithms can be selected concurrently using the checkboxes shown in the <code>what-if</code> analysis window (see Fig.<a href="#fig:jmva:whatifmet" data-reference-type="ref" data-reference="fig:jmva:whatifmet">2.27</a>) and their results can be compared directly. The graphics of the performance indexes generated by the algorithms selected in the checkboxes are shown in Fig.<a href="#fig:jmva:graphappro" data-reference-type="ref" data-reference="fig:jmva:graphappro">2.28</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_metodwhatif.png" id="fig:jmva:whatifmet" alt="Checkboxes for the selection of the algorithms used in the what-if analysis" />
+<figcaption aria-hidden="true">Checkboxes for the selection of the algorithms used in the <code>what-if</code> analysis</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_graphicsapp.png" id="fig:jmva:graphappro" alt="Graphics for the comparison of the performance indexes generated by the algorithms selected in the checkboxes of Fig.2.27." />
+<figcaption aria-hidden="true">Graphics for the comparison of the performance indexes generated by the algorithms selected in the checkboxes of Fig.<a href="#fig:jmva:whatifmet" data-reference-type="ref" data-reference="fig:jmva:whatifmet">2.27</a>.</figcaption>
+</figure>
+</div>
+<p>For each class of customers <span class="math inline">\(c\)</span>, the <em>input</em> parameters are the number of customers <span class="math inline">\(N_c\)</span>,the service demands <span class="math inline">\(D_{r,c}\)</span>, and the tolerance. For each station <span class="math inline">\(r\)</span>, the <em>outputs</em> are the throughput <span class="math inline">\(X_{r,c}\)</span>, the number of customers <span class="math inline">\(N_{r,c}\)</span>, the response time <span class="math inline">\(R_{r,c}\)</span>, and the station utilization <span class="math inline">\(U_{r,c}\)</span>.<br />
+The approximate algorithms available are:<br />
+— <code>Chow</code> <span class="citation" data-cites="Chow83">(Chow 1983)</span>: assumes that the station queue lengths are identical in the model with full customer population and in the model with one less customer.<br />
+— <code>Bard-Schweitzer</code> <span class="citation" data-cites="Bard79">(Schweitzer 1979)</span>: assumes that removing a customer from a class affects the queue lengths of only that class and no others. It is more accurate than <em>Chow’s</em> algorithm.<br />
+— <code>Linearizer</code> <span class="citation" data-cites="CNe82">(Chandi and Neuse 1982)</span>: approximates queue lengths for populations with one less customer using information about full population. Using these estimates, new values are computed for full population, and the process is repeated.<br />
+— <code>De Souza-Muntz Linearizer</code> <span class="citation" data-cites="DeM90">(Souza e Silva and Muntz 1990)</span>: reduces complexity of <em>Linearizer</em> by a factor of C (no. of classes). Instead of computing queue lengths for each class and station for N-1 populations, only computes them for each station, as only those are ever used.<br />
+— <code>AQL (Aggregated Queue Length)</code> <span class="citation" data-cites="Zah88">(Zahorjan, Eager, and Sweillam 1988)</span>: improves the <em>Linearizer</em> by a factor of C in terms of time and space, while maintaining almost same accuracy. It uses aggregate per-server queue lengths instead of per-class queue lengths as in <em>Linearizer</em>.<br />
+ <br />
+Specialized AMVA algorithms are also offered for processing models with priority, in particular <code>Chandy-Lakshmi</code> <span class="citation" data-cites="CL">(Chandy and Lakshmi 1983)</span>, <code>Bryant-Krzesinski-Teunissen</code> <span class="citation" data-cites="BKT">(Raymond M. Bryant, Krzesinski, and Teunissen 1983)</span>, <code>Teunissen</code> <span class="citation" data-cites="PrioMVA">(Raymond M. Bryant et al. 1984)</span>, and Sevcik’s <em>Shadow Server</em> method <span class="citation" data-cites="SCA">(Toronto. Computer Systems Research Group and Sevcik 1977)</span>.</p>
+</section>
+<section id="sec:jmva:Menu" class="level2" data-number="2.4">
+<h2 data-number="2.4"><span class="header-section-number">2.4</span> Menu entries</h2>
+<section id="file" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1"><span class="header-section-number">2.4.1</span> File</h3>
+<section id="new" class="level4" data-number="2.4.1.1">
+<h4 data-number="2.4.1.1"><span class="header-section-number">2.4.1.1</span> New</h4>
+<p>Use this command in order to create a new JMVA model.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_new.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+N</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="open" class="level4" data-number="2.4.1.2">
+<h4 data-number="2.4.1.2"><span class="header-section-number">2.4.1.2</span> Open</h4>
+<p>Use this command to open an existing model. You can only open one model at time, to edit two or more models start more than one instance of JMVA. If the current model was modified since its creation or last save action, a popup window will be shown for confirmation.</p>
+<p>It is possible to open not only models saved with JMVA (*.jmva), but also with other programs of the suite (for example JABA *.jaba, JSIM *.jsim and JMODEL<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> *.jmodel). Whenever a data file of another tool is opened, a conversion is performed and error/warnings occurred during conversion will be reported in a window.</p>
+<p>Models are stored in XML format, see <em>JMT system manual</em> for a detailed description.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_open.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+O</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="save" class="level4" data-number="2.4.1.3">
+<h4 data-number="2.4.1.3"><span class="header-section-number">2.4.1.3</span> Save</h4>
+<p>Use this command in order to save the active document with its current name in the selected directory.<br />
+When you save a document for the first time, JMVA displays the Save As dialog box so you can rename your document. If you save a model after its resolution, results are stored with model definition data.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_save.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+S</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exit" class="level4" data-number="2.4.1.4">
+<h4 data-number="2.4.1.4"><span class="header-section-number">2.4.1.4</span> Exit</h4>
+<p>Use this command in order to end a JMVA session. You can also use the Close command on the application Control menu. If current model was modified since its creation or last save action, a popup window will be shown for confirmation.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+Q</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="action" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2"><span class="header-section-number">2.4.2</span> Action</h3>
+<section id="solve" class="level4" data-number="2.4.2.1">
+<h4 data-number="2.4.2.1"><span class="header-section-number">2.4.2.1</span> Solve</h4>
+<p>Use this command when model description is terminated and you want to start the solution of the model. At the end of the process the window in <a href="#fig:jmva:results" data-reference-type="autoref" data-reference="fig:jmva:results">[fig:jmva:results]</a> will popup.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_solve.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+L</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="randomize" class="level4" data-number="2.4.2.2">
+<h4 data-number="2.4.2.2"><span class="header-section-number">2.4.2.2</span> Randomize</h4>
+<p>Use this command in order to insert random values into Service Demands - or Service Times - table. Generated values are automatically adjusted to avoid saturation of resources.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_randomize.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+R</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="import-in-jsim" class="level4" data-number="2.4.2.3">
+<h4 data-number="2.4.2.3"><span class="header-section-number">2.4.2.3</span> Import in JSIM</h4>
+<p>This command will import the current model into JSIM to solve it using simulator. A simple parallel topology is derived from the number of visits at each station and the generated model is equivalent to original one.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_toJSIM.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+G</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="help" class="level3" data-number="2.4.3">
+<h3 data-number="2.4.3"><span class="header-section-number">2.4.3</span> Help</h3>
+<section id="jmva-help" class="level4" data-number="2.4.3.1">
+<h4 data-number="2.4.3.1"><span class="header-section-number">2.4.3.1</span> JMVA Help</h4>
+<p>Use this command to display application help. When you click on a line of the table of content you may access directly to the pages of the manual that describe the argument selected.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shortcut on Toolbar:</td>
+<td style="text-align: left;"><img src="images/jmva_help.png" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accelerator Key:</td>
+<td style="text-align: left;">CTRL+H</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="about" class="level4" data-number="2.4.3.2">
+<h4 data-number="2.4.3.2"><span class="header-section-number">2.4.3.2</span> About</h4>
+<p>Use it in order to display information about JMVA version and credits.</p>
+</section>
+</section>
+</section>
+<section id="examples" class="level2" data-number="2.5">
+<h2 data-number="2.5"><span class="header-section-number">2.5</span> Examples</h2>
+<p>In this section we will describe some examples of model parametrization and solution using MVA exact solver. Step-by-step instructions are provided in five examples:</p>
+<div class="enumerate*">
+<p>A single class closed model with three load independent stations and a delay service center (<a href="#sec:jmva:example1" data-reference-type="autoref" data-reference="sec:jmva:example1">[sec:jmva:example1]</a>)</p>
+<p>A multiclass open model with two classes and three load independent stations (<a href="#sec:jmva:example2" data-reference-type="autoref" data-reference="sec:jmva:example2">[sec:jmva:example2]</a>)</p>
+<p>A single class closed model with a load dependent station and a delay (<a href="#sec:jmva:example3" data-reference-type="autoref" data-reference="sec:jmva:example3">[sec:jmva:example3]</a>)</p>
+<p>A multiclass mixed model with three stations (<a href="#sec:jmva:example4" data-reference-type="autoref" data-reference="sec:jmva:example4">[sec:jmva:example4]</a>)</p>
+<p>A multiclass closed model where a what-if analysis is used to find optimal Population Mix values (<a href="#sec:jmva:example5" data-reference-type="autoref" data-reference="sec:jmva:example5">[sec:jmva:example5]</a>)</p>
+</div>
+<section id="sec:jmva:example1" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1"><span class="header-section-number">2.5.1</span> Example 1 - A model with a single closed class</h3>
+<p>Solve the single class model specified in <a href="#fig:jmva:Example1topology" data-reference-type="autoref" data-reference="fig:jmva:Example1topology">[fig:jmva:Example1topology]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1.png" id="fig:jmva:Example1topology" alt="Example 1 - network topology" />
+<figcaption aria-hidden="true">Example 1 - network topology</figcaption>
+</figure>
+</div>
+<p>The customer class, named <em>ClosedClass</em> has a population of <span class="math inline">\(N
+= 3\)</span> customers.</p>
+<p>There are four stations, three are of load independent type (named <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>) and one is of delay type (named <em>Users</em>). <em>Users</em> delay station represents user’s <em>think time</em> (<span class="math inline">\(Z = 16\)</span> s) between interaction with the system. Service times and visits for stations are reported in <a href="#tab:jmva:example1ServTimes" data-reference-type="autoref" data-reference="tab:jmva:example1ServTimes">[tab:jmva:example1ServTimes]</a>.</p>
+<div class="center">
+<div id="tab:jmva:example1ServTimes">
+<table>
+<caption>Example 1 - service times and visits</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+<th style="text-align: center;">Users</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Service Times [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.006\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.038\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.030\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Visits</td>
+<td style="text-align: right;"><span class="math inline">\(101.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="step-1---classes-tab" class="level4" data-number="2.5.1.1">
+<h4 data-number="2.5.1.1"><span class="header-section-number">2.5.1.1</span> Step 1 - Classes Tab</h4>
+<div class="itemize*">
+<p>use New command to create a new jMVA document</p>
+<p>by default, you have already a <code>Closed</code> class</p>
+<p>if you like, substitute default <em>Class1</em> name with a customized one (<em>ClosedClass</em> in our example)</p>
+<p>complete the table with workload intensity (number of customers). Remember that intensity of a closed class N must be a positive integer number; in this case, 3 customers</p>
+</div>
+<p>At the end of this step, the <code>Classes Tab</code> should look like in <a href="#fig:jmva:example1Classes" data-reference-type="autoref" data-reference="fig:jmva:example1Classes">[fig:jmva:example1Classes]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1Class.png" id="fig:jmva:example1Classes" alt="Example 1 - input data (Classes Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Classes Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-2---stations-tab" class="level4" data-number="2.5.1.2">
+<h4 data-number="2.5.1.2"><span class="header-section-number">2.5.1.2</span> Step 2 - Stations Tab</h4>
+<div class="itemize*">
+<p>click on <code>Next &gt;</code> to switch to <code>Stations Tab</code></p>
+<p>digit number 4 into stations number textbox or select number 4 using spin controls or push <em>New Station</em> button three times. Now your model has four <code>Load Independent</code> stations with a default name</p>
+<p>if you want you can change station names. Substitute <em>CPU</em> for default name <em>Station1</em>, substitute <em>Disk1</em> for default name <em>Station2</em>, substitute <em>Disk2</em> for default name <em>Station3</em> and substitute <em>Users</em> for default name <em>Station4</em></p>
+<p>change the type of last inserted station; <em>Users</em> station is a <code>Delay (Infinite Server)</code></p>
+</div>
+<p>At the end of this step, the <code>Stations Tab</code> should look like <a href="#fig:jmva:example1Stations" data-reference-type="autoref" data-reference="fig:jmva:example1Stations">[fig:jmva:example1Stations]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1Stations.png" id="fig:jmva:example1Stations" alt="Example 1 - input data (Stations Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Stations Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-3---service-times-and-visits-tabs" class="level4" data-number="2.5.1.3">
+<h4 data-number="2.5.1.3"><span class="header-section-number">2.5.1.3</span> Step 3 - Service Times and Visits Tabs</h4>
+<div class="itemize*">
+<p>use <code>Next &gt;</code> command to switch to <code>Service Demands Tab</code></p>
+<p>press <em>Service Time and Visit</em> button as you do not know the Service Demands of the three stations: in this case Service Times and number of Visits should be typed. After button pressure, the <code>Service Demands Tab</code> will be hidden and <code>Service times Tab</code> and <code>Visit Tab</code> will appear</p>
+<p>you can input all Service Times in the table. Remember that Service Time of the <em>Users</em> station, of delay type, is <em>think time</em> <span class="math inline">\(Z\)</span>, in this case <span class="math inline">\(16\)</span> s</p>
+</div>
+<p>At this point, the <code>Service Times Tab</code> should look like <a href="#fig:jmva:example1Service" data-reference-type="autoref" data-reference="fig:jmva:example1Service">[fig:jmva:example1Service]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1Service.png" id="fig:jmva:example1Service" alt="Example 1 - input data (Service Times Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Service Times Tab)</figcaption>
+</figure>
+</div>
+<div class="itemize*">
+<p>use <code>Next &gt;</code> command to switch to <code>Visits Tab</code></p>
+<p>input numbers of visits for all centers in the table. In this case the number of visits of the <em>Users</em>, the infinite server station, is equal to 1 since a customer at the end of an interaction with the system visits this station.</p>
+</div>
+<p>At the end of this step, the <code>Visits Tab</code> looks like <a href="#fig:jmva:example1Visits" data-reference-type="autoref" data-reference="fig:jmva:example1Visits">[fig:jmva:example1Visits]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1Visits.png" id="fig:jmva:example1Visits" alt="Example 1 - input data (Visits Tab)" />
+<figcaption aria-hidden="true">Example 1 - input data (Visits Tab)</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-4---model-resolution" class="level4" data-number="2.5.1.4">
+<h4 data-number="2.5.1.4"><span class="header-section-number">2.5.1.4</span> Step 4 - Model Resolution</h4>
+<p>Use <code>Solve</code> command to start the solution of the input model. Model results will be displayed in a new window like the one of <a href="#fig:jmva:example1Throughput" data-reference-type="autoref" data-reference="fig:jmva:example1Throughput">[fig:jmva:example1Throughput]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1throughput.png" id="fig:jmva:example1Throughput" alt="Example 1 - output data (Throughput Tab)" />
+<figcaption aria-hidden="true">Example 1 - output data (Throughput Tab)</figcaption>
+</figure>
+</div>
+<p>Since we are considering a single-class model, all results in the column <em>Aggregate</em> correspond to the results in the <em>ClosedClass</em> column.</p>
+<p>JMVA computes Residence Times <span class="math inline">\(W_k\)</span>, Throughputs <span class="math inline">\(X_k\)</span>, Queue lengths <span class="math inline">\(Q_k\)</span> and Utilizations <span class="math inline">\(U_k\)</span> for all stations <span class="math inline">\(k\)</span>. The algorithm begins with the known solution for the network with zero customers, and progressively increases the population up to <span class="math inline">\(N\)</span> that, in this example, is three. Note that the aggregate <em>Residence Time</em> is the <em>System Response Time</em> measure and the aggregate <em>Queue Length</em> (in the new versions this index has been referred to as <em>Number of Customers</em>) is the average number of customers in the system.</p>
+<p>Using tab selector, you can change tab and see <em>Queue length, Residence Times, Utilizations</em> and a synopsis panel with a schematic report of the model (<a href="#fig:jmva:example1results" data-reference-type="autoref" data-reference="fig:jmva:example1results">[fig:jmva:example1results]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example1results.png" id="fig:jmva:example1results" alt="Example 1 - output data (Synopsis Tab)" />
+<figcaption aria-hidden="true">Example 1 - output data (Synopsis Tab)</figcaption>
+</figure>
+</div>
+<p>The computed performance indices are shown in <a href="#tab:jmva:example1results" data-reference-type="autoref" data-reference="tab:jmva:example1results">[tab:jmva:example1results]</a>. Note that the <em>utilization</em> of a delay station (<em>users</em>) is the average number of customers in the station, therefore it may be greater than 1.</p>
+<div class="center">
+<div id="tab:jmva:example1results">
+<table>
+<caption>Example 1 - model outputs</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Aggregate</th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+<th style="text-align: center;">Users</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Throughput [job/s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.144\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.540\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.637\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.758\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.144\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Queue Length [job]</td>
+<td style="text-align: right;"><span class="math inline">\(3.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.193\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.410\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.194\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.303\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Residence Time [s]</td>
+<td style="text-align: right;"><span class="math inline">\(20.839\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.643\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.847\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.349\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Utilization</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: right;"><span class="math inline">\(0.087\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.328\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.172\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.303\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="sec:jmva:example2" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2"><span class="header-section-number">2.5.2</span> Example 2 - A model with two open classes</h3>
+<p>Solve the multiclass open model specified in <a href="#fig:jmva:Example2topology" data-reference-type="autoref" data-reference="fig:jmva:Example2topology">[fig:jmva:Example2topology]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example2.png" id="fig:jmva:Example2topology" alt="Example 2 - network topology" />
+<figcaption aria-hidden="true">Example 2 - network topology</figcaption>
+</figure>
+</div>
+<p>The model is characterized by two open classes <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with arrival rate (the workload intensity <span class="math inline">\(\lambda\)</span>) respectively of <span class="math inline">\(\lambda_A = 0.15\)</span> job/s and <span class="math inline">\(\lambda_B=0.32\)</span> job/s. There are three stations of load independent type, identified with names <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>. Service times and visits for stations are shown in <a href="#tab:jmva:example2ServTimes" data-reference-type="autoref" data-reference="tab:jmva:example2ServTimes">[tab:jmva:example2ServTimes]</a> and <a href="#tab:jmva:example2Visits" data-reference-type="autoref" data-reference="tab:jmva:example2Visits">[tab:jmva:example2Visits]</a>.</p>
+<div class="center">
+<div id="tab:jmva:example2ServTimes">
+<table>
+<caption>Example 2 - service times</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Class <span class="math inline">\(A\)</span> [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.006\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.038\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.030\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Class <span class="math inline">\(B\)</span> [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.014\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.062\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.080\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="center">
+<div id="tab:jmva:example2Visits">
+<table>
+<caption>Example 2 - number of visits</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">CPU</th>
+<th style="text-align: center;">Disk1</th>
+<th style="text-align: center;">Disk2</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Class <span class="math inline">\(A\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(101.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40.0\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Class <span class="math inline">\(B\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(44.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27.0\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Since this model is similar to the network of <a href="#fig:jmva:Example1topology" data-reference-type="autoref" data-reference="fig:jmva:Example1topology">[fig:jmva:Example1topology]</a> solved in <a href="#sec:jmva:example1" data-reference-type="autoref" data-reference="sec:jmva:example1">[sec:jmva:example1]</a>, we will show how to easily create it from a saved copy of Example 1:</p>
+<div class="enumerate*">
+<p>Open the saved instance of Example 1 model</p>
+<p>Go to <code>Classes Tab</code>, change <em>ClosedClass</em> name to <em>A</em>, change its type to <code>Open</code> and set its arrival rate to <span class="math inline">\(\lambda_A = 0.15\)</span> job/s.</p>
+<p>Click on <em>New Class</em> button, set name of new class to <em>B</em>, change its type to <code>Open</code> and set its arrival rate to <span class="math inline">\(\lambda_B = 0.32\)</span> job/s.</p>
+<p>Go to <code>Stations Ta</code>b and remove <em>Users</em> delay center.</p>
+<p>Go to <code>Service Times Tab</code> and set service times for Class <span class="math inline">\(B\)</span> according to <a href="#tab:jmva:example2ServTimes" data-reference-type="autoref" data-reference="tab:jmva:example2ServTimes">[tab:jmva:example2ServTimes]</a>.</p>
+<p>Go to <code>Visits Tab</code> and set visits for Class <span class="math inline">\(B\)</span> according to <a href="#tab:jmva:example2Visits" data-reference-type="autoref" data-reference="tab:jmva:example2Visits">[tab:jmva:example2Visits]</a>.</p>
+<p>Select <code>Solve</code> action.</p>
+</div>
+<p>The <code>Synopsis Tab</code> with a schematic report of the model created is shown on <a href="#fig:jmva:example2results" data-reference-type="autoref" data-reference="fig:jmva:example2results">[fig:jmva:example2results]</a>, while the computed performance indices of this model are shown in <a href="#tab:jmva:example2results" data-reference-type="autoref" data-reference="tab:jmva:example2results">[tab:jmva:example2results]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example2results.png" id="fig:jmva:example2results" alt="Example 2 - output data (Synopsis Tab)" />
+<figcaption aria-hidden="true">Example 2 - output data (Synopsis Tab)</figcaption>
+</figure>
+</div>
+<div class="center">
+<div id="tab:jmva:example2results">
+<table>
+<caption>Example 2 - model outputs</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td colspan="4" style="text-align: center;">Class <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Aggregate</td>
+<td style="text-align: center;">CPU</td>
+<td style="text-align: center;">Disk1</td>
+<td style="text-align: center;">Disk2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Throughput [job/s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.150\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.150\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Queue Length [job]</td>
+<td style="text-align: right;"><span class="math inline">\(2.529\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.128\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.004\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.398\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Residence Time [s]</td>
+<td style="text-align: right;"><span class="math inline">\(16.863\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.851\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.695\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.317\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Utilization</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: right;"><span class="math inline">\(0.091\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.342\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.180\)</span></td>
+</tr>
+<tr class="odd">
+<td colspan="5" style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td colspan="5" style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td colspan="4" style="text-align: center;">Class <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Aggregate</td>
+<td style="text-align: center;">CPU</td>
+<td style="text-align: center;">Disk1</td>
+<td style="text-align: center;">Disk2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Throughput [job/s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.320\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.080\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.120\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.640\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Queue Length [job]</td>
+<td style="text-align: right;"><span class="math inline">\(6.575\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.277\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.932\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.366\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Residence Time [s]</td>
+<td style="text-align: right;"><span class="math inline">\(20.548\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.865\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.913\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.770\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Utilization</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: right;"><span class="math inline">\(0.197\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.317\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.691\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="sec:jmva:example3" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3"><span class="header-section-number">2.5.3</span> Example 3 - A model with a load dependent station</h3>
+<p>The network is shown in <a href="#fig:jmva:Example3topology" data-reference-type="autoref" data-reference="fig:jmva:Example3topology">[fig:jmva:Example3topology]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example3.png" id="fig:jmva:Example3topology" alt="Example 3 - network topology" />
+<figcaption aria-hidden="true">Example 3 - network topology</figcaption>
+</figure>
+</div>
+<p>It comprises only two stations: one is of delay type (named <em>Users</em>) and the other is a load dependent station (named <em>Station</em>). This model has one closed class only with <span class="math inline">\(N=8\)</span> customers. The user’s <em>think time</em> is <span class="math inline">\(Z = 21\)</span> s, while the service demands for the load dependent <em>Station</em>, shown in <a href="#tab:jmva:example3ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example3ServDemands">[tab:jmva:example3ServDemands]</a>, are function of <span class="math inline">\(n\)</span>: number of customers in the station (<span class="math inline">\(D(n) = n + 1/n\)</span>).</p>
+<div class="center">
+<div id="tab:jmva:example3ServDemands">
+<table>
+<caption>Example 3 - service demands for <em>Station</em>, a load-dependent service center</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(6\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(7\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(8\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(D(n)\)</span> [s]</td>
+<td style="text-align: center;"><span class="math inline">\(2.00\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.33\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4.25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5.20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6.17\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7.14\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8.13\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="step-1---classes-tab-1" class="level4" data-number="2.5.3.1">
+<h4 data-number="2.5.3.1"><span class="header-section-number">2.5.3.1</span> Step 1 - Classes Tab</h4>
+<p>The instructions that are the same given in Step 1 of <a href="#sec:jmva:example1" data-reference-type="autoref" data-reference="sec:jmva:example1">[sec:jmva:example1]</a>; in this case <span class="math inline">\(N\)</span> must be 8.</p>
+</section>
+<section id="step-2---stations-tab-1" class="level4" data-number="2.5.3.2">
+<h4 data-number="2.5.3.2"><span class="header-section-number">2.5.3.2</span> Step 2 - Stations Tab</h4>
+<p>The instructions are given in Step 2 of <a href="#sec:jmva:example1" data-reference-type="autoref" data-reference="sec:jmva:example1">[sec:jmva:example1]</a>; in this case the model has two stations: a Load Dependent station and a Delay Center.</p>
+</section>
+<section id="step-3---service-demands-tab" class="level4" data-number="2.5.3.3">
+<h4 data-number="2.5.3.3"><span class="header-section-number">2.5.3.3</span> Step 3 - Service Demands Tab</h4>
+<div class="enumerate*">
+<p>use <code>Next &gt;</code> command to switch to <code>Service Demands Tab</code></p>
+<p>double-click on cell with text <em>LD Setting…</em> to open the editor of load dependent service demands in a separate window, shown in <a href="#fig:jmva:example3ldBefore" data-reference-type="autoref" data-reference="fig:jmva:example3ldBefore">[fig:jmva:example3ldBefore]</a>.</p>
+<p>it is not mandatory to insert all values one-by-one. You can click or drag to select cells, enter the expression <span class="math inline">\(n + 1/n\)</span> into the textbox at the bottom of the window and click the <em>Evaluate</em> button.</p>
+<p>at the end of this phase, editor window looks like <a href="#fig:jmva:example3ldAfter" data-reference-type="autoref" data-reference="fig:jmva:example3ldAfter">[fig:jmva:example3ldAfter]</a>. Now you may press <em>OK</em> button to confirm changes and return to JMVA main window.</p>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_example3ldBefore.png" id="fig:jmva:example3ldBefore" alt="Example 3 - editor for the description of service demands for a load dependent station corresponding to the different number of customers before the parametrization" />
+<figcaption aria-hidden="true">Example 3 - editor for the description of service demands for a load dependent station corresponding to the different number of customers before the parametrization</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_example3ldAfter.png" id="fig:jmva:example3ldAfter" alt="Example 3 - editor for the description of service demands for a load dependent station. In this case an arithmetic function has been defined: S(n)=n+1/n" />
+<figcaption aria-hidden="true">Example 3 - editor for the description of service demands for a load dependent station. In this case an arithmetic function has been defined: <span class="math inline">\(S(n)=n+1/n\)</span></figcaption>
+</figure>
+</div>
+</section>
+<section id="step-4---model-solution" class="level4" data-number="2.5.3.4">
+<h4 data-number="2.5.3.4"><span class="header-section-number">2.5.3.4</span> Step 4 - Model Solution</h4>
+<p>Use <code>Solve</code> command to resolve the model, results are shown in <a href="#tab:jmva:example4results" data-reference-type="autoref" data-reference="tab:jmva:example4results">[tab:jmva:example4results]</a>. A summary of the solution algorithms implemented in JMVA in given in Table <a href="#tab:Algo" data-reference-type="ref" data-reference="tab:Algo">2.9</a> and are described later in the manual.</p>
+<div id="tab:Algo">
+<table>
+<caption>Solution algorithms implemented in JMVA.</caption>
+<thead>
+<tr class="header">
+<th colspan="2" style="text-align: center;"><em>ALGORITHMS</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">EXACT</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">MVA</td>
+<td style="text-align: center;">Mean-Value Analysis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">RECAL</td>
+<td style="text-align: center;">Recursion by Chain Algorithm</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">CoMoM</td>
+<td style="text-align: center;">Class-Oriented Method of Moments</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Tree MVA</td>
+<td style="text-align: center;">Mean-Value Analysis for Sparse Networks</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">APPROXIMATE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Chow</td>
+<td style="text-align: center;">Approximate MVA</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bard-Schweitzer</td>
+<td style="text-align: center;">Approximate MVA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">AQL</td>
+<td style="text-align: center;">Aggregate Queue Length Approximate MVA</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Linearizer</td>
+<td style="text-align: center;">Approximate MVA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">DeSouza-Muntz</td>
+<td style="text-align: center;">Faster Linearizer, Approximate MVA</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Logistic Sampling</td>
+<td style="text-align: center;">Normalizing Constant Approximation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">PRIORITY</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Chandy-Lakshmi</td>
+<td style="text-align: center;">Preemptive Priority Queues Approximate MVA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Bryant-Krzesinski-Teunissen</td>
+<td style="text-align: center;">MVA for Preemptive and Non-Preemptive Priorities</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Shadow Server</td>
+<td style="text-align: center;">Sevcik’s MVA Preemptive Resume Priority Approximation</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span id="tab:Algo" label="tab:Algo"></span></p>
+<div class="center">
+<div id="tab:jmva:example4results">
+<table>
+<caption>Example 4 - model outputs</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Aggregate</th>
+<th style="text-align: center;">Station</th>
+<th style="text-align: center;">Users</th>
+<th style="text-align: right;"></th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Throughput [job/s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.234\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.234\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.234\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Queue Length [job]</td>
+<td style="text-align: right;"><span class="math inline">\(8.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.080\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.920\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Residence Time [s]</td>
+<td style="text-align: right;"><span class="math inline">\(34.149\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.149\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.000\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Utilization</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: right;"><span class="math inline">\(0.810\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.973\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="sec:jmva:example4" class="level3" data-number="2.5.4">
+<h3 data-number="2.5.4"><span class="header-section-number">2.5.4</span> Example 4 - A model with one open and one closed class</h3>
+<p>The mixed queueing network model is shown in <a href="#fig:jmva:Example4topology" data-reference-type="autoref" data-reference="fig:jmva:Example4topology">[fig:jmva:Example4topology]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example4.png" id="fig:jmva:Example4topology" alt="Example 4 - network topology" />
+<figcaption aria-hidden="true">Example 4 - network topology</figcaption>
+</figure>
+</div>
+<p>Workload intensities: the open class has an arrival rate <span class="math inline">\(\lambda =
+1\)</span> job/s, the closed class has a customers number <span class="math inline">\(N = 57\)</span>. Service demands are shown in <a href="#tab:jmva:example4ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example4ServDemands">[tab:jmva:example4ServDemands]</a>.</p>
+<div class="center">
+<div id="tab:jmva:example4ServDemands">
+<table>
+<caption>Example 4 - service demands</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Station1</th>
+<th style="text-align: center;">Station2</th>
+<th style="text-align: center;">Station3</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">OpenClass [s]</td>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ClosedClass [s]</td>
+<td style="text-align: right;"><span class="math inline">\(10.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.0\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="step-1---classes-tab-2" class="level4" data-number="2.5.4.1">
+<h4 data-number="2.5.4.1"><span class="header-section-number">2.5.4.1</span> Step 1 - Classes Tab</h4>
+<p>Follow the instructions of Step 1 in the previous examples; the <code>Classes Tab</code> is shown in <a href="#fig:jmva:example4Class" data-reference-type="autoref" data-reference="fig:jmva:example4Class">[fig:jmva:example4Class]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example4Class.png" id="fig:jmva:example4Class" alt="Example 4 - Class Tab" />
+<figcaption aria-hidden="true">Example 4 - Class Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-2---stations-tab-2" class="level4" data-number="2.5.4.2">
+<h4 data-number="2.5.4.2"><span class="header-section-number">2.5.4.2</span> Step 2 - Stations Tab</h4>
+<p>Follow the instructions of Step 2 in the previous examples; in this case the model has three Load Independent stations (see <a href="#fig:jmva:example4Stations" data-reference-type="autoref" data-reference="fig:jmva:example4Stations">[fig:jmva:example4Stations]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example4Stations.png" id="fig:jmva:example4Stations" alt="Example 4 - Stations Tab" />
+<figcaption aria-hidden="true">Example 4 - Stations Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-3---service-demands-tab-1" class="level4" data-number="2.5.4.3">
+<h4 data-number="2.5.4.3"><span class="header-section-number">2.5.4.3</span> Step 3 - Service Demands Tab</h4>
+<p>Follow the instructions of Step 3 in the previous examples and define service demands for both classes as illustrated in <a href="#tab:jmva:example4ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example4ServDemands">[tab:jmva:example4ServDemands]</a> (see <a href="#fig:jmva:example4Services" data-reference-type="autoref" data-reference="fig:jmva:example4Services">[fig:jmva:example4Services]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example4Services.png" id="fig:jmva:example4Services" alt="Example 4 - Service Demands Tab" />
+<figcaption aria-hidden="true">Example 4 - Service Demands Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-4---model-solution-1" class="level4" data-number="2.5.4.4">
+<h4 data-number="2.5.4.4"><span class="header-section-number">2.5.4.4</span> Step 4 - Model Solution</h4>
+<p>Use <code>Solve</code> command. Results can be verified by computing the <em>equivalent model</em>, where the open class “slows down” the closed class by subtracting utilization to it:</p>
+<p><span class="math display">\[\begin{aligned}
+D_{1}^{eq}&amp;=&amp;\frac{D_{1,ClosedClass}}{1- \lambda * D_{1,OpenClass}} = 20 s\\
+D_{2}^{eq}&amp;=&amp;\frac{D_{2,ClosedClass}}{1- \lambda * D_{2,OpenClass}} = 20 s\\
+D_{3}^{eq}&amp;=&amp;\frac{D_{3,ClosedClass}}{1- \lambda * D_{3,OpenClass}} = 20 s\\\end{aligned}\]</span> The MVA algorithm is used to solve the equivalent closed model. The number of customers of the closed class is <span class="math inline">\(57\)</span>, and the exact MVA technique should require the solution of other <span class="math inline">\(56\)</span> models with smaller population. In this particular case, the formula used to compute the throughput can be simplified because the Service Demands are all identical:</p>
+<p><span class="math display">\[\begin{aligned}
+X^{eq}(N)&amp;=&amp;\frac{N}{\sum_{k=1}^{3} D_{k}^{eq} + \sum_{k=1}^{3}
+\left[D_{k}^{eq}*Q_{k}^{eq}(N-1)\right]}\\
+&amp;=&amp;\frac{N}{60 + 20*\sum_{k=1}^{3}
+Q_{k}^{eq}(N-1)}\\
+&amp;=&amp;\frac{N}{60 + 20*(N-1)}\\
+\\
+\\
+X^{eq}(57)&amp;=&amp;0.048305 \textrm{ job/s}\end{aligned}\]</span></p>
+<p>The throughput for the closed class is <span class="math inline">\(X_{ClosedClass} =
+X^{eq} = 0.048305\)</span> job/s while the throughput for the open class coincide with its arrival rate <span class="math inline">\(X_{OpenClass} = \lambda\)</span>. As visits were not specified, they have been considered equal to one: that is why throughput is equal at each station for each class (see <a href="#fig:jmva:example4Throughput" data-reference-type="autoref" data-reference="fig:jmva:example4Throughput">[fig:jmva:example4Throughput]</a>), i.e. the solved model consists of 3 stations that are sequentially connected with feedback.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example4Throughput.png" id="fig:jmva:example4Throughput" alt="Example 4 - throughput" />
+<figcaption aria-hidden="true">Example 4 - throughput</figcaption>
+</figure>
+</div>
+<p>Queue lenghts can be computed with the following formulas: <span class="math display">\[\begin{aligned}
+Q_{k,ClosedClass}(N)&amp;=&amp;Q_k^{eq}(N)\\
+Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedClass}(N)\right]}{1-\lambda*D_{k,OpenClass}}\end{aligned}\]</span></p>
+<p>And the results will be equal to the ones shown in <a href="#fig:jmva:example4Queue" data-reference-type="autoref" data-reference="fig:jmva:example4Queue">[fig:jmva:example4Queue]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example4Queue.png" id="fig:jmva:example4Queue" alt="Example 4 - queue lengths" />
+<figcaption aria-hidden="true">Example 4 - queue lengths</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec:jmva:example5" class="level3" data-number="2.5.5">
+<h3 data-number="2.5.5"><span class="header-section-number">2.5.5</span> Example 5 - Identification of the Optimal Population Mix with a two-class workload</h3>
+<p>Let us perform a what-if analysis to find the optimal population mix that will maximize <code>System Throughput</code> and minimize <code>System Response Time</code> in the model shown in <a href="#fig:jmva:Example5topology" data-reference-type="autoref" data-reference="fig:jmva:Example5topology">[fig:jmva:Example5topology]</a>. This point corresponds to the maximum value of <code>System Power</code> (see par.<a href="jsimgraph.html#perfinde" data-reference-type="ref" data-reference="perfinde">3.7</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example5.png" id="fig:jmva:Example5topology" alt="Example 5 - network topology" />
+<figcaption aria-hidden="true">Example 5 - network topology</figcaption>
+</figure>
+</div>
+<p>This model consists of two closed classes of customers <em>Class1</em> and <em>Class2</em>, and three load independent stations <em>Station1</em>, <em>Station2</em> and <em>Station3</em> with the service demands shown in <a href="#tab:jmva:example5ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example5ServDemands">[tab:jmva:example5ServDemands]</a>. The total population of the model, i.e., the global number of customers of the two classes, is fixed to <span class="math inline">\(N=20\)</span>.</p>
+<div class="center">
+<div id="tab:jmva:example5ServDemands">
+<table>
+<caption>Example 5 - service demands</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Station1</th>
+<th style="text-align: center;">Station2</th>
+<th style="text-align: center;">Station3</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Class1 [s]</td>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Class2 [s]</td>
+<td style="text-align: right;"><span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="step-1---classes-tab-3" class="level4" data-number="2.5.5.1">
+<h4 data-number="2.5.5.1"><span class="header-section-number">2.5.5.1</span> Step 1 - Classes Tab</h4>
+<p>Follow the instructions of Step 1 in the previous examples; as we will change population mix, initial allocation of the <span class="math inline">\(N=20\)</span> jobs is irrelevant. For example we can allocate <span class="math inline">\(N_1=10\)</span> jobs to <em>Class1</em> and <span class="math inline">\(N_2=10\)</span> jobs to <em>Class2</em>. The <code>Classes Tab</code> is shown in <a href="#fig:jmva:example5Class" data-reference-type="autoref" data-reference="fig:jmva:example5Class">[fig:jmva:example5Class]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example5Class.png" id="fig:jmva:example5Class" alt="Example 5 - Class Tab" />
+<figcaption aria-hidden="true">Example 5 - Class Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-2---stations-tab-3" class="level4" data-number="2.5.5.2">
+<h4 data-number="2.5.5.2"><span class="header-section-number">2.5.5.2</span> Step 2 - Stations Tab</h4>
+<p>Follow the instructions of Step 2 in the previous examples; in this case the model has three Load Independent stations (see <a href="#fig:jmva:example5Stations" data-reference-type="autoref" data-reference="fig:jmva:example5Stations">[fig:jmva:example5Stations]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example5Stations.png" id="fig:jmva:example5Stations" alt="Example 5 - Stations Tab" />
+<figcaption aria-hidden="true">Example 5 - Stations Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-3---service-demands-tab-2" class="level4" data-number="2.5.5.3">
+<h4 data-number="2.5.5.3"><span class="header-section-number">2.5.5.3</span> Step 3 - Service Demands Tab</h4>
+<p>Follow the instructions of Step 3 in the previous examples and define service demands for both classes as illustrated in <a href="#tab:jmva:example5ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example5ServDemands">[tab:jmva:example5ServDemands]</a> (see <a href="#fig:jmva:example5Services" data-reference-type="autoref" data-reference="fig:jmva:example5Services">[fig:jmva:example5Services]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example5Services.png" id="fig:jmva:example5Services" alt="Example 5 - Service Demands Tab" />
+<figcaption aria-hidden="true">Example 5 - Service Demands Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-4---what-if-tab" class="level4" data-number="2.5.5.4">
+<h4 data-number="2.5.5.4"><span class="header-section-number">2.5.5.4</span> Step 4 - What-if Tab</h4>
+<div class="enumerate*">
+<p>use <code>Next &gt;</code> to switch to <code>What-if Tab</code></p>
+<p>Select <code>Population Mix</code> as a <em>control parameter</em> of the analysis in the combo box, several fields will be shown below.</p>
+<p><em>Class1</em> is already selected, by default, as reference class for the what-if analysis. This means that <span class="math inline">\(\beta_i\)</span> values in <code>From</code> and <code>To</code> fields are referred to <em>Class1</em>.</p>
+<p>By default, JMVA suggests the minimum allowed value of <span class="math inline">\(\beta_1\)</span> in the <code>From</code> field and its the maximum value in the <code>To</code> field<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. Since we want to find the optimal value in the entire interval, we leave this unchanged.</p>
+<p>we want to perform the maximum number of allowed executions, so we enter a big number in the <code>Steps</code> field (<span class="math inline">\(100\)</span> for example). JMVA will automatically calculate the maximum number of allowed executions provided that the number of customers for each class must be an integer and will report <span class="math inline">\(19\)</span>.</p>
+</div>
+<p>At the end of this phase, the What-if Tab will look like <a href="#fig:jmva:example5Whatif" data-reference-type="autoref" data-reference="fig:jmva:example5Whatif">[fig:jmva:example5Whatif]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example5Whatif.png" id="fig:jmva:example5Whatif" alt="Example 5 - What-if Tab" />
+<figcaption aria-hidden="true">Example 5 - What-if Tab</figcaption>
+</figure>
+</div>
+</section>
+<section id="step-5---model-solution" class="level4" data-number="2.5.5.5">
+<h4 data-number="2.5.5.5"><span class="header-section-number">2.5.5.5</span> Step 5 - Model Solution</h4>
+<p>Use <code>Solve</code> command. In the <code>Graphical Results Tab</code> select <code>System Response Time</code> and <code>System Throughput</code> as <em>Performance Index</em> (<a href="#fig:jmva:example5SystemResponse" data-reference-type="autoref" data-reference="fig:jmva:example5SystemResponse">[fig:jmva:example5SystemResponse]</a> and <a href="#fig:jmva:example5SystemThroughput" data-reference-type="autoref" data-reference="fig:jmva:example5SystemThroughput">[fig:jmva:example5SystemThroughput]</a>). Zooming on the plot, allows to identify the maximum value of System Throughput (<span class="math inline">\(0.32\)</span> job/s) and the minimum value of System Response Time (<span class="math inline">\(62.50\)</span> s). They both corresponds to the execution with population mix <span class="math inline">\(\beta_1
+= 0.40\)</span> for <em>Class1</em>, which means that the optimal population values are <span class="math inline">\(N_1 = 8\)</span> and <span class="math inline">\(N_2 = 12\)</span>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_example5SystemResponse.png" id="fig:jmva:example5SystemResponse" alt="Example 5 - System Response Time" />
+<figcaption aria-hidden="true">Example 5 - System Response Time</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmva_example5SystemThroughput.png" id="fig:jmva:example5SystemThroughput" alt="Example 5 - System Throughput" />
+<figcaption aria-hidden="true">Example 5 - System Throughput</figcaption>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="command-line-for-jmva" class="level2" data-number="2.6">
+<h2 data-number="2.6"><span class="header-section-number">2.6</span> Command line for JMVA</h2>
+<p><span id="cmdlineJMVA" label="cmdlineJMVA"></span></p>
+<p>JMVA has been designed to be very flexible. One important feature is the complete separation between GUI and computation engine obtained through an XML layer as shown in <a href="#fig:jmva:Architecture" data-reference-type="autoref" data-reference="fig:jmva:Architecture">[fig:jmva:Architecture]</a>. This architecture allows reuse of the analytic engine in other projects by simply providing a suitable XML input file (see <a href="#sec:jmva:XML" data-reference-type="autoref" data-reference="sec:jmva:XML">[sec:jmva:XML]</a> for details).</p>
+<div class="center">
+<figure>
+<img src="images/jmva_Architecture.png" id="fig:jmva:Architecture" alt="JMT Architecture" />
+<figcaption aria-hidden="true">JMT Architecture</figcaption>
+</figure>
+</div>
+<p>The model solution with analytical engine can be started with the <em>JMT.jar</em> file invoked as following: <code>java -cp JMT.JAR jmt.commandline.Jmt mva &lt;File.xml&gt;</code>.</p>
+<p>The <em>JMT.jar</em> file is located in the same directory where you installed the JMT tool.</p>
+<p>The <code>File.xml</code> parameter is a well formed XML File according to the <em>JMTmodel.xsd</em> schema described in <a href="#sec:jmva:XML" data-reference-type="autoref" data-reference="sec:jmva:XML">[sec:jmva:XML]</a>. At the end of the computation, performance indices will be placed into the <strong>solutions</strong> element of a new file which has the same filename with the input file but with "-result.jmva" appended.</p>
+<p>Moreover, running <code>java -cp JMT.JAR jmt.commandline.Jmt jmva &lt;File.xml&gt;</code>, it is possible to open the model directly in JMVA.</p>
+<section id="xml-file-format" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1"><span class="header-section-number">2.6.1</span> XML file format</h3>
+<p><span id="sec:jmva:XML" label="sec:jmva:XML"></span> JMVA XML format is simple and can be written even manually. The syntax of that file is specified in <em>JMTModel.xsd</em> and is graphically represented in <a href="#fig:jmva:stylesheet" data-reference-type="autoref" data-reference="fig:jmva:stylesheet">[fig:jmva:stylesheet]</a>.</p>
+<div class="center">
+<figure>
+<img src="images/jmva_JMTmodel.png" id="fig:jmva:stylesheet" style="width:100.0%" alt="JMTModel.xsd stylesheet graphic representation" />
+<figcaption aria-hidden="true">JMTModel.xsd stylesheet graphic representation</figcaption>
+</figure>
+</div>
+<p>The root element is <strong>model</strong> and can include an optional <strong>description</strong> of the model, a section with <strong>solutions</strong> (that is parameterized by the solver engine) and the section <strong>parameters</strong> used to specify the network to be solved.</p>
+<p>The section <strong>parameters</strong> contains the section <strong>classes</strong> that has for attribute the global <strong>number</strong> of classes and can include from one to infinite <strong>openclass</strong> or <strong>closedclass</strong>. <strong>openclass</strong> must specify a <strong>name</strong> and arrival <strong>rate</strong>, while <strong>closedclass</strong> must specify a <strong>name</strong> and <strong>population</strong>.</p>
+<p>For example to define one closed class with <span class="math inline">\(N = 10\)</span> and one open class with <span class="math inline">\(\lambda = 0.5\)</span> the code will be:</p>
+<div class="sourceCode" id="cb2" data-language="xml"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">classes</span><span class="ot"> number=</span><span class="st">&quot;2&quot;</span>&gt;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">closedclass</span><span class="ot"> name=</span><span class="st">&quot;ClosedClass&quot;</span><span class="ot"> population=</span><span class="st">&quot;10&quot;</span>/&gt;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">openclass</span><span class="ot"> name=</span><span class="st">&quot;OpenClass&quot;</span><span class="ot"> rate=</span><span class="st">&quot;0.5&quot;</span>/&gt;</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">classes</span>&gt;</span></code></pre></div>
+<p>The other section of <strong>parameters</strong> is <strong>stations</strong>. This element has <strong>number</strong> as attribute (like classes) and is composed from one to infinite elements of the following types:</p>
+<div class="description*">
+<p>is a delay station (infinite server)</p>
+<p>is a load independent station</p>
+<p>is a load dependent station</p>
+</div>
+<p>All the elements are defined with the same procedure. For each station the <strong>name</strong> attribute should be specified and two elements named <strong>servicetimes</strong> and <strong>visits</strong> must be included. <strong>servicetimes</strong> must include a list of at least one <strong>servicetime</strong> element and <strong>visits</strong> must include a list of at least one <strong>visit</strong> element. Both <strong>visit</strong> and <strong>servicetime</strong> elements have a <code>double</code> numeric value and each element has an attribute named <strong>customerclass</strong> that is used to associate a value of service time/visit with the corresponding customer class.</p>
+<p>The only exception is <strong>servicetime</strong> parameter for a load dependent station. In this case the value is not a double but is a list of <code>double</code> separated by the special character <strong>;</strong> . The list is ordered for ascending values of number of jobs in the station, starting from 1 to number of customer <span class="math inline">\(N\)</span> of the closed class of the model.</p>
+<p>For example in a model with one closed class, named <em>Class1</em>, with <span class="math inline">\(N=5\)</span> customers and three stations: a load independent with service demand 1, a delay with service demand 2 and a load dependent with <span class="math inline">\(D(N)=N+2\)</span>, the following code should be used for the station definition:</p>
+<div class="sourceCode" id="cb3" data-language="xml"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">stations</span><span class="ot"> number=</span><span class="st">&quot;3&quot;</span>&gt;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">listation</span><span class="ot"> name=</span><span class="st">&quot;LoadIndependent&quot;</span>&gt;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">servicetime</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;1.0&lt;/<span class="kw">servicetime</span>&gt;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">visits</span>&gt;</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">visit</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;1.0&lt;/<span class="kw">visit</span>&gt;</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">visits</span>&gt;</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">listation</span>&gt;</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">delaystation</span><span class="ot"> name=</span><span class="st">&quot;Delay&quot;</span>&gt;</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">servicetime</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;2.0&lt;/<span class="kw">servicetime</span>&gt;</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">visits</span>&gt;</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">visit</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;1.0&lt;/<span class="kw">visit</span>&gt;</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">visits</span>&gt;</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">delaystation</span>&gt;</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">ldstation</span><span class="ot"> name=</span><span class="st">&quot;LoadDependent&quot;</span>&gt;</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">servicetimes</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;3.0;4.0;5.0;6.0;7.0&lt;/<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">servicetimes</span>&gt;</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">visits</span>&gt;</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">visit</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;1.0&lt;/<span class="kw">visit</span>&gt;</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">visits</span>&gt;</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">ldstation</span>&gt;</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">stations</span>&gt;</span></code></pre></div>
+<p>Also the computed performance indices are stored in the same XML document. <strong>solutions</strong> has two attributes: <strong>ok</strong> that indicates if the computation was successful and <strong>solutionMethod</strong> that indicates if solution was obtained through analytical engine or simulator. Inside a <strong>solutions</strong> element there is a list of one or more <strong>stationresults</strong>, an element with station <strong>name</strong> as its attribute that contains one or more <strong>classresults</strong>, an element with class name (<strong>customerclass</strong>) as its attribute. This peculiar structure is needed to store a matrix of results. Each <strong>classresults</strong> element contains any number of <strong>measure</strong> elements that are used to store computed performance indices. <strong>measure</strong> has the following attributes:</p>
+<dl>
+<dt>measureType</dt>
+<dd>
+<p>type of performance index, it can be one of te following <em>Queue length</em>, <em>Throughput</em>, <em>Residence time</em>, <em>Utilization</em>, and <em>Power</em></p>
+</dd>
+<dt>successful</dt>
+<dd>
+<p>boolean field that indicates if measure was computed correctly</p>
+</dd>
+<dt>meanValue</dt>
+<dd>
+<p>(optional) computed value. This field is optional and will be always present if successful=true</p>
+</dd>
+<dt>lowerLimit</dt>
+<dd>
+<p>(optional) lower limit of confidence interval. As MVA produces <em>exact</em> solution, this field is used only when model is solved with simulator</p>
+</dd>
+<dt>upperLimit</dt>
+<dd>
+<p>(optional) upper limit of confidence interval. As MVA produces <em>exact</em> solution, this field is used only when model is solved with simulator</p>
+</dd>
+<dt>analyzedSamples</dt>
+<dd>
+<p>(optional) number of samples analyzed by the simulator</p>
+</dd>
+<dt>discardedSamples</dt>
+<dd>
+<p>(optional) number of samples discarded by the simulator</p>
+</dd>
+<dt>precision</dt>
+<dd>
+<p>(optional) maximum relative error allowed by simulator</p>
+</dd>
+<dt>alfa</dt>
+<dd>
+<p>(optional) confidence interval required to simulator</p>
+</dd>
+<dt>maxSamples</dt>
+<dd>
+<p>(optional) maximum number of samples allowed by simulator</p>
+</dd>
+</dl>
+<p>Note that only the first three elements of the above description will be saved by JMVA. The others are used when the model is solved using the simulator JSIM. For example, a model with one class (named <em>Class1</em>) and two stations (named <em>Station1</em> and <em>Station2</em>) will produce the following results:</p>
+<div class="sourceCode" id="cb4" data-language="xml"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">solutions</span><span class="ot"> ok=</span><span class="st">&quot;true&quot;</span><span class="ot"> solutionMethod=</span><span class="st">&quot;analytical&quot;</span>&gt;</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">stationresults</span><span class="ot"> station=</span><span class="st">&quot;Station1&quot;</span>&gt;</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">classresults</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;9.930828575679609&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Queue length&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;5.467534818643117&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Throughput&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;1.8163265356477696&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Residence time&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;0.9999999999987986&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Utilization&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">classresults</span>&gt;</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">stationresults</span>&gt;</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">stationresults</span><span class="ot"> station=</span><span class="st">&quot;Station2&quot;</span>&gt;</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">classresults</span><span class="ot"> customerclass=</span><span class="st">&quot;Class1&quot;</span>&gt;</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;0.06917142432039082&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Queue length&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;5.467534818643117&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Throughput&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;0.01265130019557098&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Residence time&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">measure</span><span class="ot"> meanValue=</span><span class="st">&quot;0.06469628980696993&quot;</span><span class="ot"> measureType=</span><span class="st">&quot;Utilization&quot;</span><span class="ot"> successful=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">classresults</span>&gt;</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">stationresults</span>&gt;</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">solutions</span>&gt;</span></code></pre></div>
+<p>It is important to point out that JMVA stores and loads model and results in <em>exactly</em> the same XML format used to dialogue with the analytical engine. The best practice to learn rapidly its syntax is to create a model using JMVA GUI, store it in any place and open it with a text editor.</p>
+</section>
+</section>
+</section><div class="pager"><a href="introduction.html">&larr; Introduction</a><a href="jsimgraph.html">JSIMgraph &rarr;</a></div></main></div></body></html>
