@@ -1,0 +1,263 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JMCH - JMT manual</title><link rel="stylesheet" href="manual.css">
+<script>window.MathJax={tex:{tags:'ams'}}</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body>
+<header class="top"><a class="brand" href="/">Java Modelling Tools</a><a href="index.html">User manual</a><span class="sp"></span><a href="/documentation/">Documentation</a><a href="/papers/JMT_users_Manual.pdf">PDF</a></header>
+<div class="layout"><nav class="side"><h2>Contents</h2><ul><li><a href="index.html">Overview</a></li><li><a href="introduction.html">Introduction</a></li><li><a href="jmva.html">JMVA</a></li><li><a href="jsimgraph.html">JSIMgraph</a></li><li><a href="jsimwiz.html">JSIMwiz</a></li><li class="cur"><a href="jmch.html">JMCH</a><ul><li><a href="#introduction-2">5.1 Introduction</a></li><li><a href="#schedalg">5.2 The Scheduling algorithms</a></li><li><a href="#the-routing-algorithms">5.3 The Routing algorithms</a></li><li><a href="#the-graphical-animation-mechanism">5.4 The graphical animation mechanism</a></li><li><a href="#results-of-the-animated-simulations">5.5 Results of the Animated simulations</a></li><li><a href="#markov-chain-animation">5.6 Markov Chain animation</a></li></ul></li><li><a href="jaba.html">JABA</a></li><li><a href="jwat.html">JWAT</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav><main><section id="jmch-modelling-classroom-helper" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> JMCH (Modelling Classroom Helper)</h1>
+<p><span id="cha:jmch" label="cha:jmch"></span></p>
+<section id="introduction-2" class="level2" data-number="5.1">
+<h2 data-number="5.1"><span class="header-section-number">5.1</span> Introduction</h2>
+<p>JMCH is a tool developed to enhance the teaching activity of performance evaluation topics with the support of animation technique. The current version is focused on the animation of <em>five scheduling algorithms</em> (FCFS First Come First Served, LCFS Last Come First Served, SJF Shortest Job First, LJF Longest Job First, PS Processor Sharing) of a single queue station, of <em>three routing algorithms</em> (RR Round Robin, JSQ Join Shortest Queue, Probabilities) of a network with three queue stations, and of the <em>Markov Chain states</em> of a queue station with different configurations.<br />
+Through a user-friendly graphical interface it is possible to interact with the simulated algorithms during their execution. Using the single-step animation feature, you can compare the behavior of different algorithms at each action.<br />
+The JMCH home screen (see Fig.<a href="#fig:JMCHhomescreen" data-reference-type="ref" data-reference="fig:JMCHhomescreen">5.1</a>) allows the selection of the algorithm to be considered .</p>
+<div class="center">
+<figure>
+<img src="images/jmch_homescreen.png.png" id="fig:JMCHhomescreen" alt="The JMCH home screen for the selection of the algorithm to be analyzed" />
+<figcaption aria-hidden="true">The JMCH home screen for the selection of the algorithm to be analyzed</figcaption>
+</figure>
+</div>
+</section>
+<section id="schedalg" class="level2" data-number="5.2">
+<h2 data-number="5.2"><span class="header-section-number">5.2</span> The Scheduling algorithms</h2>
+<p>We consider a single queue station with one or two servers. The capacity of the queue of jobs waiting for the execution is <em>limited to five</em>. Jobs arriving when the queue is full are <em>dropped</em>. Thus, the <em>maximum capacity</em> of the station is 5 jobs in the queue plus the jobs that are in execution (one for each server). In the following, for simplicity, we will consider only one server.<br />
+The five scheduling algorithms simulated are four non-preemptive and one preemptive:<br />
+— <strong>First-Come First-Served</strong> (FCFS): jobs are executed according to their arrival order at the station<br />
+— <strong>Last-Come First-Served</strong> (LCFS): jobs are executed in the opposite order of arrival at the station<br />
+— <strong>Shortest Job First</strong> (SJF): the job in the queue with the shortest service time is served first, jobs are ordered based on this policy<br />
+— <strong>Longest Job First</strong> (LJF): the job in the queue with the longest service time is served first, jobs are ordered based on this policy<br />
+— <strong>Processor Sharing</strong> (PS): all jobs arrived are immediately served but the fraction of server capacity assigned to each of them depends on their number.<br />
+ <br />
+When the simulation of a scheduling algorithm is selected, the Simulation Panel of Fig.<a href="#fig:JMCHsimpan" data-reference-type="ref" data-reference="fig:JMCHsimpan">5.2</a> is opened.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_SimulPanel.png.png" id="fig:JMCHsimpan" alt="The Simulation panel of scheduling algorithms" />
+<figcaption aria-hidden="true">The <code>Simulation panel</code> of scheduling algorithms</figcaption>
+</figure>
+</div>
+<p>The graphical animation takes place in this panel which includes the following components:<br />
+• <code>Menu &amp; Button Toolbar</code>: this gives users the ability to control the flow of the animation with various options<br />
+• <code>Parameters section</code>: describes the model parameters that can be modified by the users<br />
+• <code>Graphical section</code>: where the model is displayed, the animation takes place once it starts.<br />
+ <br />
+The description of the three sections of the panel follows.<br />
+ <br />
+<strong>Menu &amp; Button Toolbar section</strong><br />
+The buttons of this section (see Fig.<a href="#fig:JMCHmenButt" data-reference-type="ref" data-reference="fig:JMCHmenButt">5.3</a>)</p>
+<div class="center">
+<figure>
+<img src="images/jmch_MenuButtons.png.png" id="fig:JMCHmenButt" alt="The Menu &amp; Button toolbar of the simulation panel section for the control of the graphical animation." />
+<figcaption aria-hidden="true">The <code>Menu &amp; Button</code> toolbar of the <code>simulation panel</code> section for the control of the graphical animation.</figcaption>
+</figure>
+</div>
+<p>are utilized to control the flow of the simulation. There are seven buttons:<br />
+• <code>Play Button</code>: start the animation; is enabled only when the animation is paused or has not yet started.<br />
+• <code>Pause Button</code>: pauses the animation. It is active only when the animation is currently playing. At each <code>Pause</code>, the performance metrics obtained up to that point are calculated and printed in the <code>Results</code> table. Therefore, if the simulation is restarted by pressing the <code>Start</code> button again, these values will be overwritten in the table by the values obtained at the end of the new simulation, either because either because it was completed or interrupted by pressing the <code>Pause</code> button again.<br />
+• <code>Restart Button</code>: restart the animation using the same parameters set in the <code>Parameters</code> Section. This button is always enabled.<br />
+• <code>Next Step Button</code>: execute only one step of the animation. When this button is pressed, both the <code>Play</code> and <code>Pause</code> buttons are turned off. The animation will stop when a new event occurs, such as a new job arrived in the model, a job start or complete its execution.<br />
+• <code>Increase/Decrease Velocity Buttons</code>: control the speed of the animation. These buttons can be pressed in runtime, so they are only functional when the simulation is running. The user can double the simulation’s speed (x2.0) or reduce it by half (x0.5).<br />
+• <code>Help button</code><br />
+ <br />
+ <br />
+<strong>Parameters section</strong><br />
+In this section the <code>Parameters</code> of the variables used in the simulation can be defined (see Fig.<a href="#fig:JMCHParamSet" data-reference-type="ref" data-reference="fig:JMCHParamSet">5.4</a>).<br />
+</p>
+<div class="center">
+<figure>
+<img src="images/jmch_ParametersSchedAlg.png.png" id="fig:JMCHParamSet" alt="The Parameters setting section of the Simulation panel for the FCFS scheduling algorithm." />
+<figcaption aria-hidden="true">The Parameters setting section of the <code>Simulation panel</code> for the FCFS scheduling algorithm.</figcaption>
+</figure>
+</div>
+<p>— <code>Policy</code>: the policies implemented are: FCFS, LCFS, SJF, LJF (non preemptive) and PS (preemptive)<br />
+— <code>N.servers</code>: the number of servers in the queue station considered (one or two)<br />
+— <code>Interarrival Times</code>: the correspondent <code>Edit</code> button allows the setting of the distribution of the interarrival times of the jobs arriving at the station (<code>Exponential, Uniform, Deterministic, Hyperexponential</code>) and their mean value (or their arrival rate <span class="math inline">\(\lambda\)</span>). The default values are <code>Exponential 1</code>.<br />
+— <code>Service Times</code>: the correspondent <code>Edit</code> button allows the setting of the distribution of the service times of the jobs (<code>Exponential, Uniform, Deterministic, Hyperexponential</code>) and their mean value S (or their service rate). The default values are (<code>Exponential 1</code>).<br />
+— <code>Utilization per Server</code>: displays the utilization of each server, computed as: <span class="math inline">\(U = (\lambda  S)/n\)</span><br />
+where <code>n</code> is the number of servers associated with the station (1 or 2). If is U is greater than 1, the station is in saturation and the execution of the model cannot start.<br />
+— <code>Max. Number of job</code>: specifies the maximum number of jobs generated by the source that arrive at the station (the simulation will stop when this value is reached).<br />
+— <code>Seed</code>: the user may define a seed for the random number generator. The default value is 23000. This feature may be helpful when you want to compare the behavior of different algorithms using the step-by-step feature. For example, to analyze the difference between FCFS and LCFS, it is possible to open two separate JMCH windows: one running an FCFS simulation and the other an LCFS simulation. By advancing the simulations step-by-step, it becomes easier to observe the differences between the two policies in real time.<br />
+ <br />
+<strong>Graphical section</strong><br />
+This section shows the graphical representation with animation of the model (see Fig.<a href="#fig:JMCHsimpan" data-reference-type="ref" data-reference="fig:JMCHsimpan">5.2</a> and <a href="#fig:JMCH_SJF" data-reference-type="ref" data-reference="fig:JMCH_SJF">5.6</a>). A model for the simulation of the scheduling algorithms consists of the following components:<br />
+• <em>Source</em>: generate the arriving jobs according to the interarrival distribution defined in the Parameters Section. The number of jobs generated is shown online during the animation. The interarrival time of each job is displayed as a pie chart filled with the color associated with the job, the colored fraction decreases over time and reaches zero when the job is generated. Each job is identified by a circle filled with the same color used in generating its interarrival time. Additionally, a rectangular shape with a fraction of the same color of the job represents its service time (see Fig.<a href="#JMCHfig:jobID" data-reference-type="ref" data-reference="JMCHfig:jobID">5.5</a>).<br />
+</p>
+<div class="center">
+<figure>
+<img src="images/jmch_jobIDsferaRettangolo.png.png" id="JMCHfig:jobID" alt="The identifiers of a job moving along an edge." />
+<figcaption aria-hidden="true">The identifiers of a job moving along an edge.</figcaption>
+</figure>
+</div>
+<p>• <em>Sink</em>: collects the jobs that exit the model when their execution is completed. The dropped jobs are not considered here.<br />
+• <em>Queue Station</em>: consists of:<br />
+— A <em>finite queue</em> with <em>five</em> slots, represented by a rectangle divided into <em>five</em> sections. The jobs in this queue are waiting that the server is free and execute them. Thus the maximum number of jobs in the station is five plus one if there is one sever or two if there are two servers. Jobs arriving when the the five slots of the queue are busy are <em>dropped</em>. The number of dropped jobs are shown online during the animation.<br />
+— <em>One or two servers</em>, shown as circles, where jobs are processed.<br />
+ <br />
+With <em>Processor Sharing</em> scheduling algorithm, jobs do not wait for idle server in order to start their execution. The server handles all jobs in the station (i.e, in queue and in the server) simultaneously, allocating each job a fraction of its processing power. If no jobs are waiting in the queue, the job currently being processed utilizes the full computational power of the server. However, if multiple jobs are present, each one receives a fraction of the processing power (i.e., the full capacity divided by the number of actual jobs in the system). The queue length may range between 0 and 5 jobs, while the number of servers ranges from 1 to 2. When a job arrives at a busy server, it is still placed in the queue. However, unlike previous configurations, it does not wait for the server to finish processing the current job. Instead, it starts processing immediately, sharing server resources equally with other jobs that are already running. Visually, the color in the rectangles representing the service time will gradually decrease in height as they are being processed. When a color’s height reaches zero, the execution of the job is completed and is removed from the station.<br />
+The distance between consecutive jobs moving on the arrival and exit paths of the queue station corresponds to their interarrival and inter-exit times. The arriving jobs are placed in the queue according to the scheduling policy selected. For example, Fig.<a href="#fig:JMCH_SJF" data-reference-type="ref" data-reference="fig:JMCH_SJF">5.6</a> is a screenshot of the jobs scheduled according to the SJF Shortest Job First policy. As can be seen, the four jobs in the queue are in increasing order according to the policy.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_SJF.png.png" id="fig:JMCH_SJF" alt="Screenshot of jobs scheduled according to the SJF policy." />
+<figcaption aria-hidden="true">Screenshot of jobs scheduled according to the SJF policy.</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-routing-algorithms" class="level2" data-number="5.3">
+<h2 data-number="5.3"><span class="header-section-number">5.3</span> The Routing algorithms</h2>
+<p>For routing algorithms the simulation follows a similar structure of the one described for the scheduling algorithms. In this case the system used for the animated graphic simulation is a network of three queue stations , each with limited capacity of five jobs in the queue and one server. A new component, the <em>router</em>, is added between the source and the queue stations. The router’s task is to determine the destination of each incoming job by selecting one of the three possible outgoing edges, based on the policy specified by the user. The arriving time at the <code>Router</code> is considered the arriving time at the system. Since its service time is zero, and the time spent in the path is null, this same value coincides with the time when the job reaches one of the queues.<br />
+Three routing algorithms are simulated: <code>Round Robin (RR), Probabilities</code>, and <code>Join the Shortest Queue (JSQ)</code>.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_Routing_RR.png.png" id="fig:JMCHsimRR" alt="The Simulation panel of the routing algorithm Round Robin (RR)" />
+<figcaption aria-hidden="true">The <code>Simulation panel</code> of the routing algorithm <code>Round Robin</code> (RR)</figcaption>
+</figure>
+</div>
+<p> <br />
+— <code>Round Robin (RR)</code>: the jobs are assigned to the three paths in a sequential order. So, the first job arriving is sent to <em>Path1</em>, the second to <em>Path2</em>, the third to <em>Path3</em>, the fourth to <em>Path1</em>, and so on.<br />
+—<code>Probabilities</code>: Each path leaving the router has its corresponding probability, as specified in the <code>Parameters Section</code>, displayed next to it. This helps the user clearly see the likelihood of a job being routed to each of the three queue stations. P1 is the probability of the first path outgoing from the router, P2 is the probability of the second path outgoing from the router, and P3 is computed by default as: P3=1-P1-P2 . If the sum of the probabilities exceeds 1, the <code>Play</code> button will remain disabled.<br />
+— <code>Join the Shortest Queue (JSQ)</code>: an arriving job is routed to the queue station with the minimum number of jobs waiting for execution. To give a clearer picture of the decision-making process, an indicator is shown above each station, displaying the queue size of that station. This way, users can easily understand how the policy routes jobs based on queue length. Sometimes it may happen that <code>Queue Size</code> displays a different number of processes in the queue than the one currently displayed in the figure. The motivation is as follows. When a job is sent by the router to one of the outgoing paths, it should be added immediately to the queue of the station in the path. However, for clarity in the graphical animation, jobs are visually moved along the paths toward the stations, allowing users to better understand where a job is moving after being routed. Despite this visual movement, the job is actually queued as soon as it is routed and the time spent on the link is null. So, for example, a job can be accounted in the <code>Queue size</code> of a station even if visually it is still travelling towards the station.<br />
+ <br />
+When observing a graphical animation of the <em>Routing Policies</em>, the user can notice a difference in speed between the jobs routed to the central station and those routed to the upper and bottom stations. This speed adjustment simulates the requirement that jobs must take the same amount of time to reach their destination once routed. Since the paths have different lengths, the speeds were adjusted accordingly</p>
+</section>
+<section id="the-graphical-animation-mechanism" class="level2" data-number="5.4">
+<h2 data-number="5.4"><span class="header-section-number">5.4</span> The graphical animation mechanism</h2>
+<p>When the <code>Play</code> button is pressed, the user sees all the graphical animations in action. To create graphical animations, since JMT uses the Java Swing library, the approach takes advantage of the capabilities of this library.<br />
+In general, graphical systems work by repainting graphical components each frame per second while simultaneously updating some of the component’s parameters. For example, if we want to move a circle in an application, the circle would have fields for its x and y coordinates within the window. The <code>repaint()</code> method would then be called for each frame, displaying the circle in the position defined by x and y. If x and y change each frame, for instance, by incrementing x by 1 each time, the circle would appear to be moving. In reality, we aren’t moving the circle itself but merely updating its coordinates and repainting it in each frame. This is the basic concept behind graphics systems. The goal was to add this behavior to the tool as well. A new thread called <code>Animator</code> was created to handle the animation. When a control button is pressed, triggering a new state in the control button’s state chart, certain actions are applied to this thread. For instance, clicking the <code>Pause</code> button would pause the <code>Animator</code> thread, effectively stopping the animation. The basic behavior of this thread is to continuously call the <code>refresh()</code> method of the animation class, simulating the effect of refreshing the application at each frame per second.<br />
+Each component in the animation is represented by a class that extends <em>Java Swing’s JComponent</em> class. <em>JComponent</em> serves as the base class for all <em>Swing</em> components and is used as a foundation for custom components. By extending this class, each custom component inherits the following methods:<br />
+• <code>paint(Graphics g)</code>: used by Swing to draw the component.<br />
+• <code>repaint()</code>: triggers another call to the paint() method.<br />
+These custom components are then contained within a main <code>animation</code> class.<br />
+Now let’s examine what happens when the <code>Play</code> button is pressed. The system switches to a multi-threaded environment, where:<br />
+• A primary process is responsible for running the application. This process is the same one that runs when a basic Java program is executed.<br />
+• The <code>Animator</code> thread is instantiated at this moment and begins running.<br />
+The <code>Animator</code> thread repeatedly calls the <code>refresh()</code> method of the associated animation. This method updates all the parameters for each component (each one has its own logic based on what a single component has to do), and it invokes repaint() for each <em>JComponent</em> within the animation.</p>
+</section>
+<section id="results-of-the-animated-simulations" class="level2" data-number="5.5">
+<h2 data-number="5.5"><span class="header-section-number">5.5</span> Results of the Animated simulations</h2>
+<p>The second panel that appears in the wizard when the user selects the type of animation from the <code>Main Panel</code> is the <code>Results Panel</code> (see Fig.<a href="#fig:JMCHResTab" data-reference-type="ref" data-reference="fig:JMCHResTab">5.8</a>). This panel presents the numerical results obtained from the graphical simulations of JMCH and the ones obtained with a corresponding model obtained with JSIMg with the parameters described in the <em>Simulation Panel</em>.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_AnimationResults.png.png" id="fig:JMCHResTab" alt="Results of two animated simulations of FCFS and SJF scheduling algorithms" />
+<figcaption aria-hidden="true"><code>Results</code> of two animated simulations of FCFS and SJF scheduling algorithms</figcaption>
+</figure>
+</div>
+<p>Usually the results obtained with JMCH show some differences compared to those obtained with JSIMg, even if the same seed of the two random number generators are used. The reason is that JSIMg results are computed when confidence intervals are met, while JMCH simulations are stopped when the user-selected maximum number of jobs is reached (and no confidence intervals are calculated).<br />
+Every row in the results table describes the performance indices of a new simulation run. The values of a animated simulation (ANIM) are computed and shown in the table every time a <code>Pause</code> button is pressed or when the simulation ended. New values are overwritten on previous ones.<br />
+The metrics that are shown for <em>Scheduling Algorithms</em> and <em>Routing Policies</em> simulations are different.<br />
+The indices shown for the <em>Scheduling Algorithms</em> are:<br />
+• <code>Sim Type (Simulation Type)</code>: indicates the type of simulation run, with the animation of JMCH (ANIM) or with the simulator JSIMg (JSIM).<br />
+• <code>Gen Jobs (Generated Jobs)</code>: indicates the number of jobs considered to compute the values of the metrics.<br />
+• <code>Scheduling Algorithm</code>: indicates the scheduling algorithm selected for the simulation (<code>FCFS, LCFS, SJF, LJF, PS</code>).<br />
+• <code>Arrival Distribution</code>: indicates the distribution selected in the <code>Parameters section</code> of the <code>Simulation Panel</code> for the inter-arrival time of jobs.<br />
+• <span class="math inline">\(\lambda\)</span> <strong>Arrival rate</strong>: shows the arrival rate of the jobs in the simulation, as selected in the <em>Parameters section</em> of the <code>Simulation Panel</code>.<br />
+• <code>Service Distribution</code>: displays the distribution chosen in the <em>Parameters section</em> of the <code>Simulation Panel</code> for the service time of jobs.<br />
+• <code>N.Servers</code>: indicates the number of servers (1 or 2) at the single station of the model, chosen in the <code>Parameters section</code> of the <code>Simulation Panel</code>.<br />
+• <strong>S (Service Time)</strong>: shows the mean of the service time distribution, as selected in the <em>Parameters section</em> of the <code>Simulation Panel</code>.<br />
+• <code>R (Response Time)</code>: displays the average response time, computed with the values obtained from the simulation run.<br />
+• <code>Q (Queue Time)</code>: indicates the average queue time, computed with the values obtained from the simulation run.<br />
+• <code>N (Number of Customers)</code>: shows the average number of customers, computed with the values obtained from the simulation run.<br />
+• <code>X (Throughput)</code>: displays the average throughput, computed with the values obtained from the simulation run.<br />
+The results of the <em>Routing Algorithms</em> includes some minor changes:<br />
+• <code>Routing Algorithm</code>: indicates the routing algorithm selected for the simulation (<code>RR, Probabilistic, JSQ</code>).<br />
+• <code>N.Queues</code>: shows the number of queue stations in the system. In this version of JMT is fixed at <code>3</code>.<br />
+• Additional fields such as <code>Arrival</code> and <code>Service distributions</code>, <code>R</code>, <code>N</code>, and <code>X</code> have "<code>Sys</code>" as prefix to emphasize that these parameters are calculated not for just one station, but for the <em>entire system</em>.<br />
+</p>
+</section>
+<section id="markov-chain-animation" class="level2" data-number="5.6">
+<h2 data-number="5.6"><span class="header-section-number">5.6</span> Markov Chain animation</h2>
+<p>JMCH provides a graphical representation of the states assumed by a Markov Chain generated by a single queue station model, including single-server station with finite (M/M/1/k) or infinite (M/M/1) queue size, and multiple-server station with unlimited (M/M/c) or limited (M/M/c/k) queue size. It is possible to change the arrival rate <span class="math inline">\(\lambda\)</span> and service time <span class="math inline">\(S\)</span> of the station during the simulation run time and, if the station has limited capacity <code>c</code>, the size <code>k</code> of the queue (buffer) can also be changed dynamically.<br />
+A graphical user interface interface with animation has been implemented. Users may have the visual perception of the bursts of traffic and of their effects on the queue length and on the utilization of the server(s). The exact analytical results are computed and are shown for comparison purposes.</p>
+<section id="starting-the-simulation" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1"><span class="header-section-number">5.6.1</span> Starting the simulation</h3>
+<p>Selecting the <img src="images/JMCHIcon.png" alt="image" /> button on the starting screen, the dialog window for the selection of the type of station to be considered is shown (see <a href="#fig:jmch:Start" data-reference-type="autoref" data-reference="fig:jmch:Start">[fig:jmch:Start]</a>).</p>
+<div class="center">
+<figure>
+<img src="images/jmch_start.png" id="fig:jmch:Start" alt="The Markov chain animation screen" />
+<figcaption aria-hidden="true">The Markov chain animation screen</figcaption>
+</figure>
+</div>
+<p>The type of station can be modified later by using the menu item <code>Queue - Change station type</code> .</p>
+<p>Four station types are simulated (see <a href="#fig:jmch:Station" data-reference-type="autoref" data-reference="fig:jmch:Station">[fig:jmch:Station]</a>):</p>
+<div class="itemize*">
+<p>M/M/1: 1 server and infinite queue size.</p>
+<p>M/M/1/k: 1 server and finite queue size k. The queue size <code>k</code> can be set dynamically while the simulation is running. The minimum value of <code>k</code> is 2.</p>
+<p>M/M/c: <code>c</code> servers (homogeneous) and infinite queue size. The number <code>c</code> of the servers should be set with this dialog box and it cannot be changed dynamically while the simulation is running.</p>
+<p>M/M/c/k: <code>c</code> servers (homogeneous) and <em>finite</em> queue size <code>k</code>. The number <code>c</code> of the servers should be set with this dialog box and it cannot be changed dynamically while the simulation is running. The <em>queue size</em> <code>k</code> can be set dynamically while the simulation is running. The <em>minimum value</em> of <code>k</code> is <code>c+1</code>.</p>
+</div>
+<p>When a multiple server station is selected, the text field for the number <code>c</code> of servers is activated.</p>
+<p>When the station type is set, the window of <a href="#fig:jmch:Start" data-reference-type="autoref" data-reference="fig:jmch:Start">[fig:jmch:Start]</a> is shown.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_station.png" id="fig:jmch:Station" alt="Selection of station type" />
+<figcaption aria-hidden="true">Selection of station type</figcaption>
+</figure>
+</div>
+<p>In the main view user can check the <em>type</em> of station selected as seen from the <em>title</em> bar. The menu bar consists of: <code>Queue</code>, <code>Setting</code> and <code>Help</code>. In the <code>Queue</code> menu user can change the type of the station. In the <code>Setting</code> menu user can set the colors of the user interface and also size of the icons. To start the Simulation user needs to press <code>Start</code> button, and the dialog of <a href="#fig:jmch:NumCust" data-reference-type="autoref" data-reference="fig:jmch:NumCust">[fig:jmch:NumCust]</a> is displayed.  The options displayed are</p>
+<ul>
+<li><p><code>Unlimited</code></p></li>
+<li><p><code>Limited(Type in)</code></p></li>
+</ul>
+<p>If users select <code>unlimited</code> the simulation must be stopped manually else it runs forever. In this case the animation of the queue length and of the Markov chain states can be observed more clearly. If users select <code>limited</code>, the simulation runs for the given number of customers. Then, the simulation starts running, as can be seen in <a href="#fig:jmch:sim" data-reference-type="autoref" data-reference="fig:jmch:sim">[fig:jmch:sim]</a></p>
+<div class="center">
+<figure>
+<img src="images/jmch_numcust.png" id="fig:jmch:NumCust" alt="Selection of the Number of Customers of a simulation" />
+<figcaption aria-hidden="true">Selection of the <code>Number of Customers</code> of a simulation</figcaption>
+</figure>
+</div>
+<div class="center">
+<figure>
+<img src="images/jmch_sim.png" id="fig:jmch:sim" alt="Example of display during a Simulation" />
+<figcaption aria-hidden="true">Example of display during a Simulation</figcaption>
+</figure>
+</div>
+</section>
+<section id="input-parameters" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2"><span class="header-section-number">5.6.2</span> Input parameters</h3>
+<p>The top most pane known as <em>Simulation Parameters</em> <a href="#fig:jmch:sim" data-reference-type="autoref" data-reference="fig:jmch:sim">[fig:jmch:sim]</a>, is for setting simulation parameters:</p>
+<div class="itemize*">
+<p><span class="math inline">\(\lambda\)</span>: Average arrival rate [customers per second], the distribution of interarrival times is exponential with mean <span class="math inline">\(1/\lambda\)</span>.</p>
+<p><span class="math inline">\(S\)</span>: Average service time for each customer [seconds], the values are exponentially distributed</p>
+<p><span class="math inline">\(k\)</span>: Maximum station size: is the maximum number of customers allowed in the station. This is the total number of customers including those in queue and those in the server(s). The minimum value of <em>k</em> is 2.</p>
+</div>
+<p>According to the parameters selected (type of station, number of servers, max capacity, arrival rate, service times) the following performance indices are analytically computed and displayed:</p>
+<ul>
+<li><p><em>mean number of customers</em> in the station (either in queue and in the servers)</p></li>
+<li><p><em>throughput</em> (that coincides with the arrival rate)</p></li>
+<li><p><em>utilization</em></p></li>
+<li><p><em>mean response time</em></p></li>
+<li><p><em>probability of the states</em> of the Markov Chain.</p></li>
+</ul>
+</section>
+<section id="output-results" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3"><span class="header-section-number">5.6.3</span> Output results</h3>
+<p>The pane <em>Simulation Results</em> consists of two possible views <code>States</code> and <code>Log</code>. The first view, called <code>States</code> displays the probabilities of the states (analytically computed) and the migration among them with animation obtained through simulation.<br />
+The second view is the <code>Log</code> screen which shows the data, explained as below, for each customer:</p>
+<div class="itemize*">
+<p><em>Cust.ID</em>: the unique <code>id</code> assigned to each customer by a counter.</p>
+<p><em>Arrival Time</em>: shows the instant of time of the creation of the customer.</p>
+<p><em>Start Execution</em>: the instant of time in which the customer start to be executed from one of the servers.</p>
+<p><em>Server ID</em>: it shows the id of the server if there are more than one.</p>
+<p><em>Exit system</em>: the instant of time in which the customer exits from the system.</p>
+</div>
+<p>NOTE: If the station has a limited queue and there is no empty place, the new customer will be dropped and this event will be logged as <em>job dropped</em>.</p>
+<p>The panel below the <em>Simulation Results</em> shows the status of the servers and the queue.</p>
+<p>It has two types of views. The first view shows the utilization of the station. The second view shows the percentage of the current job.</p>
+<p>The last pane displays the Simulation time and number of customers. The former displays the speed of the simulation, and the latter displays the total number of the customers. If the simulation is set with limited number of customers, then this area shows the customers remaining. In the bottom there are three buttons for the simulation Start, Stop and Pause. The user should set the parameters before starting the simulation. However, the parameters can also be changed during the simulation. If the simulation is stopped, the log can be saved as a tab separated text file.</p>
+</section>
+<section id="logger" class="level3" data-number="5.6.4">
+<h3 data-number="5.6.4"><span class="header-section-number">5.6.4</span> Logger</h3>
+<p>Logging of events can also be obtained from Markov Chain Simulation. If users wants to see <em>arrival time, execution time (start and stop times), server id</em> where the customer is being served for each customer entering the system then they have to select the checkbox in <a href="#fig:jmch:logoutput" data-reference-type="autoref" data-reference="fig:jmch:logoutput">[fig:jmch:logoutput]</a> where also the link to log file should be provided.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_logoutput.png" id="fig:jmch:logoutput" alt="Logger file location" />
+<figcaption aria-hidden="true">Logger file location</figcaption>
+</figure>
+</div>
+<p>The <a href="#fig:jmch:logcsv" data-reference-type="autoref" data-reference="fig:jmch:logcsv">[fig:jmch:logcsv]</a> shows a sample of log output. The log file can be found in the specified location.</p>
+<div class="center">
+<figure>
+<img src="images/jmch_logcsv.png" id="fig:jmch:logcsv" alt="Output data: example of a part of a output Log" />
+<figcaption aria-hidden="true">Output data: example of a part of a output Log</figcaption>
+</figure>
+</div>
+</section>
+</section>
+</section><div class="pager"><a href="jsimwiz.html">&larr; JSIMwiz</a><a href="jaba.html">JABA &rarr;</a></div></main></div></body></html>

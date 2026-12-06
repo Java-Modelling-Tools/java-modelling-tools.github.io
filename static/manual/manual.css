@@ -1,0 +1,20 @@
+
+:root{--teal-900:#123c3a;--teal-700:#1f5f5b;--teal-600:#26706b;--teal-100:#dcefed;--teal-50:#f0f7f6;--warm:#fdfaf3;--ink:#26312f;--soft:#5b6b68;--line:#d9e2e0}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--warm)}
+a{color:var(--teal-600)}a:hover{color:var(--teal-900)}
+header.top{background:var(--teal-900);color:#fff;padding:.7rem 1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none}header.top .brand{font-weight:700}header.top .sp{flex:1}
+.layout{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto}
+nav.side{flex:0 0 270px;position:sticky;top:0;max-height:100vh;overflow:auto;padding:1.2rem 1rem;border-right:1px solid var(--line);background:#fff;font-size:.93rem}
+nav.side h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:1rem 0 .3rem}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:.18rem .5rem;border-radius:6px;text-decoration:none}
+nav.side li a:hover{background:var(--teal-50)}nav.side li.cur>a{background:var(--teal-100);font-weight:600;color:var(--teal-900)}
+nav.side ul ul{margin:.15rem 0 .3rem .7rem;font-size:.88rem}
+main{flex:1;min-width:0;padding:1.5rem 2.2rem 4rem;background:#fff}
+h1,h2,h3,h4{color:var(--teal-900);line-height:1.25}h1{border-bottom:3px solid var(--teal-100);padding-bottom:.3rem}
+img{max-width:100%;height:auto}figure{margin:1.2rem 0;text-align:center}figcaption{color:var(--soft);font-size:.92rem}
+table{border-collapse:collapse;margin:1rem 0;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .6rem}th{background:var(--teal-50)}
+pre,code{background:var(--teal-50);border-radius:4px}pre{padding:.7rem;overflow:auto}code{padding:.05rem .25rem}
+.pager{display:flex;justify-content:space-between;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+.notice{background:#fff7e6;border:1px solid #f0d9a8;padding:.6rem .9rem;border-radius:8px}
+@media(max-width:820px){.layout{display:block}nav.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{padding:1rem}}
