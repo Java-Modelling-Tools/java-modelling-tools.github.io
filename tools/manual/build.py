@@ -176,7 +176,8 @@ def main():
     done = nimg - len(missing)
     print(f"{len(pages)} pages, {nimg} figures referenced, {done} converted, {len(missing)} not")
     for m in sorted(set(missing)): print("  missing:", m)
+    return 2 if missing else 0  # 2: the site is built, but some figures are not in it
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
