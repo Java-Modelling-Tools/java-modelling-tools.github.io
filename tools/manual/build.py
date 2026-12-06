@@ -161,8 +161,8 @@ def main():
             return 'src="" alt="figure not available" hidden'
         block, n = re.subn(r'src="(img/[^"]+)"', fix_img, block)
         nimg += n
-        toc = "<ul>" + "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', block)) + "</ul>"
-        toc = re.sub(r"<[^>]+>(?=[^<]*</a>)", "", toc) if False else toc
+        heads = re.findall(r'<section id="([^"]+)"[^>]*class="level2"[^>]*>\s*<h2[^>]*>(.*?)</h2>', block, flags=re.S)
+        toc = "<ul>" + "".join(f'<li><a href="#{a}">{re.sub("<[^>]+>", "", t)}</a></li>' for a, t in heads) + "</ul>"
         pn = []
         if i > 0: pn.append(f'<a href="{pages[i-1][0]}.html">&larr; {html.escape(pages[i-1][1])}</a>')
         else: pn.append("<span></span>")
