@@ -96,10 +96,8 @@ CSS = """
 :root{--teal-900:#123c3a;--teal-700:#1f5f5b;--teal-600:#26706b;--teal-100:#dcefed;--teal-50:#f0f7f6;--warm:#fdfaf3;--ink:#26312f;--soft:#5b6b68;--line:#d9e2e0}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--warm)}
 a{color:var(--teal-600)}a:hover{color:var(--teal-900)}
-header.top{background:var(--teal-900);color:#fff;padding:.7rem 1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
-header.top a{color:#fff;text-decoration:none}header.top .brand{font-weight:700}header.top .sp{flex:1}
 .layout{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto}
-nav.side{flex:0 0 270px;position:sticky;top:0;max-height:100vh;overflow:auto;padding:1.2rem 1rem;border-right:1px solid var(--line);background:#fff;font-size:.93rem}
+nav.side{flex:0 0 270px;position:sticky;top:2.9rem;max-height:calc(100vh - 2.9rem);overflow:auto;padding:1.2rem 1rem;border-right:1px solid var(--line);background:#fff;font-size:.93rem}
 nav.side h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:1rem 0 .3rem}
 nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:.18rem .5rem;border-radius:6px;text-decoration:none}
 nav.side li a:hover{background:var(--teal-50)}nav.side li.cur>a{background:var(--teal-100);font-weight:600;color:var(--teal-900)}
@@ -115,6 +113,24 @@ pre,code{background:var(--teal-50);border-radius:4px}pre{padding:.7rem;overflow:
 """
 
 
+SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+def site_header():
+    """The site's own header and nav (layouts/partials), so manual pages look like the other pages."""
+    import tomllib
+    cfg = tomllib.load(open(os.path.join(SITE, "hugo.toml"), "rb"))
+    gh = cfg["params"]["githubRepo"]
+    items = "".join(f'<li><a href="{m["pageRef"].rstrip("/") + "/"}"{" class=active" if m["pageRef"] == "/documentation" else ""}>{m["name"]}</a></li>'
+                    for m in sorted(cfg["menu"]["main"], key=lambda m: m["weight"]))
+    return ('<header class="site-header"><a class="brand" href="/"><img src="/img/logo.png" alt="JMT logo" width="48" height="48">'
+            '<span class="brand-text"><strong>Java Modelling Tools</strong><small>Performance evaluation &amp; capacity planning suite</small></span></a>'
+            f'<div class="header-links"><a class="gh-link" href="{gh}" title="Source code on GitHub"><span>GitHub</span></a></div></header>'
+            '<nav class="site-nav" aria-label="Main navigation"><input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">'
+            '<label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span><span></span><span></span><span class="visually-hidden">Menu</span></label>'
+            f'<ul class="nav-menu">{items}</ul></nav>')
+
+
 def page(title, body, slug, chapters, toc_html, prev_next):
     menu = []
     for s, t in chapters:
@@ -123,9 +139,9 @@ def page(title, body, slug, chapters, toc_html, prev_next):
         menu.append(f'<li{cls}><a href="{s}.html">{html.escape(t)}</a>{sub}</li>')
     pager = '<div class="pager">' + "".join(prev_next) + "</div>" if prev_next else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} - JMT manual</title><link rel="stylesheet" href="manual.css">
+<title>{html.escape(title)} - JMT manual</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="manual.css">
 <script>window.MathJax={{tex:{{tags:'ams'}}}}</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body>
-<header class="top"><a class="brand" href="/">Java Modelling Tools</a><a href="index.html">User manual</a><span class="sp"></span><a href="/documentation/">Documentation</a><a href="/papers/JMT_users_Manual.pdf">PDF</a></header>
+{site_header()}
 <div class="layout"><nav class="side"><h2>Contents</h2><ul><li><a href="index.html">Overview</a></li>{''.join(menu)}</ul></nav><main>{body}{pager}</main></div></body></html>"""
 
 
@@ -173,6 +189,7 @@ def main():
              "".join(f'<li><a href="{s}.html">{html.escape(t)}</a></li>' for s, t in chapters) + "</ul>")
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page("Overview", index, "index", chapters, "", []))
     open(os.path.join(out, "manual.css"), "w").write(CSS)
+    shutil.copy(os.path.join(SITE, "assets", "css", "main.css"), os.path.join(out, "site.css"))
     done = nimg - len(missing)
     print(f"{len(pages)} pages, {nimg} figures referenced, {done} converted, {len(missing)} not")
     for m in sorted(set(missing)): print("  missing:", m)
