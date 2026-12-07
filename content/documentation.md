@@ -13,6 +13,7 @@ description: "Manuals, tutorials and papers about Java Modelling Tools."
 
 - Java Modelling Tools - *User manual*  
   v1.4.0, 247 pages, 18 July 2026. ([Manual](/papers/JMT_users_Manual.pdf))
+  ([Online manual](/manual/))
 - G. Serazzi.  
   *Performance Engineering: Learning Through Applications Using JMT*.  
   Springer Nature, 146 pp., Open Access, September 2023.
