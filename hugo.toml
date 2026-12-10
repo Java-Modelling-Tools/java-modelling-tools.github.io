@@ -24,13 +24,13 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   # SourceForge download statistics shown on the Download page. Hugo fetches
   # them from the SourceForge stats JSON API at build time, so the counts
   # refresh on every deploy. The SourceForge project id is 163838.
-  version = '1.5.0'
-  folder = 'jmt/JMT-1.5.0'
+  version = '1.5.1'
+  folder = 'jmt/JMT-1.5.1'
   # Start of the stats window: the project registration date for the
   # all-time/jmt totals, and the current release date for the release total
   # (the API rejects start dates older than the release folder itself).
   since = '2006-03-28'
-  releaseSince = '2026-11-01'
+  releaseSince = '2026-12-10'
 
 [menu]
 [[menu.main]]

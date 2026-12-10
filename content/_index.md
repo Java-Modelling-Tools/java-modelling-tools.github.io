@@ -48,8 +48,8 @@ The current stable version of the suite includes six Java applications:
 
 ## Latest Version
 
-**Download: [JMT 1.5.0](/download/)** (Released 02-Nov-2026;
-[What's new](https://sourceforge.net/projects/jmt/files/jmt/JMT-1.5.0/)).
+**Download: [JMT 1.5.1](/download/)** (Released 10-Dec-2026;
+[What's new](https://sourceforge.net/projects/jmt/files/jmt/JMT-1.5.1/)).
 
 ## Getting Started
 
