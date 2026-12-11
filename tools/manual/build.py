@@ -49,13 +49,39 @@ def top_level_sections(doc):
     return parts
 
 
+def native_dpi(pdf_bytes):
+    """Resolution of the finest bitmap inside a figure, so that rendering does not resample it; 200 for pure vector art."""
+    import fitz  # PyMuPDF
+    found = [72 * i["width"] / (i["bbox"][2] - i["bbox"][0])
+             for i in fitz.open("pdf", pdf_bytes)[0].get_image_info() if i["bbox"][2] - i["bbox"][0] > 1]
+    return min(600, max(72, round(max(found)))) if found else 200
+
+
+def latex_scales(src):
+    """Maps each figure to the options of its first \\includegraphics (pandoc drops `scale`)."""
+    found = {}
+    for f, _, _ in CHAPTERS + BACK_MATTER:
+        tex = re.sub(r"(?<!\\)%.*", "", open(os.path.join(src, f), encoding="utf-8", errors="replace").read())
+        for opts, ref in re.findall(r"\\includegraphics\s*(?:\[([^\]]*)\])?\s*\{([^}]*)\}", tex):
+            found.setdefault(ref, opts)
+    return found
+
+
+def display_width(natural, opts):
+    """CSS width of a figure. LaTeX's usual scale=.5 becomes 1:1 (sharpest); smaller scales shrink in proportion."""
+    m = re.search(r"scale\s*=\s*([\d.]+)", opts)
+    return max(1, round(natural * min(1, 2 * float(m[1])))) if m else round(natural)
+
+
+assert [display_width(400, o) for o in ("scale=.5", "scale=0.1", "")] == [400, 80, 400]
+
+
 def convert_image(src, ref, out_images, missing):
-    """Returns the web path of a figure, or None if it cannot be converted here."""
+    """Returns (web path, natural width) of a figure, or None if it cannot be converted here."""
+    import fitz  # PyMuPDF
     base = os.path.join(src, ref)
     name = re.sub(r"[^A-Za-z0-9._-]+", "_", ref.replace("img/", "", 1)) + ".png"
     dest = os.path.join(out_images, name)
-    if os.path.isfile(dest):
-        return "images/" + name
     # LaTeX finds files without regard to case on some systems; so do we
     folder, stem = os.path.split(base)
     try:
@@ -74,18 +100,20 @@ def convert_image(src, ref, out_images, missing):
         if ext in (".png", ".jpg", ".jpeg", ""):
             if ext == "":
                 continue
-            shutil.copyfile(path, dest if ext == ".png" else dest[:-4] + ext)
-            return "images/" + (name if ext == ".png" else name[:-4] + ext)
+            target = dest if ext == ".png" else dest[:-4] + ext
+            shutil.copyfile(path, target)
+            return "images/" + os.path.basename(target), fitz.Pixmap(path).width
         if ext == ".pdf":
-            import fitz  # PyMuPDF
             doc = fitz.open(path)
-            doc[0].get_pixmap(dpi=150, alpha=False).save(dest)
-            return "images/" + name
+            doc[0].get_pixmap(dpi=native_dpi(doc.tobytes()), alpha=False).save(dest)
+            return "images/" + name, doc[0].rect.width
         if ext == ".eps":
             if shutil.which("gs"):
-                run(["gs", "-q", "-dBATCH", "-dNOPAUSE", "-dEPSCrop", "-sDEVICE=png16m", "-r150",
-                     "-dTextAlphaBits=4", "-dGraphicsAlphaBits=4", "-sOutputFile=" + dest, path])
-                return "images/" + name
+                gs = ["gs", "-q", "-dBATCH", "-dNOPAUSE", "-dEPSCrop"]
+                pdf = run(gs + ["-sDEVICE=pdfwrite", "-sOutputFile=-", path], capture_output=True).stdout
+                run(gs + ["-sDEVICE=png16m", f"-r{native_dpi(pdf)}",
+                          "-dTextAlphaBits=4", "-dGraphicsAlphaBits=4", "-sOutputFile=" + dest, path])
+                return "images/" + name, fitz.open("pdf", pdf)[0].rect.width
             missing.append(ref + " (EPS, needs Ghostscript)")
             return None
     missing.append(ref + " (file not found)")
@@ -104,7 +132,7 @@ nav.side li a:hover{background:var(--teal-50)}nav.side li.cur>a{background:var(-
 nav.side ul ul{margin:.15rem 0 .3rem .7rem;font-size:.88rem}
 main{flex:1;min-width:0;padding:1.5rem 2.2rem 4rem;background:#fff}
 h1,h2,h3,h4{color:var(--teal-900);line-height:1.25}h1{border-bottom:3px solid var(--teal-100);padding-bottom:.3rem}
-img{max-width:100%;height:auto}figure{margin:1.2rem 0;text-align:center}figcaption{color:var(--soft);font-size:.92rem}
+main img{display:inline;vertical-align:middle;max-width:100%;height:auto}figure{margin:1.2rem 0;text-align:center}main figure img{display:block;margin:0 auto;max-width:min(100%,700px)}figcaption{color:var(--soft);font-size:.92rem}
 table{border-collapse:collapse;margin:1rem 0;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.35rem .6rem}th{background:var(--teal-50)}
 pre,code{background:var(--teal-50);border-radius:4px}pre{padding:.7rem;overflow:auto}code{padding:.05rem .25rem}
 .pager{display:flex;justify-content:space-between;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
@@ -163,6 +191,7 @@ def main():
         for a in re.findall(r'\bid="([^"]+)"', block):
             anchors[a] = slug
     missing, nimg = [], 0
+    scales = latex_scales(src)
     chapters = [(s, t) for s, t, _ in pages]
     for i, (slug, title, block) in enumerate(pages):
         def fix_link(m):
@@ -171,9 +200,13 @@ def main():
         block = re.sub(r'href="#([^"]+)"', fix_link, block)
         def fix_img(m):
             global_ref = m.group(1)
-            path = convert_image(src, global_ref, os.path.join(out, "images"), missing)
-            if path:
-                return f'src="{path}"'
+            found = convert_image(src, global_ref, os.path.join(out, "images"), missing)
+            if found:
+                path, natural = found
+                opts = scales.get(global_ref, "")
+                if "linewidth" in opts or "textwidth" in opts:  # pandoc already writes a percentage width
+                    return f'src="{path}"'
+                return f'src="{path}" width="{display_width(natural, opts)}"'
             return 'src="" alt="figure not available" hidden'
         block, n = re.subn(r'src="(img/[^"]+)"', fix_img, block)
         nimg += n

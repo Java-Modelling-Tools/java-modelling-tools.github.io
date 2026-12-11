@@ -12,10 +12,10 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>A graphical interface to describe the model in a user-friendly environment is also available, see JSIM<em>graph</em> for details.</p>
 <section id="starting-the-alphanumeric-mva-solver" class="level3" data-number="2.1.1">
 <h3 data-number="2.1.1"><span class="header-section-number">2.1.1</span> Starting the alphanumeric MVA solver</h3>
-<p>Selecting <img src="images/JMVAIcon.png" alt="image" /> button on the starting screen, <a href="#fig:jmva:Classes" data-reference-type="autoref" data-reference="fig:jmva:Classes">[fig:jmva:Classes]</a> window shows up.</p>
+<p>Selecting <img src="images/JMVAIcon.png" width="25" alt="image" /> button on the starting screen, <a href="#fig:jmva:Classes" data-reference-type="autoref" data-reference="fig:jmva:Classes">[fig:jmva:Classes]</a> window shows up.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_InitialWindowJMVA.png.png" id="fig:jmva:Classes" alt="Classes tab" />
+<img src="images/jmva_InitialWindowJMVA.png.png" width="1029" id="fig:jmva:Classes" alt="Classes tab" />
 <figcaption aria-hidden="true">Classes tab</figcaption>
 </figure>
 </div>
@@ -42,7 +42,7 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>In the case of single class models, the workload is characterized by two inputs: the set of service demands, one for each resource, and the workload intensity. On the other hand, in multiple class models, a matrix of service demands is requested <span class="citation" data-cites="Lazowska">(Lazowska et al. 1984)</span>.</p>
 <section id="defining-a-new-model" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1"><span class="header-section-number">2.2.1</span> Defining a new model</h3>
-<p>To define a new model select toolbar button <img src="images/jmva_new.png" alt="image" /> or the <em>New</em> command from <em>File</em> menu. The following parameters must be defined:</p>
+<p>To define a new model select toolbar button <img src="images/jmva_new.png" width="11" alt="image" /> or the <em>New</em> command from <em>File</em> menu. The following parameters must be defined:</p>
 <div class="enumerate*">
 <p><code>Classes</code> with their workload intensities (number of customer <span class="math inline">\(N\)</span> for closed classes and arrival rate <span class="math inline">\(\lambda\)</span> for open classes)</p>
 <p><code>Stations</code> (service centers)</p>
@@ -77,13 +77,13 @@ The use of some of the exact and approximate solution algorithms is motivated by
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_wizBut.png" id="fig:jmva:Wizardbuttons" alt="Wizard buttons" />
+<img src="images/jmva_wizBut.png" width="168" id="fig:jmva:Wizardbuttons" alt="Wizard buttons" />
 <figcaption aria-hidden="true">Wizard buttons</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<embed src="images/jmva_tabSel.pdf.png" id="fig:jmva:Tabselector" />
+<embed src="images/jmva_tabSel.pdf.png" width="348" id="fig:jmva:Tabselector" />
 <figcaption aria-hidden="true">Tab selector</figcaption>
 </figure>
 </div>
@@ -95,17 +95,17 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>The number of classes in the model can be specified in the corresponding input area, shown in <a href="#fig:jmva:ClassNum" data-reference-type="autoref" data-reference="fig:jmva:ClassNum">[fig:jmva:ClassNum]</a> and can be modified using the keyboard or using the spin controls.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_classNum.png" id="fig:jmva:ClassNum" alt="Number of classes" />
+<img src="images/jmva_classNum.png" width="139" id="fig:jmva:ClassNum" alt="Number of classes" />
 <figcaption aria-hidden="true">Number of classes</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_3classes.png.png" id="fig:jmva:3Classes" alt="Defining the classes types" />
+<img src="images/jmva_3classes.png.png" width="1021" id="fig:jmva:3Classes" alt="Defining the classes types" />
 <figcaption aria-hidden="true">Defining the classes types</figcaption>
 </figure>
 </div>
-<p>Using the delete button <img src="images/jmva_x.png" alt="image" /> associated to a specific class, a class can be removed provided that there will be at least one class after the deletion. Similar result may be obtained using spin controls, decreasing classes number; in this case last inserted class will be removed.</p>
+<p>Using the delete button <img src="images/jmva_x.png" width="20" alt="image" /> associated to a specific class, a class can be removed provided that there will be at least one class after the deletion. Similar result may be obtained using spin controls, decreasing classes number; in this case last inserted class will be removed.</p>
 <p>Default class names are <em>Class1</em>, <em>Class2</em>, … <em>ClassR</em>. A model can be customized by changing these names: this can be done by clicking directly on the name that should be changed.</p>
 <p>In <a href="#fig:jmva:3Classes" data-reference-type="autoref" data-reference="fig:jmva:3Classes">[fig:jmva:3Classes]</a> there are three classes of customers, two closed and one open. The third class has the default name <em>Class3</em> while the other two classes have customized names, namely <em>ClosedClass</em> and <em>OpenClass</em>.</p>
 <p>A class type can be <code>Open</code> or <code>Closed</code>. It is important to define each class type because a closed class workload is described by a constant number of customers in each class, while the open classes workload is described by the customer arrival rate for each class which does not imply limits on the maximum number of customers.</p>
@@ -114,7 +114,7 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>ATTENTION: In order to consider priorities at a given station, a <em>Station Type</em> such as <code>FCFS Preemptive Resume</code> or <code>FCFS Non-Preemptive Head-of-Line</code> must be selected under the <em>Stations</em> panel.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_NL.png" id="fig:jmva:workload" alt="Workload definition of the number of customers of a closed class (N=100) and the arrival rate of an open class (\lambda=3.14)" />
+<img src="images/jmva_NL.png" width="304" id="fig:jmva:workload" alt="Workload definition of the number of customers of a closed class (N=100) and the arrival rate of an open class (\lambda=3.14)" />
 <figcaption aria-hidden="true">Workload definition of the number of customers of a closed class (<span class="math inline">\(N=100\)</span>) and the arrival rate of an open class (<span class="math inline">\(\lambda=3.14\)</span>)</figcaption>
 </figure>
 </div>
@@ -124,16 +124,16 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>The number of stations of the model can be specified in the corresponding input area (<a href="#fig:jmva:stationNum" data-reference-type="autoref" data-reference="fig:jmva:stationNum">[fig:jmva:stationNum]</a>) and can be modified using the keyboard or the spin controls.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_stationNum.png" id="fig:jmva:stationNum" alt="Number of stations" />
+<img src="images/jmva_stationNum.png" width="139" id="fig:jmva:stationNum" alt="Number of stations" />
 <figcaption aria-hidden="true">Number of stations</figcaption>
 </figure>
 </div>
-<p>Using the delete button <img src="images/jmva_x.png" alt="image" /> associated to a specific station, a station can be removed provided that there will be at least one station after the deletion. A similar result may be obtained using spin controls, decreasing stations number; in this case last inserted station will be removed.</p>
+<p>Using the delete button <img src="images/jmva_x.png" width="20" alt="image" /> associated to a specific station, a station can be removed provided that there will be at least one station after the deletion. A similar result may be obtained using spin controls, decreasing stations number; in this case last inserted station will be removed.</p>
 <p>Default station names are <em>Station1</em>, <em>Station2</em>, … <em>StationM</em>. In order to personalize your model, you can change and give names other than default ones.</p>
 <p>In <a href="#fig:jmva:stations" data-reference-type="autoref" data-reference="fig:jmva:stations">[fig:jmva:stations]</a> there is only one station with default name <em>Station4</em> and there are three stations with customized names: <em>CPU</em>, <em>Disk1</em> and <em>Disk2</em>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_4stations.png" id="fig:jmva:stations" alt="Defining the stations type" />
+<img src="images/jmva_4stations.png" width="596" id="fig:jmva:stations" alt="Defining the stations type" />
 <figcaption aria-hidden="true">Defining the stations type</figcaption>
 </figure>
 </div>
@@ -165,7 +165,7 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>In this tab, you can insert directly the <code>Service Demands</code> <span class="math inline">\(D_{kc}\)</span> for each pair {station <span class="math inline">\(k\)</span>, class <span class="math inline">\(c\)</span>}. In <a href="#fig:jmva:ServiceDemandsTab" data-reference-type="autoref" data-reference="fig:jmva:ServiceDemandsTab">[fig:jmva:ServiceDemandsTab]</a> a reference screenshot can be seen: notice that the values of the <span class="math inline">\(D_{kc}\)</span> elements of the <span class="math inline">\(D\)</span>-matrix have already been specified because the <em>default</em> value assigned to <em>newly</em> created stations is <em>zero</em>.</p>
 <div class="center">
 <figure>
-<embed src="images/jmva_serviceDemands.pdf.png" id="fig:jmva:ServiceDemandsTab" />
+<embed src="images/jmva_serviceDemands.pdf.png" width="388" id="fig:jmva:ServiceDemandsTab" />
 <figcaption aria-hidden="true">Example of the <code>Service Demands</code> Tab</figcaption>
 </figure>
 </div>
@@ -173,14 +173,14 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>If the model contains any load dependent station, the behavior of <a href="#fig:jmva:LD" data-reference-type="autoref" data-reference="fig:jmva:LD">[fig:jmva:LD]</a> will be shown.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_ld.png" id="fig:jmva:LD" alt="Defining a load dependent station service demand" />
+<img src="images/jmva_ld.png" width="178" id="fig:jmva:LD" alt="Defining a load dependent station service demand" />
 <figcaption aria-hidden="true">Defining a <em>load dependent</em> station service demand</figcaption>
 </figure>
 </div>
 <p>By double-clicking on <em>LD Settings…</em> button a window will show up and that can be used to insert the values of the service demands for each possible number of customer inside the station. That values can be computed by evaluating an analytic function as shown in <a href="#fig:jmva:LDEdit" data-reference-type="autoref" data-reference="fig:jmva:LDEdit">[fig:jmva:LDEdit]</a>. The list of supported operators and more details are reported in <a href="#sec:jmva:JEP" data-reference-type="autoref" data-reference="sec:jmva:JEP">[sec:jmva:JEP]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_ldEdit.png" id="fig:jmva:LDEdit" alt="Load Dependent editing window" />
+<img src="images/jmva_ldEdit.png" width="369" id="fig:jmva:LDEdit" alt="Load Dependent editing window" />
 <figcaption aria-hidden="true">Load Dependent editing window</figcaption>
 </figure>
 </div>
@@ -189,7 +189,7 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <h4 data-number="2.2.4.2"><span class="header-section-number">2.2.4.2</span> Service Times and Visits Tabs</h4>
 <div class="center">
 <figure>
-<embed src="images/jmva_visits.pdf.png" id="fig:jmva:visits" />
+<embed src="images/jmva_visits.pdf.png" width="365" id="fig:jmva:visits" />
 <figcaption aria-hidden="true">Visits Tab</figcaption>
 </figure>
 </div>
@@ -210,20 +210,20 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>However, depending on the problem to be solved, it is sometimes necessary to adopt a different level of detail for the analysis of performance than the one of the entire system (typically represented by the Users Station). So, you may need to consider a <code>Reference Station</code> different from the one defined above (external to the system) that could have a number of visits greater than one. To compute the correct values of throughput and response time with respect to this new station it is necessary to scale the value of the visits of all the stations of the model in order to made the visits to it equal to one.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_layRefStat1.png" id="fig:jmva:layoutRefStat1" alt="Example of a three tier intranet with a Reference Station representing the Users" />
+<img src="images/jmva_layRefStat1.png" width="739" id="fig:jmva:layoutRefStat1" alt="Example of a three tier intranet with a Reference Station representing the Users" />
 <figcaption aria-hidden="true">Example of a three tier intranet with a <code>Reference Station</code> representing the <em>Users</em></figcaption>
 </figure>
 </div>
 <p>In the model of Fig.<a href="#fig:jmva:layoutRefStat1" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat1">2.13</a> is reported a three tier intranet in which the Reference Station is explicitly represented through the Users station (a delay station).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_refstatJsimUser.png" id="fig:jmva:layoutRefStat2" alt="Selection of the Users station as Reference Station" />
+<img src="images/jmva_refstatJsimUser.png" width="683" id="fig:jmva:layoutRefStat2" alt="Selection of the Users station as Reference Station" />
 <figcaption aria-hidden="true">Selection of the <code>Users</code> station as <code>Reference Station</code></figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_SysRespTUSER.png" id="fig:jmva:layoutRefStat3" alt="System Response Time of the model of Fig.2.13 with the Users Station as Reference Station." />
+<img src="images/jmva_SysRespTUSER.png" width="772" id="fig:jmva:layoutRefStat3" alt="System Response Time of the model of Fig.2.13 with the Users Station as Reference Station." />
 <figcaption aria-hidden="true"><code>System Response Time</code> of the model of Fig.<a href="#fig:jmva:layoutRefStat1" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat1">2.13</a> with the <code>Users</code> Station as <code>Reference Station</code>.</figcaption>
 </figure>
 </div>
@@ -231,7 +231,7 @@ The use of some of the exact and approximate solution algorithms is motivated by
 </p>
 <div class="center">
 <figure>
-<img src="images/jmva_SysRespTWS.png" id="fig:jmva:layoutRefStat4" alt="System Response Time of the model of Fig.2.13 with the Web Server Station as Reference Station." />
+<img src="images/jmva_SysRespTWS.png" width="737" id="fig:jmva:layoutRefStat4" alt="System Response Time of the model of Fig.2.13 with the Web Server Station as Reference Station." />
 <figcaption aria-hidden="true"><code>System Response Time</code> of the model of Fig.<a href="#fig:jmva:layoutRefStat1" data-reference-type="ref" data-reference="fig:jmva:layoutRefStat1">2.13</a> with the <code>Web Server</code> Station as <code>Reference Station</code>.</figcaption>
 </figure>
 </div>
@@ -246,7 +246,7 @@ The use of some of the exact and approximate solution algorithms is motivated by
 <p>This Tab is used to perform a <code>what-if</code> analysis, i.e., to solve multiple models with different values of a <code>control parameter</code>. <a href="#fig:jmva:whatifDisabled" data-reference-type="autoref" data-reference="fig:jmva:whatifDisabled">[fig:jmva:whatifDisabled]</a> shows the what-if panel when what-if analysis is disabled. In <a href="#fig:jmva:whatifDisabled" data-reference-type="autoref" data-reference="fig:jmva:whatifDisabled">[fig:jmva:whatifDisabled]</a> is shown this panel when what-if analysis is disabled.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_whatifDisabled.png" id="fig:jmva:whatifDisabled" alt="What-if Tab - to enable the analysis of several models" />
+<img src="images/jmva_whatifDisabled.png" width="795" id="fig:jmva:whatifDisabled" alt="What-if Tab - to enable the analysis of several models" />
 <figcaption aria-hidden="true">What-if Tab - to enable the analysis of several models</figcaption>
 </figure>
 </div>
@@ -262,7 +262,7 @@ N_k\)</span>). This option is available only when the current model has two clos
 <p>Whenever a control parameter is selected, the window layout will be changed to allow the selection of a valid range of values for it. For example in <a href="#fig:jmva:whatifDemands" data-reference-type="autoref" data-reference="fig:jmva:whatifDemands">[fig:jmva:whatifDemands]</a>, the <code>Service Demands</code> control parameter was selected. On the bottom of the window, a summarizing table is presented: depending on the selected control parameter, that table is used to show the <em>initial state</em> of the involved parameters. Every class currently selected for what-if analysis is shown in red.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_whatifDemands.png" id="fig:jmva:whatifDemands" alt="What-if Tab - Service Demands" />
+<img src="images/jmva_whatifDemands.png" width="640" id="fig:jmva:whatifDemands" alt="What-if Tab - Service Demands" />
 <figcaption aria-hidden="true">What-if Tab - Service Demands</figcaption>
 </figure>
 </div>
@@ -419,14 +419,14 @@ N_k\)</span>). This option is available only when the current model has two clos
 <p><span id="sec:jmva:solution" label="sec:jmva:solution"></span> The window of Fig.<a href="#fig:jmva:exactme" data-reference-type="ref" data-reference="fig:jmva:exactme">2.19</a> allows the selection of the algorithm to be used to solve the models. If the model is open, standard queuing network algorithms are used (identified with QN). If the model is closed, several exact and approximate solution algorithms are proposed. Fig.<a href="#fig:jmva:exactme" data-reference-type="ref" data-reference="fig:jmva:exactme">2.19</a> shows the exact algorithms. Once selected the algorithm,</p>
 <div class="center">
 <figure>
-<img src="images/jmva_exactme.png" id="fig:jmva:exactme" alt="Drop-down box for the selection of the exact solution algorithm for closed classes" />
+<img src="images/jmva_exactme.png" width="793" id="fig:jmva:exactme" alt="Drop-down box for the selection of the exact solution algorithm for closed classes" />
 <figcaption aria-hidden="true">Drop-down box for the selection of the exact solution algorithm for closed classes</figcaption>
 </figure>
 </div>
 <p>use <code>Solve</code> command to solve the model. If the model specifies a what-if analysis, please refer to <a href="#sec:jmva:solutionWhatif" data-reference-type="autoref" data-reference="sec:jmva:solutionWhatif">[sec:jmva:solutionWhatif]</a>. Model results will be shown on a separate window, like the one of <a href="#fig:jmva:results" data-reference-type="autoref" data-reference="fig:jmva:results">[fig:jmva:results]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_results.png" id="fig:jmva:results" alt="Model Solution (Throughput Tab)" />
+<img src="images/jmva_results.png" width="458" id="fig:jmva:results" alt="Model Solution (Throughput Tab)" />
 <figcaption aria-hidden="true">Model Solution (Throughput Tab)</figcaption>
 </figure>
 </div>
@@ -436,7 +436,7 @@ N_k\)</span>). This option is available only when the current model has two clos
 <p>In this example, substituting <span class="math inline">\(D_{\textrm{Disk1-OpenClass}}\)</span> with values <span class="math inline">\(\geq 1/3.14 \approx 0.318\)</span> will cause the saturation of resource <em>Disk1</em> and the error message of <a href="#fig:jmva:saturation" data-reference-type="autoref" data-reference="fig:jmva:saturation">[fig:jmva:saturation]</a> will appear.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_saturation.png" id="fig:jmva:saturation" alt="Input data error message " />
+<img src="images/jmva_saturation.png" width="484" id="fig:jmva:saturation" alt="Input data error message " />
 <figcaption aria-hidden="true">Input data error message </figcaption>
 </figure>
 </div>
@@ -446,14 +446,14 @@ N_k\)</span>). This option is available only when the current model has two clos
 <p>Use the <code>Solve</code> command to solve the model. During model solution, a progress window, see <a href="#fig:jmva:progress" data-reference-type="autoref" data-reference="fig:jmva:progress">[fig:jmva:progress]</a>, shows up. It displays the cumulative number of models currently solved, the total number of models to be solved and the elapsed time.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_progress.png" id="fig:jmva:progress" alt="Model Solution progress window" />
+<img src="images/jmva_progress.png" width="500" id="fig:jmva:progress" alt="Model Solution progress window" />
 <figcaption aria-hidden="true">Model Solution progress window</figcaption>
 </figure>
 </div>
 <p>At the end of the solution, results will be shown in a separate window, see <a href="#fig:jmva:graphical" data-reference-type="autoref" data-reference="fig:jmva:graphical">[fig:jmva:graphical]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_Graphical.png" id="fig:jmva:graphical" alt="Model Solution - Graphical Results Tab" />
+<img src="images/jmva_Graphical.png" width="640" id="fig:jmva:graphical" alt="Model Solution - Graphical Results Tab" />
 <figcaption aria-hidden="true">Model Solution - Graphical Results Tab</figcaption>
 </figure>
 </div>
@@ -468,7 +468,7 @@ N_k\)</span>). This option is available only when the current model has two clos
 <p>On the bottom-left corner of the window, users can modify minimum and maximum value of both the horizontal and vertical axes of the plot. JMVA is designed to automatically best-fit the plot in the window but this controls allow the user to specify a custom range or zoom on the plot. Another fast method to perform a zoom operation is to left-click and drag a rectangle on the graphic window (see <a href="#fig:jmva:zoomDrag" data-reference-type="autoref" data-reference="fig:jmva:zoomDrag">[fig:jmva:zoomDrag]</a>) or right-click on it and select <code>Zoom in</code> or <code>Zoom out</code> options. To automatically reset the best-fit scale users can right-click on the graphic window and select <code>Original view</code> option.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_whatIfDrag.png" id="fig:jmva:zoomDrag" alt="Zoom operation on the plot" />
+<img src="images/jmva_whatIfDrag.png" width="320" id="fig:jmva:zoomDrag" alt="Zoom operation on the plot" />
 <figcaption aria-hidden="true">Zoom operation on the plot</figcaption>
 </figure>
 </div>
@@ -476,7 +476,7 @@ N_k\)</span>). This option is available only when the current model has two clos
 <p>The second tab of the solution window, shown in <a href="#fig:jmva:textualResults" data-reference-type="autoref" data-reference="fig:jmva:textualResults">[fig:jmva:textualResults]</a>, is used to display the solutions of each execution of the analytic algorithm.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_textualResults.png" id="fig:jmva:textualResults" alt="Model Solution - Textual Results Tab" />
+<img src="images/jmva_textualResults.png" width="640" id="fig:jmva:textualResults" alt="Model Solution - Textual Results Tab" />
 <figcaption aria-hidden="true">Model Solution - Textual Results Tab</figcaption>
 </figure>
 </div>
@@ -496,20 +496,20 @@ Approximate algorithms recursively estimate station queue lengths for models wit
 </p>
 <div class="center">
 <figure>
-<img src="images/jmva_dropboxmetodi.png" id="fig:jmva:dropbox" alt="Drop-down box for the selection of the approximate solution algorithm" />
+<img src="images/jmva_dropboxmetodi.png" width="795" id="fig:jmva:dropbox" alt="Drop-down box for the selection of the approximate solution algorithm" />
 <figcaption aria-hidden="true">Drop-down box for the selection of the <em>approximate</em> solution algorithm</figcaption>
 </figure>
 </div>
 <p>The approximate methods available are listed in the drop-down box of the JMVA window (see Fig.<a href="#fig:jmva:dropbox" data-reference-type="ref" data-reference="fig:jmva:dropbox">2.26</a>). Different algorithms can be selected concurrently using the checkboxes shown in the <code>what-if</code> analysis window (see Fig.<a href="#fig:jmva:whatifmet" data-reference-type="ref" data-reference="fig:jmva:whatifmet">2.27</a>) and their results can be compared directly. The graphics of the performance indexes generated by the algorithms selected in the checkboxes are shown in Fig.<a href="#fig:jmva:graphappro" data-reference-type="ref" data-reference="fig:jmva:graphappro">2.28</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_metodwhatif.png" id="fig:jmva:whatifmet" alt="Checkboxes for the selection of the algorithms used in the what-if analysis" />
+<img src="images/jmva_metodwhatif.png" width="799" id="fig:jmva:whatifmet" alt="Checkboxes for the selection of the algorithms used in the what-if analysis" />
 <figcaption aria-hidden="true">Checkboxes for the selection of the algorithms used in the <code>what-if</code> analysis</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_graphicsapp.png" id="fig:jmva:graphappro" alt="Graphics for the comparison of the performance indexes generated by the algorithms selected in the checkboxes of Fig.2.27." />
+<img src="images/jmva_graphicsapp.png" width="799" id="fig:jmva:graphappro" alt="Graphics for the comparison of the performance indexes generated by the algorithms selected in the checkboxes of Fig.2.27." />
 <figcaption aria-hidden="true">Graphics for the comparison of the performance indexes generated by the algorithms selected in the checkboxes of Fig.<a href="#fig:jmva:whatifmet" data-reference-type="ref" data-reference="fig:jmva:whatifmet">2.27</a>.</figcaption>
 </figure>
 </div>
@@ -534,7 +534,7 @@ Specialized AMVA algorithms are also offered for processing models with priority
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_new.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_new.png" width="11" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -552,7 +552,7 @@ Specialized AMVA algorithms are also offered for processing models with priority
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_open.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_open.png" width="18" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -569,7 +569,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_save.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_save.png" width="16" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -600,7 +600,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_solve.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_solve.png" width="10" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -616,7 +616,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_randomize.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_randomize.png" width="25" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -632,7 +632,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_toJSIM.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_toJSIM.png" width="21" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -651,7 +651,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jmva_help.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jmva_help.png" width="15" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -681,7 +681,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Solve the single class model specified in <a href="#fig:jmva:Example1topology" data-reference-type="autoref" data-reference="fig:jmva:Example1topology">[fig:jmva:Example1topology]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1.png" id="fig:jmva:Example1topology" alt="Example 1 - network topology" />
+<img src="images/jmva_example1.png" width="242" id="fig:jmva:Example1topology" alt="Example 1 - network topology" />
 <figcaption aria-hidden="true">Example 1 - network topology</figcaption>
 </figure>
 </div>
@@ -731,7 +731,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>At the end of this step, the <code>Classes Tab</code> should look like in <a href="#fig:jmva:example1Classes" data-reference-type="autoref" data-reference="fig:jmva:example1Classes">[fig:jmva:example1Classes]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1Class.png" id="fig:jmva:example1Classes" alt="Example 1 - input data (Classes Tab)" />
+<img src="images/jmva_example1Class.png" width="632" id="fig:jmva:example1Classes" alt="Example 1 - input data (Classes Tab)" />
 <figcaption aria-hidden="true">Example 1 - input data (Classes Tab)</figcaption>
 </figure>
 </div>
@@ -747,7 +747,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>At the end of this step, the <code>Stations Tab</code> should look like <a href="#fig:jmva:example1Stations" data-reference-type="autoref" data-reference="fig:jmva:example1Stations">[fig:jmva:example1Stations]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1Stations.png" id="fig:jmva:example1Stations" alt="Example 1 - input data (Stations Tab)" />
+<img src="images/jmva_example1Stations.png" width="632" id="fig:jmva:example1Stations" alt="Example 1 - input data (Stations Tab)" />
 <figcaption aria-hidden="true">Example 1 - input data (Stations Tab)</figcaption>
 </figure>
 </div>
@@ -762,7 +762,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>At this point, the <code>Service Times Tab</code> should look like <a href="#fig:jmva:example1Service" data-reference-type="autoref" data-reference="fig:jmva:example1Service">[fig:jmva:example1Service]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1Service.png" id="fig:jmva:example1Service" alt="Example 1 - input data (Service Times Tab)" />
+<img src="images/jmva_example1Service.png" width="632" id="fig:jmva:example1Service" alt="Example 1 - input data (Service Times Tab)" />
 <figcaption aria-hidden="true">Example 1 - input data (Service Times Tab)</figcaption>
 </figure>
 </div>
@@ -773,7 +773,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>At the end of this step, the <code>Visits Tab</code> looks like <a href="#fig:jmva:example1Visits" data-reference-type="autoref" data-reference="fig:jmva:example1Visits">[fig:jmva:example1Visits]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1Visits.png" id="fig:jmva:example1Visits" alt="Example 1 - input data (Visits Tab)" />
+<img src="images/jmva_example1Visits.png" width="632" id="fig:jmva:example1Visits" alt="Example 1 - input data (Visits Tab)" />
 <figcaption aria-hidden="true">Example 1 - input data (Visits Tab)</figcaption>
 </figure>
 </div>
@@ -783,7 +783,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Use <code>Solve</code> command to start the solution of the input model. Model results will be displayed in a new window like the one of <a href="#fig:jmva:example1Throughput" data-reference-type="autoref" data-reference="fig:jmva:example1Throughput">[fig:jmva:example1Throughput]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1throughput.png" id="fig:jmva:example1Throughput" alt="Example 1 - output data (Throughput Tab)" />
+<img src="images/jmva_example1throughput.png" width="391" id="fig:jmva:example1Throughput" alt="Example 1 - output data (Throughput Tab)" />
 <figcaption aria-hidden="true">Example 1 - output data (Throughput Tab)</figcaption>
 </figure>
 </div>
@@ -792,7 +792,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Using tab selector, you can change tab and see <em>Queue length, Residence Times, Utilizations</em> and a synopsis panel with a schematic report of the model (<a href="#fig:jmva:example1results" data-reference-type="autoref" data-reference="fig:jmva:example1results">[fig:jmva:example1results]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example1results.png" id="fig:jmva:example1results" alt="Example 1 - output data (Synopsis Tab)" />
+<img src="images/jmva_example1results.png" width="632" id="fig:jmva:example1results" alt="Example 1 - output data (Synopsis Tab)" />
 <figcaption aria-hidden="true">Example 1 - output data (Synopsis Tab)</figcaption>
 </figure>
 </div>
@@ -855,7 +855,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Solve the multiclass open model specified in <a href="#fig:jmva:Example2topology" data-reference-type="autoref" data-reference="fig:jmva:Example2topology">[fig:jmva:Example2topology]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example2.png" id="fig:jmva:Example2topology" alt="Example 2 - network topology" />
+<img src="images/jmva_example2.png" width="298" id="fig:jmva:Example2topology" alt="Example 2 - network topology" />
 <figcaption aria-hidden="true">Example 2 - network topology</figcaption>
 </figure>
 </div>
@@ -937,7 +937,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>The <code>Synopsis Tab</code> with a schematic report of the model created is shown on <a href="#fig:jmva:example2results" data-reference-type="autoref" data-reference="fig:jmva:example2results">[fig:jmva:example2results]</a>, while the computed performance indices of this model are shown in <a href="#tab:jmva:example2results" data-reference-type="autoref" data-reference="tab:jmva:example2results">[tab:jmva:example2results]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example2results.png" id="fig:jmva:example2results" alt="Example 2 - output data (Synopsis Tab)" />
+<img src="images/jmva_example2results.png" width="631" id="fig:jmva:example2results" alt="Example 2 - output data (Synopsis Tab)" />
 <figcaption aria-hidden="true">Example 2 - output data (Synopsis Tab)</figcaption>
 </figure>
 </div>
@@ -1040,7 +1040,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>The network is shown in <a href="#fig:jmva:Example3topology" data-reference-type="autoref" data-reference="fig:jmva:Example3topology">[fig:jmva:Example3topology]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example3.png" id="fig:jmva:Example3topology" alt="Example 3 - network topology" />
+<img src="images/jmva_example3.png" width="100" id="fig:jmva:Example3topology" alt="Example 3 - network topology" />
 <figcaption aria-hidden="true">Example 3 - network topology</figcaption>
 </figure>
 </div>
@@ -1096,13 +1096,13 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_example3ldBefore.png" id="fig:jmva:example3ldBefore" alt="Example 3 - editor for the description of service demands for a load dependent station corresponding to the different number of customers before the parametrization" />
+<img src="images/jmva_example3ldBefore.png" width="369" id="fig:jmva:example3ldBefore" alt="Example 3 - editor for the description of service demands for a load dependent station corresponding to the different number of customers before the parametrization" />
 <figcaption aria-hidden="true">Example 3 - editor for the description of service demands for a load dependent station corresponding to the different number of customers before the parametrization</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_example3ldAfter.png" id="fig:jmva:example3ldAfter" alt="Example 3 - editor for the description of service demands for a load dependent station. In this case an arithmetic function has been defined: S(n)=n+1/n" />
+<img src="images/jmva_example3ldAfter.png" width="369" id="fig:jmva:example3ldAfter" alt="Example 3 - editor for the description of service demands for a load dependent station. In this case an arithmetic function has been defined: S(n)=n+1/n" />
 <figcaption aria-hidden="true">Example 3 - editor for the description of service demands for a load dependent station. In this case an arithmetic function has been defined: <span class="math inline">\(S(n)=n+1/n\)</span></figcaption>
 </figure>
 </div>
@@ -1245,7 +1245,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>The mixed queueing network model is shown in <a href="#fig:jmva:Example4topology" data-reference-type="autoref" data-reference="fig:jmva:Example4topology">[fig:jmva:Example4topology]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example4.png" id="fig:jmva:Example4topology" alt="Example 4 - network topology" />
+<img src="images/jmva_example4.png" width="369" id="fig:jmva:Example4topology" alt="Example 4 - network topology" />
 <figcaption aria-hidden="true">Example 4 - network topology</figcaption>
 </figure>
 </div>
@@ -1288,7 +1288,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Follow the instructions of Step 1 in the previous examples; the <code>Classes Tab</code> is shown in <a href="#fig:jmva:example4Class" data-reference-type="autoref" data-reference="fig:jmva:example4Class">[fig:jmva:example4Class]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example4Class.png" id="fig:jmva:example4Class" alt="Example 4 - Class Tab" />
+<img src="images/jmva_example4Class.png" width="632" id="fig:jmva:example4Class" alt="Example 4 - Class Tab" />
 <figcaption aria-hidden="true">Example 4 - Class Tab</figcaption>
 </figure>
 </div>
@@ -1298,7 +1298,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Follow the instructions of Step 2 in the previous examples; in this case the model has three Load Independent stations (see <a href="#fig:jmva:example4Stations" data-reference-type="autoref" data-reference="fig:jmva:example4Stations">[fig:jmva:example4Stations]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example4Stations.png" id="fig:jmva:example4Stations" alt="Example 4 - Stations Tab" />
+<img src="images/jmva_example4Stations.png" width="632" id="fig:jmva:example4Stations" alt="Example 4 - Stations Tab" />
 <figcaption aria-hidden="true">Example 4 - Stations Tab</figcaption>
 </figure>
 </div>
@@ -1308,7 +1308,7 @@ When you save a document for the first time, JMVA displays the Save As dialog bo
 <p>Follow the instructions of Step 3 in the previous examples and define service demands for both classes as illustrated in <a href="#tab:jmva:example4ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example4ServDemands">[tab:jmva:example4ServDemands]</a> (see <a href="#fig:jmva:example4Services" data-reference-type="autoref" data-reference="fig:jmva:example4Services">[fig:jmva:example4Services]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example4Services.png" id="fig:jmva:example4Services" alt="Example 4 - Service Demands Tab" />
+<img src="images/jmva_example4Services.png" width="630" id="fig:jmva:example4Services" alt="Example 4 - Service Demands Tab" />
 <figcaption aria-hidden="true">Example 4 - Service Demands Tab</figcaption>
 </figure>
 </div>
@@ -1333,7 +1333,7 @@ X^{eq}(57)&amp;=&amp;0.048305 \textrm{ job/s}\end{aligned}\]</span></p>
 X^{eq} = 0.048305\)</span> job/s while the throughput for the open class coincide with its arrival rate <span class="math inline">\(X_{OpenClass} = \lambda\)</span>. As visits were not specified, they have been considered equal to one: that is why throughput is equal at each station for each class (see <a href="#fig:jmva:example4Throughput" data-reference-type="autoref" data-reference="fig:jmva:example4Throughput">[fig:jmva:example4Throughput]</a>), i.e. the solved model consists of 3 stations that are sequentially connected with feedback.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example4Throughput.png" id="fig:jmva:example4Throughput" alt="Example 4 - throughput" />
+<img src="images/jmva_example4Throughput.png" width="361" id="fig:jmva:example4Throughput" alt="Example 4 - throughput" />
 <figcaption aria-hidden="true">Example 4 - throughput</figcaption>
 </figure>
 </div>
@@ -1343,7 +1343,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>And the results will be equal to the ones shown in <a href="#fig:jmva:example4Queue" data-reference-type="autoref" data-reference="fig:jmva:example4Queue">[fig:jmva:example4Queue]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example4Queue.png" id="fig:jmva:example4Queue" alt="Example 4 - queue lengths" />
+<img src="images/jmva_example4Queue.png" width="381" id="fig:jmva:example4Queue" alt="Example 4 - queue lengths" />
 <figcaption aria-hidden="true">Example 4 - queue lengths</figcaption>
 </figure>
 </div>
@@ -1354,7 +1354,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>Let us perform a what-if analysis to find the optimal population mix that will maximize <code>System Throughput</code> and minimize <code>System Response Time</code> in the model shown in <a href="#fig:jmva:Example5topology" data-reference-type="autoref" data-reference="fig:jmva:Example5topology">[fig:jmva:Example5topology]</a>. This point corresponds to the maximum value of <code>System Power</code> (see par.<a href="jsimgraph.html#perfinde" data-reference-type="ref" data-reference="perfinde">3.7</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example5.png" id="fig:jmva:Example5topology" alt="Example 5 - network topology" />
+<img src="images/jmva_example5.png" width="270" id="fig:jmva:Example5topology" alt="Example 5 - network topology" />
 <figcaption aria-hidden="true">Example 5 - network topology</figcaption>
 </figure>
 </div>
@@ -1396,7 +1396,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>Follow the instructions of Step 1 in the previous examples; as we will change population mix, initial allocation of the <span class="math inline">\(N=20\)</span> jobs is irrelevant. For example we can allocate <span class="math inline">\(N_1=10\)</span> jobs to <em>Class1</em> and <span class="math inline">\(N_2=10\)</span> jobs to <em>Class2</em>. The <code>Classes Tab</code> is shown in <a href="#fig:jmva:example5Class" data-reference-type="autoref" data-reference="fig:jmva:example5Class">[fig:jmva:example5Class]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example5Class.png" id="fig:jmva:example5Class" alt="Example 5 - Class Tab" />
+<img src="images/jmva_example5Class.png" width="631" id="fig:jmva:example5Class" alt="Example 5 - Class Tab" />
 <figcaption aria-hidden="true">Example 5 - Class Tab</figcaption>
 </figure>
 </div>
@@ -1406,7 +1406,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>Follow the instructions of Step 2 in the previous examples; in this case the model has three Load Independent stations (see <a href="#fig:jmva:example5Stations" data-reference-type="autoref" data-reference="fig:jmva:example5Stations">[fig:jmva:example5Stations]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example5Stations.png" id="fig:jmva:example5Stations" alt="Example 5 - Stations Tab" />
+<img src="images/jmva_example5Stations.png" width="631" id="fig:jmva:example5Stations" alt="Example 5 - Stations Tab" />
 <figcaption aria-hidden="true">Example 5 - Stations Tab</figcaption>
 </figure>
 </div>
@@ -1416,7 +1416,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>Follow the instructions of Step 3 in the previous examples and define service demands for both classes as illustrated in <a href="#tab:jmva:example5ServDemands" data-reference-type="autoref" data-reference="tab:jmva:example5ServDemands">[tab:jmva:example5ServDemands]</a> (see <a href="#fig:jmva:example5Services" data-reference-type="autoref" data-reference="fig:jmva:example5Services">[fig:jmva:example5Services]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example5Services.png" id="fig:jmva:example5Services" alt="Example 5 - Service Demands Tab" />
+<img src="images/jmva_example5Services.png" width="631" id="fig:jmva:example5Services" alt="Example 5 - Service Demands Tab" />
 <figcaption aria-hidden="true">Example 5 - Service Demands Tab</figcaption>
 </figure>
 </div>
@@ -1433,7 +1433,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>At the end of this phase, the What-if Tab will look like <a href="#fig:jmva:example5Whatif" data-reference-type="autoref" data-reference="fig:jmva:example5Whatif">[fig:jmva:example5Whatif]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example5Whatif.png" id="fig:jmva:example5Whatif" alt="Example 5 - What-if Tab" />
+<img src="images/jmva_example5Whatif.png" width="631" id="fig:jmva:example5Whatif" alt="Example 5 - What-if Tab" />
 <figcaption aria-hidden="true">Example 5 - What-if Tab</figcaption>
 </figure>
 </div>
@@ -1444,13 +1444,13 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 = 0.40\)</span> for <em>Class1</em>, which means that the optimal population values are <span class="math inline">\(N_1 = 8\)</span> and <span class="math inline">\(N_2 = 12\)</span>.</p>
 <div class="center">
 <figure>
-<img src="images/jmva_example5SystemResponse.png" id="fig:jmva:example5SystemResponse" alt="Example 5 - System Response Time" />
+<img src="images/jmva_example5SystemResponse.png" width="633" id="fig:jmva:example5SystemResponse" alt="Example 5 - System Response Time" />
 <figcaption aria-hidden="true">Example 5 - System Response Time</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jmva_example5SystemThroughput.png" id="fig:jmva:example5SystemThroughput" alt="Example 5 - System Throughput" />
+<img src="images/jmva_example5SystemThroughput.png" width="631" id="fig:jmva:example5SystemThroughput" alt="Example 5 - System Throughput" />
 <figcaption aria-hidden="true">Example 5 - System Throughput</figcaption>
 </figure>
 </div>
@@ -1463,7 +1463,7 @@ Q_{k,OpenClass}(N)&amp;=&amp;\frac{\lambda*D_{k,OpenClass}*\left[1+Q_{k,ClosedCl
 <p>JMVA has been designed to be very flexible. One important feature is the complete separation between GUI and computation engine obtained through an XML layer as shown in <a href="#fig:jmva:Architecture" data-reference-type="autoref" data-reference="fig:jmva:Architecture">[fig:jmva:Architecture]</a>. This architecture allows reuse of the analytic engine in other projects by simply providing a suitable XML input file (see <a href="#sec:jmva:XML" data-reference-type="autoref" data-reference="sec:jmva:XML">[sec:jmva:XML]</a> for details).</p>
 <div class="center">
 <figure>
-<img src="images/jmva_Architecture.png" id="fig:jmva:Architecture" alt="JMT Architecture" />
+<img src="images/jmva_Architecture.png" width="227" id="fig:jmva:Architecture" alt="JMT Architecture" />
 <figcaption aria-hidden="true">JMT Architecture</figcaption>
 </figure>
 </div>

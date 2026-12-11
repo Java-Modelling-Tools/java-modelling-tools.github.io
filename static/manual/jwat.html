@@ -8,25 +8,25 @@
 The quantitative description of a workload’s characteristics is commonly called <span><em>workload characterization</em></span>. A characterization is usually done in terms of workload parameters that can affect system behavior and are defined in a form suitable for a desired use. Thus, a workload is characterized correctly if, and only if, its result is a set of quantitative parameters selected according to the goals of the characterization operation. Workload characterization is fundamentally important in all performance evaluation studies and is indispensable for designing useful workload models.<br />
 A workload may be regarded as a set of vectors in a space with a number of dimensions equal to the number of the workload parameters used to describe each element considered. Since the amount of resulting data is generally considerable, their analysis for the purpose of identifying groups of components with similar characteristics will have to be performed by statistical techniques that can handle multidimensional samples, that is, techniques that deal with multiple factors.</p>
 <p>The JWAT tool is based on the application of a set of statistical techniques oriented towards the characterization of log data representing resource utilizations, traffic of requests, user web paths, etc. Its application provides the input data for the models to be used in all types of performance evaluation studies. Functions for <em>fitting</em> experimental data in order to obtain the values that can be used to parameterize the arrival rates and service times of the model are provided.</p>
-<p>The main window of JWAT (<a href="#fig:jwat_start_screen" data-reference-type="autoref" data-reference="fig:jwat_start_screen">[fig:jwat_start_screen]</a>) is opened pressing the <img src="images/jwat_Manual_JWATIcon.png" alt="image" /> button in the JMT suite main window.</p>
+<p>The main window of JWAT (<a href="#fig:jwat_start_screen" data-reference-type="autoref" data-reference="fig:jwat_start_screen">[fig:jwat_start_screen]</a>) is opened pressing the <img src="images/jwat_Manual_JWATIcon.png" width="38" alt="image" /> button in the JMT suite main window.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_jwat_start_screen.png" id="fig:jwat_start_screen" alt="Main window of JWAT - Workload Analyzer Tool" />
+<img src="images/jwat_Manual_jwat_start_screen.png" width="534" id="fig:jwat_start_screen" alt="Main window of JWAT - Workload Analyzer Tool" />
 <figcaption aria-hidden="true">Main window of JWAT - Workload Analyzer Tool</figcaption>
 </figure>
 </div>
 <p>Through this window, it is possible to select one of the three main components of JWAT:</p>
 <div class="description">
-<p><img src="images/jwat_WorkLoadIcon.png" alt="image" /> <strong>Workload Analysis:</strong> Characterization of the workload of a system through the analysis of the log files applying a clustering algorithm (k-Means or Fuzzy k-Means) and other statistical techniques. The input data can be loaded directly from standard log files (e.g., Apache log files, IIS) or from files with any format described by the users. Several graphical representations of the results are also provided for their statistical comparison (histograms, pie-charts, dispersion matrix, QQ-Plot, QQ-Plot matrix, scatter plots, ...).</p>
-<p><img src="images/jwat_Manual_FittingIcon.png" alt="image" /> <strong>Fitting:</strong> Application of statistical hypothesis testing on the data of a log file for both Pareto and Exponential distribution and subsequent estimation of the parameters. Several graphic representations are provided in order to make a visual assessment of the fitting of the data to the available distributions: QQ-Plot, cumulative distribution function (CDF) and probability density function (pdf).</p>
-<p><img src="images/jwat_TrafficIcon.png" alt="image" /> <strong>Traffic Analysis:</strong> Characterization of the arrival traffic of requests analyzing the timestamp in a log file and deriving the parameters that refer to the burstiness of requests</p>
+<p><img src="images/jwat_WorkLoadIcon.png" width="30" alt="image" /> <strong>Workload Analysis:</strong> Characterization of the workload of a system through the analysis of the log files applying a clustering algorithm (k-Means or Fuzzy k-Means) and other statistical techniques. The input data can be loaded directly from standard log files (e.g., Apache log files, IIS) or from files with any format described by the users. Several graphical representations of the results are also provided for their statistical comparison (histograms, pie-charts, dispersion matrix, QQ-Plot, QQ-Plot matrix, scatter plots, ...).</p>
+<p><img src="images/jwat_Manual_FittingIcon.png" width="31" alt="image" /> <strong>Fitting:</strong> Application of statistical hypothesis testing on the data of a log file for both Pareto and Exponential distribution and subsequent estimation of the parameters. Several graphic representations are provided in order to make a visual assessment of the fitting of the data to the available distributions: QQ-Plot, cumulative distribution function (CDF) and probability density function (pdf).</p>
+<p><img src="images/jwat_TrafficIcon.png" width="32" alt="image" /> <strong>Traffic Analysis:</strong> Characterization of the arrival traffic of requests analyzing the timestamp in a log file and deriving the parameters that refer to the burstiness of requests</p>
 </div>
 <section id="cha:usrman:wla" class="level2" data-number="7.1">
 <h2 data-number="7.1"><span class="header-section-number">7.1</span> Workload analysis</h2>
-<p>To perform a workload analysis press the button <img src="images/jwat_Manual_WorkLoadIcon.png" alt="image" /> of the JWAT window and the window of <a href="#fig:wl_start_screen" data-reference-type="autoref" data-reference="fig:wl_start_screen">[fig:wl_start_screen]</a> will be opened.</p>
+<p>To perform a workload analysis press the button <img src="images/jwat_Manual_WorkLoadIcon.png" width="30" alt="image" /> of the JWAT window and the window of <a href="#fig:wl_start_screen" data-reference-type="autoref" data-reference="fig:wl_start_screen">[fig:wl_start_screen]</a> will be opened.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_WLStartScreen.png" id="fig:wl_start_screen" alt="Main window for the Workload analysis" />
+<img src="images/jwat_Manual_WLStartScreen.png" width="799" id="fig:wl_start_screen" alt="Main window for the Workload analysis" />
 <figcaption aria-hidden="true">Main window for the Workload analysis</figcaption>
 </figure>
 </div>
@@ -36,21 +36,21 @@ A workload may be regarded as a set of vectors in a space with a number of dimen
 <p><em>Toolbar</em>: several buttons are available to facilitate and to speed up the access to the functions (e.g, New input file, Help ... see Section <a href="#sec:usrman:desc_menu" data-reference-type="autoref" data-reference="sec:usrman:desc_menu">[sec:usrman:desc_menu]</a>). When the cursor is over a button tooltips appear.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_menu_toolbar.png" id="fig:menu_toolbar" alt="Application toolbar" />
+<img src="images/jwat_Manual_menu_toolbar.png" width="173" id="fig:menu_toolbar" alt="Application toolbar" />
 <figcaption aria-hidden="true">Application toolbar</figcaption>
 </figure>
 </div>
 <p><em>Tabbed pane</em>: It concerns the main functions of the application. All the operations that can be performed on the input data are shown in four navigable tabs: input, statistics, clustering, clustering information (<a href="#fig:tabs_all" data-reference-type="autoref" data-reference="fig:tabs_all">[fig:tabs_all]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_tabs_all.png" id="fig:tabs_all" alt="Tabs selector" />
+<img src="images/jwat_Manual_tabs_all.png" width="301" id="fig:tabs_all" alt="Tabs selector" />
 <figcaption aria-hidden="true">Tabs selector</figcaption>
 </figure>
 </div>
 <p><em>Navigation buttons</em>: used for navigate between panels. The buttons are enabled and disabled automatically depending on the operations to be performed in the actual step (<a href="#fig:nav_button_menu" data-reference-type="autoref" data-reference="fig:nav_button_menu">[fig:nav_button_menu]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_nav_button_menu.png" id="fig:nav_button_menu" alt="Navigation buttons" />
+<img src="images/jwat_Manual_nav_button_menu.png" width="230" id="fig:nav_button_menu" alt="Navigation buttons" />
 <figcaption aria-hidden="true">Navigation buttons</figcaption>
 </figure>
 </div>
@@ -76,14 +76,14 @@ A <span><em>sample</em></span> may be extracted from input file by using differe
 <p>To select the input file use the panel shown in <a href="#fig:input_browse" data-reference-type="autoref" data-reference="fig:input_browse">[fig:input_browse]</a>. The <em>Browse...</em> option for the selection of the input file is available (<a href="#fig:input_browse" data-reference-type="autoref" data-reference="fig:input_browse">[fig:input_browse]</a>). Once a file has been selected its name is added to the list of the files available for following analyses.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_input_browse.png" id="fig:input_browse" alt="Panel for the selection of the input file" />
+<img src="images/jwat_Manual_input_browse.png" width="236" id="fig:input_browse" alt="Panel for the selection of the input file" />
 <figcaption aria-hidden="true">Panel for the selection of the input file</figcaption>
 </figure>
 </div>
 <p>A panel showing the number of observations loaded and the file name will automatically appears (<a href="#fig:file_information" data-reference-type="autoref" data-reference="fig:file_information">[fig:file_information]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_file_information.png" id="fig:file_information" alt="Panel with information about the selected file" />
+<img src="images/jwat_Manual_file_information.png" width="230" id="fig:file_information" alt="Panel with information about the selected file" />
 <figcaption aria-hidden="true">Panel with information about the selected file</figcaption>
 </figure>
 </div>
@@ -110,19 +110,19 @@ A <span><em>sample</em></span> may be extracted from input file by using differe
 <p><span id="sec:usrman:sel_def_format:man" label="sec:usrman:sel_def_format:man"></span> At the beginning, the correct number of variables of each observation in the log file is to be set (use the spinner <em>‘Number’</em>). By using the ‘<em>New var</em>’ button a new variable is added to the format table. The same result is obtained using the spinner <em>‘Number’</em> at the right top of the table (see <a href="#fig:manual_format" data-reference-type="autoref" data-reference="fig:manual_format">[fig:manual_format]</a>).</p>
 <p>To remove one or more variables by a format table we can utilize:</p>
 <div class="itemize*">
-<p>the button <img src="images/jwat_Manual_del_button.png" alt="image" /> at the end of each row of the table. The result is the deletion of the concerning variable</p>
+<p>the button <img src="images/jwat_Manual_del_button.png" width="20" alt="image" /> at the end of each row of the table. The result is the deletion of the concerning variable</p>
 <p>turned arrow towards the bottom of the spinner. The result is the deletion of the last variable of the table</p>
 <p>the right button of the mouse on a single selected variable, or on a set, to delete them from the format table (<a href="#fig:mouse_del_var" data-reference-type="autoref" data-reference="fig:mouse_del_var">[fig:mouse_del_var]</a>).</p>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_manual_format.png" id="fig:manual_format" alt="Format table" />
+<img src="images/jwat_Manual_manual_format.png" width="551" id="fig:manual_format" alt="Format table" />
 <figcaption aria-hidden="true">Format table</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_mouse_del_var.png" id="fig:mouse_del_var" alt="Deletion of selected variables" />
+<img src="images/jwat_Manual_mouse_del_var.png" width="552" id="fig:mouse_del_var" alt="Deletion of selected variables" />
 <figcaption aria-hidden="true">Deletion of selected variables</figcaption>
 </figure>
 </div>
@@ -144,7 +144,7 @@ A <span><em>sample</em></span> may be extracted from input file by using differe
 <p>If a standard log file (Apache, IIS) is used it is possible to load the corresponding format by using the combobox in the panel of <a href="#fig:file_format" data-reference-type="autoref" data-reference="fig:file_format">[fig:file_format]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_file_format.png" id="fig:file_format" alt="Panel for the loading of standard and previously saved format" />
+<img src="images/jwat_Manual_file_format.png" width="231" id="fig:file_format" alt="Panel for the loading of standard and previously saved format" />
 <figcaption aria-hidden="true">Panel for the loading of standard and previously saved format</figcaption>
 </figure>
 </div>
@@ -152,7 +152,7 @@ A <span><em>sample</em></span> may be extracted from input file by using differe
 For example, by selecting the option “Apache log file format”, the format definition table of <a href="#fig:input_table_format_apache" data-reference-type="autoref" data-reference="fig:input_table_format_apache">[fig:input_table_format_apache]</a> is automatically loaded.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_input_table_format_apache.png" id="fig:input_table_format_apache" alt="Format definition table" />
+<img src="images/jwat_Manual_input_table_format_apache.png" width="551" id="fig:input_table_format_apache" alt="Format definition table" />
 <figcaption aria-hidden="true">Format definition table</figcaption>
 </figure>
 </div>
@@ -164,7 +164,7 @@ For example, by selecting the option “Apache log file format”, the format de
 <p>After the definition of the data format it is possible through the panel <em>Workload sampling method</em> of <a href="#fig:sampling_methods" data-reference-type="autoref" data-reference="fig:sampling_methods">[fig:sampling_methods]</a></p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_sampling_methods.png" id="fig:sampling_methods" alt="Extraction criteria for the sample construction" />
+<img src="images/jwat_Manual_sampling_methods.png" width="229" id="fig:sampling_methods" alt="Extraction criteria for the sample construction" />
 <figcaption aria-hidden="true">Extraction criteria for the sample construction</figcaption>
 </figure>
 </div>
@@ -174,14 +174,14 @@ For example, by selecting the option “Apache log file format”, the format de
 <p><em>Random:</em> the number of observations to be loaded should be specified in the panel of Fig.<a href="#fig:sampling_methods_random" data-reference-type="autoref" data-reference="fig:sampling_methods_random">[fig:sampling_methods_random]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_sampling_methods_random.png" id="fig:sampling_methods_random" alt="Random method for the construction of a sample" />
+<img src="images/jwat_Manual_sampling_methods_random.png" width="230" id="fig:sampling_methods_random" alt="Random method for the construction of a sample" />
 <figcaption aria-hidden="true">Random method for the construction of a sample</figcaption>
 </figure>
 </div>
 <p><em>Interval:</em> the panel of <a href="#fig:sampling_methods_interval" data-reference-type="autoref" data-reference="fig:sampling_methods_interval">[fig:sampling_methods_interval]</a> that requires to specify the interval of observations (according to their id numbers) to load will be shown.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_sampling_methods_interval.png" id="fig:sampling_methods_interval" alt="Interval method options" />
+<img src="images/jwat_Manual_sampling_methods_interval.png" width="231" id="fig:sampling_methods_interval" alt="Interval method options" />
 <figcaption aria-hidden="true">Interval method options</figcaption>
 </figure>
 </div>
@@ -192,27 +192,27 @@ For example, by selecting the option “Apache log file format”, the format de
 <p>After the definition of the input file the loading of the selected observations will be started. After pressing the ‘<em>LOAD</em>’ button (<a href="#fig:load_button" data-reference-type="autoref" data-reference="fig:load_button">[fig:load_button]</a>) the loading window of <a href="#fig:load_panel" data-reference-type="autoref" data-reference="fig:load_panel">[fig:load_panel]</a> will be opened. The percentage of loading completion, the number of processed observations and the number of observations discarded because not consistent with the specified format are shown.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_load_button.png" id="fig:load_button" alt="Button for the loading of the input data." />
+<img src="images/jwat_Manual_load_button.png" width="118" id="fig:load_button" alt="Button for the loading of the input data." />
 <figcaption aria-hidden="true">Button for the loading of the input data.</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_load_panel.png" id="fig:load_panel" alt="Window showing the loading progress" />
+<img src="images/jwat_Manual_load_panel.png" width="268" id="fig:load_panel" alt="Window showing the loading progress" />
 <figcaption aria-hidden="true">Window showing the loading progress</figcaption>
 </figure>
 </div>
 <p>At the end of the load a window summarizing the total number of observations loaded and the total number of observations loaded correctly (<a href="#fig:load_complete" data-reference-type="autoref" data-reference="fig:load_complete">[fig:load_complete]</a>) is shown.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_load_complete.png" id="fig:load_complete" alt="Loading phase results" />
+<img src="images/jwat_Manual_load_complete.png" width="265" id="fig:load_complete" alt="Loading phase results" />
 <figcaption aria-hidden="true">Loading phase results</figcaption>
 </figure>
 </div>
 <p>It is possible to visualize the log file that contains the description of the errors found during the loading operation (<a href="#fig:error_log" data-reference-type="autoref" data-reference="fig:error_log">[fig:error_log]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_error_log.png" id="fig:error_log" alt="Example of error log in the loading phase" />
+<img src="images/jwat_Manual_error_log.png" width="397" id="fig:error_log" alt="Example of error log in the loading phase" />
 <figcaption aria-hidden="true">Example of error log in the loading phase</figcaption>
 </figure>
 </div>
@@ -237,7 +237,7 @@ For example, by selecting the option “Apache log file format”, the format de
 <p>Regarding the number of variables it is enough to insert in the format table a number of rows equal to the number of elements that compose the observation (see <a href="#sec:usrman:sel_def_format:man" data-reference-type="autoref" data-reference="sec:usrman:sel_def_format:man">[sec:usrman:sel_def_format:man]</a>). In <a href="#fig:add_vars" data-reference-type="autoref" data-reference="fig:add_vars">[fig:add_vars]</a> the observation is composed of 6 variables.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Format_add_vars.png" id="fig:add_vars" alt="Format table after the insertion of the number of variables" />
+<img src="images/jwat_Format_add_vars.png" width="551" id="fig:add_vars" alt="Format table after the insertion of the number of variables" />
 <figcaption aria-hidden="true">Format table after the insertion of the number of variables</figcaption>
 </figure>
 </div>
@@ -305,7 +305,7 @@ For example, by selecting the option “Apache log file format”, the format de
 </dl>
 <div class="center">
 <figure>
-<img src="images/jwat_Format_formato_1.png" id="fig:format_1" alt="Example of the definition of a file format" />
+<img src="images/jwat_Format_formato_1.png" width="550" id="fig:format_1" alt="Example of the definition of a file format" />
 <figcaption aria-hidden="true">Example of the definition of a file format</figcaption>
 </figure>
 </div>
@@ -329,7 +329,7 @@ For example, by selecting the option “Apache log file format”, the format de
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Format_formato_2.png" id="fig:format_2" alt="Apache log file format definition" />
+<img src="images/jwat_Format_formato_2.png" width="550" id="fig:format_2" alt="Apache log file format definition" />
 <figcaption aria-hidden="true">Apache log file format definition</figcaption>
 </figure>
 </div>
@@ -362,7 +362,7 @@ For example, by selecting the option “Apache log file format”, the format de
 </dl>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_stat_tabs.png" id="fig:stat_tabs" alt="Tabs structure for the processing of the data" />
+<img src="images/jwat_Manual_stat_tabs.png" width="436" id="fig:stat_tabs" alt="Tabs structure for the processing of the data" />
 <figcaption aria-hidden="true">Tabs structure for the processing of the data</figcaption>
 </figure>
 </div>
@@ -371,13 +371,13 @@ For example, by selecting the option “Apache log file format”, the format de
 <p>The univariate and bivariate panels show respectively several statistical indexes concerning each variable of the observations (<a href="#fig:univ_stats" data-reference-type="autoref" data-reference="fig:univ_stats">[fig:univ_stats]</a>) and the correlation coefficients of the variables (<a href="#fig:biv_stats" data-reference-type="autoref" data-reference="fig:biv_stats">[fig:biv_stats]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_univ_stats.png" id="fig:univ_stats" alt="Descriptive statistics of the variables" />
+<img src="images/jwat_Manual_univ_stats.png" width="959" id="fig:univ_stats" alt="Descriptive statistics of the variables" />
 <figcaption aria-hidden="true">Descriptive statistics of the variables</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_biv_stats.png" id="fig:biv_stats" alt="Correlation coefficients of the variables" />
+<img src="images/jwat_Manual_biv_stats.png" width="784" id="fig:biv_stats" alt="Correlation coefficients of the variables" />
 <figcaption aria-hidden="true">Correlation coefficients of the variables</figcaption>
 </figure>
 </div>
@@ -387,7 +387,7 @@ The univariate panel shows also the following two types of graphs:</p>
 <p>a histogram, or frequency graph, preview for each variable, that can be magnified with a double click on the preview (<a href="#fig:histogram" data-reference-type="autoref" data-reference="fig:histogram">[fig:histogram]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_histogram.png" id="fig:histogram" alt="Histogram, or frequency graph, of the variable &quot;Bytes transferred&quot;" />
+<img src="images/jwat_Manual_histogram.png" width="392" id="fig:histogram" alt="Histogram, or frequency graph, of the variable &quot;Bytes transferred&quot;" />
 <figcaption aria-hidden="true">Histogram, or frequency graph, of the variable "Bytes transferred"</figcaption>
 </figure>
 </div>
@@ -395,7 +395,7 @@ The univariate panel shows also the following two types of graphs:</p>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_qqplot_prev.png" id="fig:qqplot_prev" alt="QQ-plot preview for the comparison of a given distribution with an exponential or a normal ones." />
+<img src="images/jwat_Manual_qqplot_prev.png" width="391" id="fig:qqplot_prev" alt="QQ-plot preview for the comparison of a given distribution with an exponential or a normal ones." />
 <figcaption aria-hidden="true">QQ-plot preview for the comparison of a given distribution with an exponential or a normal ones.</figcaption>
 </figure>
 </div>
@@ -406,14 +406,14 @@ The univariate panel shows also the following two types of graphs:</p>
 <p>The panel of univariate statistics allows also to perform some variables transformations. To apply a transformation select the variable in the table of <a href="#fig:univ_stats" data-reference-type="autoref" data-reference="fig:univ_stats">[fig:univ_stats]</a>; if it is of a numeric type the panel of <a href="#fig:transf_panel" data-reference-type="autoref" data-reference="fig:transf_panel">[fig:transf_panel]</a> that allows the selection of the type of transformation (logarithmic, min-max and standard deviation) will be shown and press the ‘<em>Apply transformation</em>’ button. It is possible to undo the last transformation by pressing the ‘<em>Undo transformation</em>’ button. The list of the variables with the transformations applied is reported in the table. If the selected variable is not numeric, the following message is shown: <em>“This variable could not be transformed since it is not numeric”</em>.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_transf_panel.png" id="fig:transf_panel" alt="Selection of the transformation to apply to the original data" />
+<img src="images/jwat_Manual_transf_panel.png" width="387" id="fig:transf_panel" alt="Selection of the transformation to apply to the original data" />
 <figcaption aria-hidden="true">Selection of the transformation to apply to the original data</figcaption>
 </figure>
 </div>
 <p>To extract a sample from the original input file press on tab <em>‘Sample construction’</em>. The panel of <a href="#fig:filters_list" data-reference-type="autoref" data-reference="fig:filters_list">[fig:filters_list]</a> shows the possible criteria that can be applied to the loaded variables that depends on the selected method and on the type of the variables.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_filters_list.png" id="fig:filters_list" alt="Sampling extraction criteria that can be applied on the selected variables" />
+<img src="images/jwat_Manual_filters_list.png" width="338" id="fig:filters_list" alt="Sampling extraction criteria that can be applied on the selected variables" />
 <figcaption aria-hidden="true">Sampling extraction criteria that can be applied on the selected variables</figcaption>
 </figure>
 </div>
@@ -422,20 +422,20 @@ The univariate panel shows also the following two types of graphs:</p>
 <p><em>Trimming :</em> the outliers, i.e., those values of a variable that are too distant from the other values of the same variable, may distort the transformation and the statistical analysis by causing the other observations to be assigned too much or too little weight should be removed. To filter a variable distribution (trimming operation) the percentiles that should be removed can be specified (<a href="#fig:trimming" data-reference-type="autoref" data-reference="fig:trimming">[fig:trimming]</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_trimming.png" id="fig:trimming" alt="Filter of the percentiles of a variable (trimming of the distribution)" />
+<img src="images/jwat_Manual_trimming.png" width="226" id="fig:trimming" alt="Filter of the percentiles of a variable (trimming of the distribution)" />
 <figcaption aria-hidden="true">Filter of the percentiles of a variable (trimming of the distribution)</figcaption>
 </figure>
 </div>
 <p><em>Interval</em> operation applies a filter on a variable’s values. Depending on the type of the variable different options panels will be shown. If the selected variable is <em>numeric</em> the panel is similar to that of <a href="#fig:num_filter" data-reference-type="autoref" data-reference="fig:num_filter">[fig:num_filter]</a>: the minimum and maximum values of the variable should be specified. If the selected variable is of <em>data</em> type the panel is similar to that of <a href="#fig:time_filter" data-reference-type="autoref" data-reference="fig:time_filter">[fig:time_filter]</a>: the dates of start and end of observations should be specified. If the variable is of <em>string</em> type, it is possible to specify a substring that has to be contained in the selected observations.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_num_filter.png" id="fig:num_filter" alt="Filter on the values of a numeric variable" />
+<img src="images/jwat_Manual_num_filter.png" width="207" id="fig:num_filter" alt="Filter on the values of a numeric variable" />
 <figcaption aria-hidden="true">Filter on the values of a numeric variable</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_time_filter.png" id="fig:time_filter" alt="Filter on the values of a data variable" />
+<img src="images/jwat_Manual_time_filter.png" width="234" id="fig:time_filter" alt="Filter on the values of a data variable" />
 <figcaption aria-hidden="true">Filter on the values of a data variable</figcaption>
 </figure>
 </div>
@@ -446,12 +446,12 @@ The univariate panel shows also the following two types of graphs:</p>
 <h4 data-number="7.1.4.3"><span class="header-section-number">7.1.4.3</span> Graphs</h4>
 <p><span id="cha:usrman:grap" label="cha:usrman:grap"></span> The last two panels of the statistics tab concern a preview of QQ-plot graphs and of scatter plots for all the variables, respectively. Both allow to save graphs in the most common formats(<em>,</em> ). Previews can be magnified with a left double click of the mouse. Several functions are available for the graphs: portions zoom, points dimension, by clicking the right button of the mouse on a graph various formats are available for export the graph as image.</p>
 <div class="center">
-<p><img src="images/jwat_Manual_qqplot_matrix.png" alt="image" />  <br />
+<p><img src="images/jwat_Manual_qqplot_matrix.png" width="441" alt="image" />  <br />
  <br />
 </p>
 </div>
 <div class="center">
-<p><img src="images/jwat_Manual_scatter_matrix.png" alt="image" />  <br />
+<p><img src="images/jwat_Manual_scatter_matrix.png" width="441" alt="image" />  <br />
  <br />
 </p>
 </div>
@@ -460,16 +460,16 @@ The univariate panel shows also the following two types of graphs:</p>
 <section id="clustering-algorithms" class="level3" data-number="7.1.5">
 <h3 data-number="7.1.5"><span class="header-section-number">7.1.5</span> Clustering algorithms</h3>
 <p>The next step of the characterization process is the choice of the clustering algorithm to be used ad of the options available. Two clustering algorithms are actually implemented in the tool (k-Means and Fuzzy k-Means), see <a href="#fig:cluster_lists" data-reference-type="autoref" data-reference="fig:cluster_lists">[fig:cluster_lists]</a>. Depending on the selected algorithm, in the right panel of tab the available options are listed.</p>
-<p>The execution of a clustering algorithm will start when the buttons ‘<em>Solve</em>’ or <img src="images/jwat_Manual_Sim.png" alt="image" /> are pressed. During the execution, the window of <a href="#fig:clust_load" data-reference-type="autoref" data-reference="fig:clust_load">[fig:clust_load]</a> that report the progress state and allows to interrupt the execution is shown.</p>
+<p>The execution of a clustering algorithm will start when the buttons ‘<em>Solve</em>’ or <img src="images/jwat_Manual_Sim.png" width="25" alt="image" /> are pressed. During the execution, the window of <a href="#fig:clust_load" data-reference-type="autoref" data-reference="fig:clust_load">[fig:clust_load]</a> that report the progress state and allows to interrupt the execution is shown.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_cluster_lists.png" id="fig:cluster_lists" alt="Clustering algorithm used and variables selected that will be considered in the analysis." />
+<img src="images/jwat_Manual_cluster_lists.png" width="342" id="fig:cluster_lists" alt="Clustering algorithm used and variables selected that will be considered in the analysis." />
 <figcaption aria-hidden="true">Clustering algorithm used and variables selected that will be considered in the analysis.</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_clust_load.png" id="fig:clust_load" alt="Clustering progress panel" />
+<img src="images/jwat_Manual_clust_load.png" width="268" id="fig:clust_load" alt="Clustering progress panel" />
 <figcaption aria-hidden="true">Clustering progress panel</figcaption>
 </figure>
 </div>
@@ -483,7 +483,7 @@ The univariate panel shows also the following two types of graphs:</p>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_kmeans_options.png" id="fig:kmeans_options" alt="Parameters of the clustering algorithm k-Means" />
+<img src="images/jwat_Manual_kmeans_options.png" width="427" id="fig:kmeans_options" alt="Parameters of the clustering algorithm k-Means" />
 <figcaption aria-hidden="true">Parameters of the clustering algorithm k-Means</figcaption>
 </figure>
 </div>
@@ -499,7 +499,7 @@ The univariate panel shows also the following two types of graphs:</p>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_fuzzy_options.png" id="fig:fuzzy_options" alt="Parameters of the clustering algorithm Fuzzy k-Means" />
+<img src="images/jwat_Manual_fuzzy_options.png" width="428" id="fig:fuzzy_options" alt="Parameters of the clustering algorithm Fuzzy k-Means" />
 <figcaption aria-hidden="true">Parameters of the clustering algorithm Fuzzy k-Means</figcaption>
 </figure>
 </div>
@@ -507,10 +507,10 @@ The univariate panel shows also the following two types of graphs:</p>
 </section>
 <section id="the-results-of-a-clustering-execution" class="level3" data-number="7.1.6">
 <h3 data-number="7.1.6"><span class="header-section-number">7.1.6</span> The results of a clustering execution</h3>
-<p>At the end of the execution of a clustering algorithm the tab that allows the analysis of the results is shown. The main panel shows the table in <a href="#fig:list_clustering" data-reference-type="autoref" data-reference="fig:list_clustering">[fig:list_clustering]</a> that contains the algorithm(s) executed and the maximum number of clusters identified. It is possible to delete the results of an execution by clicking the button <img src="images/jwat_Manual_del_button.png" alt="image" /> in the last column.</p>
+<p>At the end of the execution of a clustering algorithm the tab that allows the analysis of the results is shown. The main panel shows the table in <a href="#fig:list_clustering" data-reference-type="autoref" data-reference="fig:list_clustering">[fig:list_clustering]</a> that contains the algorithm(s) executed and the maximum number of clusters identified. It is possible to delete the results of an execution by clicking the button <img src="images/jwat_Manual_del_button.png" width="20" alt="image" /> in the last column.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_list_clustering.png" id="fig:list_clustering" alt="List of executed clustering algorithms " />
+<img src="images/jwat_Manual_list_clustering.png" width="169" id="fig:list_clustering" alt="List of executed clustering algorithms " />
 <figcaption aria-hidden="true">List of executed clustering algorithms </figcaption>
 </figure>
 </div>
@@ -519,11 +519,11 @@ The univariate panel shows also the following two types of graphs:</p>
 <h4 data-number="7.1.6.1"><span class="header-section-number">7.1.6.1</span> K-Means algorithm results</h4>
 <p><span id="cha:usrman:rkmean" label="cha:usrman:rkmean"></span> When the <span class="math inline">\(k-Means\)</span> algorithm results are selected, a table reporting the indices concerning the goodness of the partitions is shown, <a href="#fig:kmeans_list" data-reference-type="autoref" data-reference="fig:kmeans_list">[fig:kmeans_list]</a>.<br />
 To estimate the optimal number <span class="math inline">\(k\)</span> of clusters in which the given set of observations will be subdivided two indicators of the goodness of a partition are used. For each variable the <em>Overall Mean Square Ratio, OMSR</em>, i.e., a measure of the reduction of within-cluster variance between partitions in <span class="math inline">\(k\)</span> and in <span class="math inline">\(k+1\)</span> clusters, and the <em>ratio</em> of the variance among the clusters and the within-cluster variance have been used. Large values of the <span class="math inline">\(OMSR\)</span> justify increasing the number of clusters from <span class="math inline">\(k\)</span> to <span class="math inline">\(k+1\)</span>. An optimal partition should also be characterized by values greater than 1 of the <em>ratio</em>s of the variances among the clusters and within the clusters for each variable.</p>
-<p>A visual indication of the goodness of a partition is given with the icons <img src="images/jwat_Manual_Measure_ok.png" alt="image" /> and <img src="images/jwat_Manual_Measure_fail.png" alt="image" /> representing good and bad results respectively. The values of OMSR and of the <em>ratio</em> are also reported in the table.</p>
+<p>A visual indication of the goodness of a partition is given with the icons <img src="images/jwat_Manual_Measure_ok.png" width="20" alt="image" /> and <img src="images/jwat_Manual_Measure_fail.png" width="20" alt="image" /> representing good and bad results respectively. The values of OMSR and of the <em>ratio</em> are also reported in the table.</p>
 <p>By selecting one of the rows of the table in <a href="#fig:kmeans_list" data-reference-type="autoref" data-reference="fig:kmeans_list">[fig:kmeans_list]</a> the panel is updated and in the right side a tabs structure concerning the visualization of the results is shown. Three main panels are available (<a href="#fig:kmenas_c_info" data-reference-type="autoref" data-reference="fig:kmenas_c_info">[fig:kmenas_c_info]</a>):</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_kmeans_list.png" id="fig:kmeans_list" alt="Indicators of the goodness of a partition (Overall Mean Square Ratio and ratio indices) for the K-Means algorithm" />
+<img src="images/jwat_Manual_kmeans_list.png" width="170" id="fig:kmeans_list" alt="Indicators of the goodness of a partition (Overall Mean Square Ratio and ratio indices) for the K-Means algorithm" />
 <figcaption aria-hidden="true">Indicators of the goodness of a partition (<em>Overall Mean Square Ratio</em> and <em>ratio</em> indices) for the K-Means algorithm</figcaption>
 </figure>
 </div>
@@ -531,21 +531,21 @@ To estimate the optimal number <span class="math inline">\(k\)</span> of cluster
 <p><em>Clustering Info:</em> It shows some statistical information concerning the clusters. For each cluster the number of its components and its weight with respect to the total population are reported. Pie-charts are also used to visualize these data. The panel at the bottom shows for each variable the distribution (in %) of its values among the clusters.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_kmenas_c_info.png" id="fig:kmenas_c_info" alt="Characterization of the clusters" />
+<img src="images/jwat_Manual_kmenas_c_info.png" width="598" id="fig:kmenas_c_info" alt="Characterization of the clusters" />
 <figcaption aria-hidden="true">Characterization of the clusters</figcaption>
 </figure>
 </div>
 <p><em>Clusters Info:</em> It shows statistics concerning the clusters (<a href="#fig:kmeans_cg_info" data-reference-type="autoref" data-reference="fig:kmeans_cg_info">[fig:kmeans_cg_info]</a>). Besides the classic descriptive univariate statistics, the <em>ISC</em>, that indicates which variables have been used for the clustering, and the <em>center</em> values, that refer to the centroid coordinates of each cluster, are reported. The panel at the bottom shows a preview (it can be magnified by a left double click of the mouse) of the graph concerning the comparisons of the distributions of the variables used in each cluster. It is also possible to visualize the list of observations that belong to a cluster through the <em>‘Show Observations’</em> button (attention! this operation may requires several minutes).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_kmeans_cg_info.png" id="fig:kmeans_cg_info" alt="Descriptive statistics of the clusters obtained with the k-means algorithm and their visual characterization through the dispersion matrix" />
+<img src="images/jwat_Manual_kmeans_cg_info.png" width="610" id="fig:kmeans_cg_info" alt="Descriptive statistics of the clusters obtained with the k-means algorithm and their visual characterization through the dispersion matrix" />
 <figcaption aria-hidden="true">Descriptive statistics of the clusters obtained with the k-means algorithm and their visual characterization through the dispersion matrix</figcaption>
 </figure>
 </div>
 <p><em>Dispersion Matrix:</em> this panel shows the matrix of all the possible variable <em>vs</em> variable scatter plots (<a href="#fig:kmean_8_matrix" data-reference-type="autoref" data-reference="fig:kmean_8_matrix">[fig:kmean_8_matrix]</a>). These graphs allows a visual interpretation of the compositions of the clusters since the observations are represented with the color corresponding to the cluster it is assigned. With a left double click of the mouse on a preview, the graph is magnified and several options can be selected with a right click on the graph.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_kmean_8_matrix.png" id="fig:kmean_8_matrix" alt="K-Means scatter plots matrix. Each observation is represented with the color corresponding to the cluster it is assigned." />
+<img src="images/jwat_Manual_kmean_8_matrix.png" width="551" id="fig:kmean_8_matrix" alt="K-Means scatter plots matrix. Each observation is represented with the color corresponding to the cluster it is assigned." />
 <figcaption aria-hidden="true">K-Means scatter plots matrix. Each observation is represented with the color corresponding to the cluster it is assigned.</figcaption>
 </figure>
 </div>
@@ -556,7 +556,7 @@ To estimate the optimal number <span class="math inline">\(k\)</span> of cluster
 <p><span id="cha:usrman:rfuzzy" label="cha:usrman:rfuzzy"></span> When the fuzzy k-Means results are selected, the panel is uploaded and in the table of <a href="#fig:list_clustering" data-reference-type="autoref" data-reference="fig:list_clustering">[fig:list_clustering]</a> a new table containing a row for each partition identified is shown (<a href="#fig:kmeans_list" data-reference-type="autoref" data-reference="fig:kmeans_list">[fig:kmeans_list]</a>). The number of clusters, the <em>Entropy</em> index and the <em>ratio</em> are shown. By selecting one of the rows of table in <a href="#fig:fuzzy_list" data-reference-type="autoref" data-reference="fig:fuzzy_list">[fig:fuzzy_list]</a> the panel is updated and appears in the right side a tabs structure that permits to visualize information concerning results, by grouping them in three main panels:</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_fuzzy_list.png" id="fig:fuzzy_list" alt="Results of a fuzzy k-Means algorithm execution" />
+<img src="images/jwat_Manual_fuzzy_list.png" width="167" id="fig:fuzzy_list" alt="Results of a fuzzy k-Means algorithm execution" />
 <figcaption aria-hidden="true">Results of a fuzzy k-Means algorithm execution</figcaption>
 </figure>
 </div>
@@ -564,21 +564,21 @@ To estimate the optimal number <span class="math inline">\(k\)</span> of cluster
 <p><em>Clustering Info:</em> It shows the clusters that have been identified and the entropy values ( <a href="#fig:fuzzy_c_info" data-reference-type="autoref" data-reference="fig:fuzzy_c_info">[fig:fuzzy_c_info]</a>). The error value used to identify a partition should be set by the user and can be easily changed (error setting information are reported on the right). Pressing the ‘<em>Apply error</em>’ button the assignment of the observations in the current partitions will be changed according to the new error value and the table at the bottom showing the composition of each cluster (and the statistical and graphic information) of the following panels will be updated. Note that the sum of the percentages could be <em>greater</em> than 100% because of the multiple assignments of the fuzzy algorithm.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_fuzzy_c_info.png" id="fig:fuzzy_c_info" alt="Results of a fuzzy k-means algorithm execution" />
+<img src="images/jwat_Manual_fuzzy_c_info.png" width="601" id="fig:fuzzy_c_info" alt="Results of a fuzzy k-means algorithm execution" />
 <figcaption aria-hidden="true">Results of a fuzzy k-means algorithm execution</figcaption>
 </figure>
 </div>
 <p><em>Clusters Info:</em> It shows statistical information concerning the selected cluster (<a href="#fig:fuzzy_cg_info" data-reference-type="autoref" data-reference="fig:fuzzy_cg_info">[fig:fuzzy_cg_info]</a>). See the comments reported above for the cluster info of the k-means algorithm.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_fuzzy_cg_info.png" id="fig:fuzzy_cg_info" alt="Descriptive statistics of the clusters obtained with the fuzzy k-means algorithm and their visual characterization through the dispersion matrix" />
+<img src="images/jwat_Manual_fuzzy_cg_info.png" width="611" id="fig:fuzzy_cg_info" alt="Descriptive statistics of the clusters obtained with the fuzzy k-means algorithm and their visual characterization through the dispersion matrix" />
 <figcaption aria-hidden="true">Descriptive statistics of the clusters obtained with the fuzzy k-means algorithm and their visual characterization through the dispersion matrix</figcaption>
 </figure>
 </div>
 <p><em>Dispersion Matrix:</em> this last panel shows the matrix of all the possible variable vs. variable scatter plots ( <a href="#fig:fuzzy_4_matrix" data-reference-type="autoref" data-reference="fig:fuzzy_4_matrix">[fig:fuzzy_4_matrix]</a>). See the comments reported above for the dispersion matrix of the k-means algorithm.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_fuzzy_4_matrix.png" id="fig:fuzzy_4_matrix" alt="Fuzzy k-Means scatter plot matrix. Each observation is represented with the color corresponding to the cluster it is assigned" />
+<img src="images/jwat_Manual_fuzzy_4_matrix.png" width="441" id="fig:fuzzy_4_matrix" alt="Fuzzy k-Means scatter plot matrix. Each observation is represented with the color corresponding to the cluster it is assigned" />
 <figcaption aria-hidden="true">Fuzzy k-Means scatter plot matrix. Each observation is represented with the color corresponding to the cluster it is assigned</figcaption>
 </figure>
 </div>
@@ -593,14 +593,14 @@ The input file <em>Demo1Data.jwat</em> and its format <em>Demo1Format.jwatformat
 </p>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_rows_example.png" id="fig:rows_example" alt="Example of observations in the input file considered." />
+<img src="images/jwat_Examples_rows_example.png" width="712" id="fig:rows_example" alt="Example of observations in the input file considered." />
 <figcaption aria-hidden="true">Example of observations in the input file considered.</figcaption>
 </figure>
 </div>
 <p><span id="fig:rows_example" label="fig:rows_example"></span></p>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_WebLogfmt.png" id="fig:rows_example1wa" alt="Input format example" />
+<img src="images/jwat_Examples_WebLogfmt.png" width="558" id="fig:rows_example1wa" alt="Input format example" />
 <figcaption aria-hidden="true">Input format example</figcaption>
 </figure>
 </div>
@@ -617,19 +617,19 @@ The input file <em>Demo1Data.jwat</em> and its format <em>Demo1Format.jwatformat
 Before the execution of the cluster analysis the size of the input data set has been reduced executing the filter <em>Interval</em> to the values of the variable <em>Bytes transferred</em> setting a maximum value of 20000 and a minimum value of 0. The purpose of this filtering operation is to obtain a data set more compact but still representative of the original one. In Tables <a href="#descr_stat_before" data-reference-type="autoref" data-reference="descr_stat_before">[descr_stat_before]</a> and <a href="#descr_stat_after" data-reference-type="autoref" data-reference="descr_stat_after">[descr_stat_after]</a> the descriptive statistics before and after applying the filter on the input data are shown, respectively. Scatter plot matrix of the filtered data are shown in <a href="#scatters_of_ex1_ after" data-reference-type="autoref" data-reference="scatters_of_ex1_ after">[scatters_of_ex1_ after]</a>.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_stats_prima.png" id="descr_stat_before" alt="Descriptive statistics of the original data before applying the filter on the &quot;Bytes transferred&quot; variable" />
+<img src="images/jwat_Examples_stats_prima.png" width="827" id="descr_stat_before" alt="Descriptive statistics of the original data before applying the filter on the &quot;Bytes transferred&quot; variable" />
 <figcaption aria-hidden="true">Descriptive statistics of the original data before applying the filter on the "Bytes transferred" variable</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_stats_dopo.png" id="descr_stat_after" alt="Descriptive statistics of the original data after applying the filter on the &quot;Bytes transferred&quot; variable" />
+<img src="images/jwat_Examples_stats_dopo.png" width="827" id="descr_stat_after" alt="Descriptive statistics of the original data after applying the filter on the &quot;Bytes transferred&quot; variable" />
 <figcaption aria-hidden="true">Descriptive statistics of the original data after applying the filter on the "Bytes transferred" variable</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_scatter_matrix.png" id="scatters_of_ex1_ after" alt="Scatters matrix on the data set after applying the filter on the &quot;Bytes transferred&quot; variable." />
+<img src="images/jwat_Examples_scatter_matrix.png" width="354" id="scatters_of_ex1_ after" alt="Scatters matrix on the data set after applying the filter on the &quot;Bytes transferred&quot; variable." />
 <figcaption aria-hidden="true">Scatters matrix on the data set after applying the filter on the "Bytes transferred" variable.</figcaption>
 </figure>
 </div>
@@ -642,28 +642,28 @@ The results concerning the goodness of the partitions obtained with the two clus
 <div class="multicols">
 <p><span>3</span></p>
 <div class="center">
-<p><img src="images/jwat_Examples_list_clustering.png" alt="image" /><br />
+<p><img src="images/jwat_Examples_list_clustering.png" width="160" alt="image" /><br />
 Clustering algorithms</p>
 </div>
 <div class="center">
-<p><img src="images/jwat_Examples_list_kmenas_clustering.png" alt="image" /><br />
+<p><img src="images/jwat_Examples_list_kmenas_clustering.png" width="161" alt="image" /><br />
 k-Means</p>
 </div>
 <div class="center">
-<p><img src="images/jwat_Examples_list_fuzzy_clusters.png" alt="image" /><br />
+<p><img src="images/jwat_Examples_list_fuzzy_clusters.png" width="160" alt="image" /><br />
 Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 </div>
 </div>
 <p>We have visualized different statistics for each algorithm by varying the number of clusters, in particular we show the scatter plots matrix for the partition with 5 clusters (as can be seen from the OMSR values this partition has been evaluated as a good one).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_matrix_kmeans.png" alt="K-Means algorithm scatter plots matrix" />
+<img src="images/jwat_Examples_matrix_kmeans.png" width="441" alt="K-Means algorithm scatter plots matrix" />
 <figcaption aria-hidden="true">K-Means algorithm scatter plots matrix</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Examples_matrix_fuzzy.png" alt="Fuzzy k-Means algorithm scatter plots matrix" />
+<img src="images/jwat_Examples_matrix_fuzzy.png" width="440" alt="Fuzzy k-Means algorithm scatter plots matrix" />
 <figcaption aria-hidden="true">Fuzzy k-Means algorithm scatter plots matrix</figcaption>
 </figure>
 </div>
@@ -677,7 +677,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jwat_Manual_new.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jwat_Manual_new.png" width="25" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -705,7 +705,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jwat_Manual_sim.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jwat_Manual_sim.png" width="25" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -721,7 +721,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Shortcut on Toolbar:</td>
-<td style="text-align: left;"><img src="images/jwat_Manual_help.png" alt="image" /></td>
+<td style="text-align: left;"><img src="images/jwat_Manual_help.png" width="25" alt="image" /></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Accelerator Key:</td>
@@ -740,7 +740,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <p>In order to show the functionality of the workload analysis program, a demo has been realized. It can be accessed using the button in the main JWAT panel (see Figure <a href="#fig:jwat_start_screen" data-reference-type="ref" data-reference="fig:jwat_start_screen">7.1</a>). Once the demo panel has been opened it is sufficient to click on <code>Load demo</code> button (see Figure <a href="#fig:demo_panel_workload" data-reference-type="autoref" data-reference="fig:demo_panel_workload">[fig:demo_panel_workload]</a>) to launch the workload analysis algorithms on the file <code>Demo_WAData.jwat</code> present in the folder <code>examples</code> of the JMT installation directory.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_demo_workload.png" id="fig:demo_panel_workload" alt="Demo Panel of the workload analysis tool" />
+<img src="images/jwat_Manual_demo_workload.png" width="796" id="fig:demo_panel_workload" alt="Demo Panel of the workload analysis tool" />
 <figcaption aria-hidden="true">Demo Panel of the workload analysis tool</figcaption>
 </figure>
 </div>
@@ -748,10 +748,10 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 </section>
 <section id="fitting" class="level2" data-number="7.2">
 <h2 data-number="7.2"><span class="header-section-number">7.2</span> Fitting</h2>
-<p><span id="cha:usrman:fit" label="cha:usrman:fit"></span> To start a fitting session press the button <img src="images/jwat_Manual_FittingIcon.png" alt="image" /> in the JWAT window and the window of Figure <a href="#fig:fitt_start_screen" data-reference-type="ref" data-reference="fig:fitt_start_screen">7.51</a> will appear.</p>
+<p><span id="cha:usrman:fit" label="cha:usrman:fit"></span> To start a fitting session press the button <img src="images/jwat_Manual_FittingIcon.png" width="31" alt="image" /> in the JWAT window and the window of Figure <a href="#fig:fitt_start_screen" data-reference-type="ref" data-reference="fig:fitt_start_screen">7.51</a> will appear.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_FTStartScreen.png" id="fig:fitt_start_screen" alt="Main window of the Fitting application" />
+<img src="images/jwat_Manual_FTStartScreen.png" width="795" id="fig:fitt_start_screen" alt="Main window of the Fitting application" />
 <figcaption aria-hidden="true">Main window of the Fitting application</figcaption>
 </figure>
 </div>
@@ -761,7 +761,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <p><em>Tabbed pane</em>: It concerns the main functions of the application. All the operations and results obtained during the fitting procedure are shown in three navigable tabs: input, Pareto and exponential (see Figure <a href="#fig:fitt_tabs_all" data-reference-type="ref" data-reference="fig:fitt_tabs_all">7.52</a>).</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_fitting_tabs_all.png" id="fig:fitt_tabs_all" alt="Tabs selector" />
+<img src="images/jwat_Manual_fitting_tabs_all.png" width="174" id="fig:fitt_tabs_all" alt="Tabs selector" />
 <figcaption aria-hidden="true">Tabs selector</figcaption>
 </figure>
 </div>
@@ -784,7 +784,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <p>The Pareto panel in <a href="#fig:pareto_result_all" data-reference-type="autoref" data-reference="fig:pareto_result_all">[fig:pareto_result_all]</a> shows the results of the fitting with respect to the Pareto distribution.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_pareto_result_all.png" id="fig:pareto_result_all" alt="Results of the fitting on the Pareto panel when the program is fed with Pareto-distributed data" />
+<img src="images/jwat_Manual_pareto_result_all.png" width="797" id="fig:pareto_result_all" alt="Results of the fitting on the Pareto panel when the program is fed with Pareto-distributed data" />
 <figcaption aria-hidden="true">Results of the fitting on the Pareto panel when the program is fed with Pareto-distributed data</figcaption>
 </figure>
 </div>
@@ -793,13 +793,13 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <p><a href="#fig:exponential_result_all" data-reference-type="autoref" data-reference="fig:exponential_result_all">[fig:exponential_result_all]</a> shows the results of the the exponential fitting on the same sequence of data. As it can be seen, the message says now that the data are not exponentially distributed. The mean, variance and coefficient of variation of the analyzed data are showed. The QQ-Plot in the lower-left part confirms that the data is not exponentially distributed, since the majority of the points lie far away from the 45 degree line.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_exponential_result_all.png" id="fig:exponential_result_all" alt="Results of the fitting on the exponential panel when the program is fed with Pareto-distributed data" />
+<img src="images/jwat_Manual_exponential_result_all.png" width="794" id="fig:exponential_result_all" alt="Results of the fitting on the exponential panel when the program is fed with Pareto-distributed data" />
 <figcaption aria-hidden="true">Results of the fitting on the exponential panel when the program is fed with Pareto-distributed data</figcaption>
 </figure>
 </div>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_enlarge_qqplot.png" id="fig:enlarge_qqplot" alt="Enlarged QQ-Plot" />
+<img src="images/jwat_Manual_enlarge_qqplot.png" width="525" id="fig:enlarge_qqplot" alt="Enlarged QQ-Plot" />
 <figcaption aria-hidden="true">Enlarged QQ-Plot</figcaption>
 </figure>
 </div>
@@ -809,7 +809,7 @@ Fuzzy k-Means <span id="global_results" label="global_results"></span></p>
 <p>In order to show the functionality of the fitting program, a demo has been realized. It can be accessed using the button in the main JWAT panel (see Figure <a href="#fig:jwat_start_screen" data-reference-type="ref" data-reference="fig:jwat_start_screen">7.1</a>). Once the demo panel has been opened it is sufficient to click on <code>Load demo</code> button (see Figure <a href="#fig:demo_panel_fitting" data-reference-type="autoref" data-reference="fig:demo_panel_fitting">[fig:demo_panel_fitting]</a>) to read and fit automatically the file <code>DemoFittingPareto.jwat</code> present in the folder <code>examples</code> of the JMT installation directory. As the name suggests, this demo shows the fitting procedure applied to a dataset that is Pareto distributed.</p>
 <div class="center">
 <figure>
-<img src="images/jwat_Manual_demo_fitting.png" id="fig:demo_panel_fitting" alt="Demo Panel of the fitting tool" />
+<img src="images/jwat_Manual_demo_fitting.png" width="798" id="fig:demo_panel_fitting" alt="Demo Panel of the fitting tool" />
 <figcaption aria-hidden="true">Demo Panel of the fitting tool</figcaption>
 </figure>
 </div>

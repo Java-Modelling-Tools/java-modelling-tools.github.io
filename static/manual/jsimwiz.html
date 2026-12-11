@@ -34,10 +34,10 @@ The following <strong>Queueing disciplines</strong> are available: First Come Fi
 <p>JSIM<em>wiz</em> has a modular Java-based architecture that allows the introduction of new Java classes in the simulation engine without any modification to the source codes of the other classes.</p>
 <section id="starting-the-discrete-event-simulator" class="level3" data-number="4.1.1">
 <h3 data-number="4.1.1"><span class="header-section-number">4.1.1</span> Starting the discrete-event simulator</h3>
-<p>Selecting <img src="images/JSIMIcon.png" alt="image" /> button on the starting screen, <a href="#fig:jsim:Classes" data-reference-type="autoref" data-reference="fig:jsim:Classes">[fig:jsim:Classes]</a> window shows up.</p>
+<p>Selecting <img src="images/JSIMIcon.png" width="25" alt="image" /> button on the starting screen, <a href="#fig:jsim:Classes" data-reference-type="autoref" data-reference="fig:jsim:Classes">[fig:jsim:Classes]</a> window shows up.</p>
 <div class="center">
 <figure>
-<img src="images/jsim_define_class1.png" id="fig:jsim:Classes" alt="The home window of JSIMwiz simulator" />
+<img src="images/jsim_define_class1.png" width="440" id="fig:jsim:Classes" alt="The home window of JSIMwiz simulator" />
 <figcaption aria-hidden="true">The home window of JSIM<em>wiz</em> simulator</figcaption>
 </figure>
 </div>
@@ -51,7 +51,7 @@ The following <strong>Queueing disciplines</strong> are available: First Come Fi
 </section>
 <section id="sec:jsim:DefiningANewModel" class="level2" data-number="4.2">
 <h2 data-number="4.2"><span class="header-section-number">4.2</span> Defining a new model</h2>
-<p>To define a new model, select the New command from the File menu, or the button <img src="images/jsim_new.png" alt="image" /> or use the shortcut CTRL+N. A new model is automatically created every time JSIM is started.<br />
+<p>To define a new model, select the New command from the File menu, or the button <img src="images/jsim_new.png" width="21" alt="image" /> or use the shortcut CTRL+N. A new model is automatically created every time JSIM is started.<br />
 <br />
 The following parameters must be defined in order to complete the new model:</p>
 <div class="itemize*">
@@ -71,30 +71,30 @@ The following parameters must be defined in order to complete the new model:</p>
 <p>Customer classes identify different customer behavior and characteristics, such as the type (closed or open), the size of the customer population (for closed classes) or the interarrival time distribution (for open classes). They can be set using the <code>Classes</code> tab during the creation of a new model.<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_define_class1.png" alt="image" /></p>
+<p><img src="images/jsim_define_class1.png" width="440" alt="image" /></p>
 </div>
 <p><strong>Adding a Class</strong></p>
-<p>Classes must be explicitly added to the model, either one at a time by clicking the <img src="images/jsim_button_addClass.png" alt="image" /> button, or by selecting directly the final number of classes desired in the form <img src="images/jsim_button_NClass.png" alt="image" />. The newly added classes will be listed with deafult parameters.<br />
+<p>Classes must be explicitly added to the model, either one at a time by clicking the <img src="images/jsim_button_addClass.png" width="115" alt="image" /> button, or by selecting directly the final number of classes desired in the form <img src="images/jsim_button_NClass.png" width="113" alt="image" />. The newly added classes will be listed with deafult parameters.<br />
 Double click on the default name (ClassN) to change it.<br />
 Each new class has a priority in the system. A smaller number indicates a lower priority. Default value is 0 and it can be changed by double clicking on the corresponding area.<br />
 <br />
 <strong>Defining the Class Type: Open Classes</strong></p>
 <p>After adding a class and possibly changing its name and priority, you must choose the type of customers comprising the class. Classes are created Closed by default, so if you want an Open class, select the type <code>Open</code> in the menu.</p>
 <div class="center">
-<p><img src="images/jsim_type_class.png" alt="image" /></p>
+<p><img src="images/jsim_type_class.png" width="80" alt="image" /></p>
 </div>
 <p>The class characteristics looks like this now</p>
 <div class="center">
-<p><img src="images/jsim_open_class1.png" alt="image" /></p>
+<p><img src="images/jsim_open_class1.png" width="444" alt="image" /></p>
 </div>
 <p>Open classes describe customer populations that vary during time, therefore they are best characterized by the probability distribution of the interarrival time, rather than by a constant number of customers. The default Interarrival Time Distribution is exp(1) (Exponential Distribution with <span class="math inline">\(\lambda\)</span> =1).<br />
 To change the Interarrival Time Distribution click the <code>Edit</code> button</p>
 <div class="center">
-<p><img src="images/jsim_arrival_time_distribution1.png" alt="image" /></p>
+<p><img src="images/jsim_arrival_time_distribution1.png" width="216" alt="image" /></p>
 </div>
 <p>The following window will appear</p>
 <div class="center">
-<p><img src="images/jsim_erlang.png" alt="image" /></p>
+<p><img src="images/jsim_erlang.png" width="320" alt="image" /></p>
 </div>
 <p>Click on the drop-down menu <code>Selected Distribution</code> to choose one of the following distributions (see <a href="jsimgraph.html#distns" data-reference-type="autoref" data-reference="distns">[distns]</a>):</p>
 <div class="itemize*">
@@ -117,20 +117,20 @@ To change the Interarrival Time Distribution click the <code>Edit</code> button<
 The final step in defining a class is the definition of the Reference Station, i.e., that station in the model with respect to which the performance indices will be computed. For Open classes there is no choice since the Source station is the unchangeable default Reference Station used to compute System Throughput for all the Open classes.<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_reference_open1.png" alt="image" /></p>
+<p><img src="images/jsim_reference_open1.png" width="368" alt="image" /></p>
 </div>
 <p> <br />
 <strong>Defining the Class Type: Closed Classes</strong><br />
 </p>
 <div class="center">
-<p><img src="images/jsim_closed_class1.png" alt="image" /></p>
+<p><img src="images/jsim_closed_class1.png" width="414" alt="image" /></p>
 </div>
 <p>Classes are created <code>Closed</code> by default, so there is not need to change the Type. Priority can be changed as in the Open class case. The population size is the parameter that characterizes a Closed class. It is fixed and does not change for the entire life of the system. By default is 1 and it can be changed by clicking on the corresponding area in the class properties matrix.<br />
 <br />
 The final step is to define a <code>Reference Station</code> for the class that will be used to compute the performance indices selected for the class. Use the <code>Reference Station</code> tab menu to select the <code>Station</code>. All stations but the <code>sink</code> can be used as <code>reference station</code> for a closed class.<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_reference_closed1.png" alt="image" /></p>
+<p><img src="images/jsim_reference_closed1.png" width="364" alt="image" /></p>
 </div>
 <section id="sec:Distributions" class="level4" data-number="4.2.1.1">
 <h4 data-number="4.2.1.1"><span class="header-section-number">4.2.1.1</span> Distributions</h4>
@@ -142,23 +142,23 @@ The final step is to define a <code>Reference Station</code> for the class that 
 <p>When you create a new model, you must define the Stations from the <code>Stations</code> page of the tabs menu.<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_define_station1.png" alt="image" /></p>
+<p><img src="images/jsim_define_station1.png" width="454" alt="image" /></p>
 </div>
-<p>You can insert one station at a time, by pressing the <img src="images/jsim_button_addStation.png" alt="image" /> button, or multiple stations all at once, by choosing the desired number in the input form <img src="images/jsim_button_Nstations.png" alt="image" /> The added stations will be listed in the page. Various types of stations are available, the default type being <em>server</em>. If you want to remove any of the stations, select the target and press the corresponding <img src="images/jsim_delete.png" alt="image" /> delete button. Stations are name Station1, Station2, and so on by default. If you want to assign model-relevant names, left-clik on a name to change and replace it. Similarly, if the default station type Server is not what you need, select from the drop-down menu of each station the correct type.<br />
+<p>You can insert one station at a time, by pressing the <img src="images/jsim_button_addStation.png" width="117" alt="image" /> button, or multiple stations all at once, by choosing the desired number in the input form <img src="images/jsim_button_Nstations.png" width="117" alt="image" /> The added stations will be listed in the page. Various types of stations are available, the default type being <em>server</em>. If you want to remove any of the stations, select the target and press the corresponding <img src="images/jsim_delete.png" width="16" alt="image" /> delete button. Stations are name Station1, Station2, and so on by default. If you want to assign model-relevant names, left-clik on a name to change and replace it. Similarly, if the default station type Server is not what you need, select from the drop-down menu of each station the correct type.<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_station_types.png" alt="image" /></p>
+<p><img src="images/jsim_station_types.png" width="316" alt="image" /></p>
 </div>
 <p>You can choose among the following types of station:</p>
 <div class="enumerate*">
-<p><strong>Delay station:</strong> <img src="images/jsim_delay.png" alt="image" /><br />
+<p><strong>Delay station:</strong> <img src="images/jsim_delay.png" width="20" alt="image" /><br />
 Customers that arrive at this station are delayed for the amount of time that defines the station service time. They do not experience any queueing, since a delay station is modelled as a station with an infinite number of servers with identical service time. Because customers never have to wait for service, response time at delay stations is equal to service time, <span class="math inline">\(R_i= S_i\)</span>. Furthermore, the queue length corresponds in this case to the number of customers receiving service since there is no waiting in queue: <span class="math inline">\(N_i = R_i\;X_i = S_i\;X_i = U_i\)</span>. The utilization of the delay station represents the average number of customers receiving service (i.e., in think state) so it may be <em>greater</em> than 1! Delay stations are used when it is necessary to reproduce some known average delay (with the selected distribution). Application of delay stations may be to model transmission time (download, upload, ...) of large amounts of data over a network (Internet, lans, ...) or to model users think time at the browsers.<br />
 In the <code>Station Parameters</code> tab menu page, you can modify:</p>
 <div class="description*">
 <p>in this section you can choose the service time distribution for the station. For more information, see Service section <a href="#sec:ServiceSection" data-reference-type="autoref" data-reference="sec:ServiceSection">[sec:ServiceSection]</a>.</p>
 <p>in this section you can specify how serviced customers should be routed to the next station they will visit in the model. For more information, see Routing section <a href="#sec:RoutingSection" data-reference-type="autoref" data-reference="sec:RoutingSection">[sec:RoutingSection]</a>.</p>
 </div>
-<p><strong>Server station:</strong> <img src="images/jsim_server.png" alt="image" /><br />
+<p><strong>Server station:</strong> <img src="images/jsim_server.png" width="25" alt="image" /><br />
 The Server station is one of the most important components in a queuing network model. Service stations represent the service facilities of the system being modeled. A server station provides the required service to its customers. Server stations may have any (finite) number of servers. If all the servers in the service station are busy when a customer arrives at the station, the arriving customer is put in a waiting queue until its turn to receive service from the first available server is up. The queueing discipline decides which customer is served next when a server becomes free. Therefore, the response time at server stations includes service time and queuing time. Server stations may have more than one server. Their number is a parameter to be specified (default is 1).<br />
 <br />
 In the Station Parameters tab menu page, you can modify:</p>
@@ -167,7 +167,7 @@ In the Station Parameters tab menu page, you can modify:</p>
 <p>in this section you can choose the service time distribution for the station. For more information, see Service section <a href="#sec:ServiceSection" data-reference-type="autoref" data-reference="sec:ServiceSection">[sec:ServiceSection]</a>.</p>
 <p>in this section you can specify how serviced customers should be routed to the next station they will visit in the model. For more information, see Routing section <a href="#sec:RoutingSection" data-reference-type="autoref" data-reference="sec:RoutingSection">[sec:RoutingSection]</a>.</p>
 </div>
-<p><strong>Fork station:</strong> <img src="images/jsim_fork.png" alt="image" /><br />
+<p><strong>Fork station:</strong> <img src="images/jsim_fork.png" width="26" alt="image" /><br />
 A JSIM Fork station is simply a station where jobs are split into tasks. No service is provided, therefore there is no service time specification. Tasks are then routed along the Fork station outgoing links. Unlike classical queueing theory fork-join queues, a JSIM Fork station is not associated with a join station automatically. Any combination of server stations, finite regions, fork-join, routing stations, etc., is possible after a Fork station. This feature allows the modeling of very general parallel behaviors, of which the traditional Fork-Join one is a special case. In JSIM the classical queueing theory Fork-Join queue behavior is obtained by connecting the Fork station to as many Server stations as the degree of parallelism requested, with one task per outgoing link. Each Server station is then connected to a Join station, where the job is recomposed. A Fork station is characterized by the forking degree, i.e., the number of tasks routed on each one of its outgoing links, and the capacity, i.e., the maximum number of jobs that can be served by the station simultaneously. Therefore, the number of sibling tasks a job is split into is given by the product of the number of outgoing links from the Fork station times the forking degree. Note that a finite station capacity makes sense only when there is a join station downstream from the fork station that can recompose the split jobs. Otherwise, inconsistencies in the model and subsequent simulation error, such as out-of-memory, may occur. No automatic checks are available at the moment that can identify such critical conditions. Both the forking degree and the capacity are section parameters to be specified in the model. As an example, a Fork station with forking degree 1, connected to three Server stations, would split a job into 3 sibling tasks (this is a traditional Fork-Join like behavior). If no Join station is connected to any of the three Servers, a warning message is displayed since the model could quickly saturate due to the extra load (3 more jobs) created in addition to each job entering the Fork station.<br />
 <br />
 In the Station Parameters page of the tabs menu,you can modify:<br />
@@ -176,25 +176,25 @@ In the Station Parameters page of the tabs menu,you can modify:<br />
 <p>in this section you can choose the forking degree of a job on each outgoing link and the fork station capacity, i.e., the maximum number of jobs that can be served in parallel by the station. For more information, see Fork section <a href="#sec:ForkSection" data-reference-type="autoref" data-reference="sec:ForkSection">[sec:ForkSection]</a>.</p>
 <p>in this section you can choose the type of queue (finite or infinite) of the fork station in case its capacity is finite and jobs must wait before proceeding through the fork station. For more information, see Queue section <a href="#sec:QueueSection" data-reference-type="autoref" data-reference="sec:QueueSection">[sec:QueueSection]</a>.</p>
 </div>
-<p><strong>Join station:</strong> <img src="images/jsim_join.png" alt="image" /><br />
+<p><strong>Join station:</strong> <img src="images/jsim_join.png" width="25" alt="image" /><br />
 Join stations are complementary to fork stations. In classical queueing network theory, a task arrives at a join station from the corresponding Fork station. In JSIM, a Join station may have incoming links from stations other than the corresponding Fork one. A Join station has no service time, as it is only used to recombine the tasks a job had been previously split into and then route the job to some other station(s). When a task arrives at a join station, it waits until all its sibling tasks have arrived. At this time, the original job is recomposed and routed to the next station. If a job arrives from a station other than the corresponding Fork, i.e., a job that was not split, it is simply routed to the next station. In this case the Join station operates as a routing station.<br />
 <br />
 In the Station Parameters tab menu page, you can modify:</p>
 <div class="description*">
 <p>in this section you can specify how serviced customers should be routed to the next station they will visit in the model. For more information, see Routing section <a href="#sec:RoutingSection" data-reference-type="autoref" data-reference="sec:RoutingSection">[sec:RoutingSection]</a>.</p>
 </div>
-<p><strong>Routing station:</strong> <img src="images/jsim_load_splitter.png" alt="image" /><br />
+<p><strong>Routing station:</strong> <img src="images/jsim_load_splitter.png" width="28" alt="image" /><br />
 A routing station is a dummy station, with service time equal 0, that is used to create more complex and sophisticated routing strategies by sending jobs through one or more such stations. For example, if we wanted two thirds of the incoming traffic at station Z to be randomly routed to either station A or B and the remaining third to go either to station C or D, depending on the shortest queue at the two stations, we could implement the following. Add a routing station, Y, among Z’s output stations and define random routing for the three of them (A, B, Y). Then connect Y to C and D and define Join the Shortest Queue routing to C and D.<br />
 <br />
 In the Station Parameters tab menu page, you can modify:</p>
 <div class="description*">
 <p>in this section you can specify how serviced customers should be routed to the next station they will visit in the model. For more information, see Routing section <a href="#sec:RoutingSection" data-reference-type="autoref" data-reference="sec:RoutingSection">[sec:RoutingSection]</a>.</p>
 </div>
-<p><strong>Source station:</strong> <img src="images/jsim_source.png" alt="image" /><br />
+<p><strong>Source station:</strong> <img src="images/jsim_source.png" width="25" alt="image" /><br />
 If the model comprises at least an open class, a sink and a source stations are created by default, as they are necessary for the simulation and cannot be removed<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_source_sink.png" alt="image" /></p>
+<p><img src="images/jsim_source_sink.png" width="336" alt="image" /></p>
 </div>
 <p>Open classes are characterized by an infinite stream of jobs that can enter the system. Source stations are used to introduce jobs in the model. Their service time is the interarrival time of each customer class and as such, it is defined as a parameter of the class the job belongs to. The routing strategy defines the first station a newly created job will visit. Only open class jobs can be routed from source stations.<br />
 <br />
@@ -202,20 +202,20 @@ In the Station Parameters tab menu page, you can modify:</p>
 <div class="description*">
 <p>in this section you can specify how newly created customers should be routed to the next station they will visit in the model. For more information, see Routing section <a href="#sec:RoutingSection" data-reference-type="autoref" data-reference="sec:RoutingSection">[sec:RoutingSection]</a>.</p>
 </div>
-<p><strong>Sink station:</strong> <img src="images/jsim_sink.png" alt="image" /><br />
+<p><strong>Sink station:</strong> <img src="images/jsim_sink.png" width="23" alt="image" /><br />
 Open class customers leave the system once they have received all the service the need. Sink stations are used to model customers leaving the system, as they enter the sink station but do not ever leave it. Sink stations have no parameters, only incoming connections from one or more stations, depending upon the model.</p>
-<p><strong>Class switch station:</strong> <img src="images/jsim_cs.png" alt="image" /><br />
+<p><strong>Class switch station:</strong> <img src="images/jsim_cs.png" width="26" alt="image" /><br />
 A <em>class switch</em> station allows you to define models where jobs are permitted to change class.<br />
 The <em>class switch</em> component is fully defined by the <em>class switch matrix</em>, referred as <span class="math inline">\(C\)</span>.<br />
 Let <span class="math inline">\(R = (1, \dots, r)\)</span> the set of the classes of the system, then <span class="math inline">\(C\)</span> is a <span class="math inline">\(r \times r\)</span> square matrix.<br />
 The element <span class="math inline">\(C_{i,j}\)</span>, <span class="math inline">\(i,j \leq 0\)</span>, is the probability that a job of class <span class="math inline">\(i\)</span> entering this station switches to class <span class="math inline">\(j\)</span>.<br />
 More details on <code>Class Switch</code> station properties can be found in <a href="jsimgraph.html#csjsimgraph" data-reference-type="autoref" data-reference="csjsimgraph">[csjsimgraph]</a> - <em>Class-switch station</em> of JSIM<em>graph</em>.</p>
 <p><strong>Set or change of the properties</strong><br />
-Double click on the <code>Class switch</code> icon <img src="images/jsim_cs.png" alt="image" /> to open the <code>Editing ClassSwitch Properties</code> station’s configuration dialog (see <a href="#fig:editcs" data-reference-type="autoref" data-reference="fig:editcs">[fig:editcs]</a>). There are two sections: <code>Class Switch Matrix</code> and <code>Routing Section</code>.<br />
+Double click on the <code>Class switch</code> icon <img src="images/jsim_cs.png" width="26" alt="image" /> to open the <code>Editing ClassSwitch Properties</code> station’s configuration dialog (see <a href="#fig:editcs" data-reference-type="autoref" data-reference="fig:editcs">[fig:editcs]</a>). There are two sections: <code>Class Switch Matrix</code> and <code>Routing Section</code>.<br />
 </p>
 <div class="center">
 <figure>
-<img src="images/jsim_cs_editFull_sm.png" id="fig:editcs" alt="Window for the Class switch Station configuration." />
+<img src="images/jsim_cs_editFull_sm.png" width="764" id="fig:editcs" alt="Window for the Class switch Station configuration." />
 <figcaption aria-hidden="true">Window for the <code>Class switch Station</code> configuration.</figcaption>
 </figure>
 </div>
@@ -231,14 +231,14 @@ For each class of customers, the user should select the algorithm that want to a
 - Least Utilization<br />
 - Fastest Service.<br />
 To know details about these algorithms, please refer to the <code>Routing Section</code> of <a href="jsimgraph.html#sstatlab" data-reference-type="autoref" data-reference="sstatlab">[sstatlab]</a>-<em>Source Station</em>.</p>
-<p><strong>Logger station:</strong> <img src="images/jsim_logger.png" alt="image" /><br />
+<p><strong>Logger station:</strong> <img src="images/jsim_logger.png" width="25" alt="image" /><br />
 A logging station (i.e., <em>logger</em>) reads information flowing through it and writes it to a file. In the simplest way, it is a tool to understand and debug the traffic flow moving through the interesting part(s) of the model. Place the logger station into the model, choose the parameters, and trace the data as it passes through the model.<br />
 <strong>Set or change of the properties</strong><br />
-Double click on the <code>Logger Station</code> icon <img src="images/jsim_logger.png" alt="image" /> to open the <code>Editing Logger Properties</code> station’s configuration dialog (see <a href="#fig:jsim:deditlogg" data-reference-type="autoref" data-reference="fig:jsim:deditlogg">[fig:jsim:deditlogg]</a>). There are two sections: <code>Logger Section</code> and <code>Routing Section</code>.<br />
+Double click on the <code>Logger Station</code> icon <img src="images/jsim_logger.png" width="25" alt="image" /> to open the <code>Editing Logger Properties</code> station’s configuration dialog (see <a href="#fig:jsim:deditlogg" data-reference-type="autoref" data-reference="fig:jsim:deditlogg">[fig:jsim:deditlogg]</a>). There are two sections: <code>Logger Section</code> and <code>Routing Section</code>.<br />
 </p>
 <div class="center">
 <figure>
-<img src="images/jsim_logger_editFull_sm.png" id="fig:jsim:deditlogg" alt="Window for the Logger Station configuration." />
+<img src="images/jsim_logger_editFull_sm.png" width="586" id="fig:jsim:deditlogg" alt="Window for the Logger Station configuration." />
 <figcaption aria-hidden="true">Window for the <code>Logger Station</code> configuration.</figcaption>
 </figure>
 </div>
@@ -277,17 +277,17 @@ The configuration properties of the <code>Logger Section</code> are:</p>
 <p>In this section you can define the station forking degree, i.e., the number of tasks created for each job arriving at the fork station, and its capacity, i.e., the maximum number of of jobs that can be in a fork-join section (when a join is present):<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_fork1.png" alt="image" /></p>
+<p><img src="images/jsim_fork1.png" width="409" alt="image" /></p>
 </div>
 <p><em>Forking degree:</em> it is the number of tasks that are routed on each outgoing link of the fork station. Therefore, each job is split into (forking degree)*(number of outgoing links) tasks. By default the forking degree is 1 and it can be modified using this form:<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_tasks.png" alt="image" /></p>
+<p><img src="images/jsim_tasks.png" width="413" alt="image" /></p>
 </div>
 <p><em>Capacity:</em> it is the maximum number of jobs that can be served by a fork-join section simultaneously. It makes sense only if there is a join station matching the fork one. It can be finite, in which case once the limit is reached, jobs wait in the queue of the fork station. A job is removed from the queue and serviced (i.e., split into tasks) when a job is recomposed at the matching join station and leaves it. Capacity is defined using the form below, after checking the <em>Finite capacity...</em> box:<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_blocking.png" alt="image" /></p>
+<p><img src="images/jsim_blocking.png" width="395" alt="image" /></p>
 </div>
 </section>
 <section id="sec:QueueSection" class="level4" data-number="4.2.2.2">
@@ -296,9 +296,9 @@ The configuration properties of the <code>Logger Section</code> are:</p>
 The Queue section is part of the <strong>Station Parameters</strong> definition page; it is present only for server and fork stations.</p>
 <p>The Queue section allows the specification of the queueing capacity (whether finite or infinite) and policy. Different classes may have different policies associated with them.</p>
 <div class="center">
-<p><img src="images/jsim_queue_section1.png" alt="image" /></p>
+<p><img src="images/jsim_queue_section1.png" width="346" alt="image" /></p>
 </div>
-<p><em>Capacity:</em> a station can accept any customer and let them wait in queue, in which case its capacity is considered infinite, or it can only accept a finite number of customers. In this case its capacity is finite, with a length to be specified in the form <img src="images/jsim_lenght.png" alt="image" /><br />
+<p><em>Capacity:</em> a station can accept any customer and let them wait in queue, in which case its capacity is considered infinite, or it can only accept a finite number of customers. In this case its capacity is finite, with a length to be specified in the form <img src="images/jsim_lenght.png" width="105" alt="image" /><br />
 <br />
 <em>Queue policy:</em> it is the algorithm used to decide which customer to serve next. A variety of factors can contribute to the order in which customers are served, such as arrival order, priorities associated with a class, the amount of service already provided to customers, etc.</p>
 <p>In JSIM, the main queueing disciplines are based on arrival order and priority and are as follows:</p>
@@ -323,50 +323,50 @@ The Queue section is part of the <strong>Station Parameters</strong> definition 
 <h4 data-number="4.2.2.3"><span class="header-section-number">4.2.2.3</span> Routing section</h4>
 <p><strong>How to Define the Routing Strategy</strong> The Routing section is part of the <strong>Station Parameters</strong> definition page defined for all stations, except for fork and sink stations. In the routing section, for every class defined, you may decide how the completed jobs are routed to the other devices connected to station for which the routing strategy is defined.</p>
 <div class="center">
-<p><img src="images/jsim_routing1.png" alt="image" /></p>
+<p><img src="images/jsim_routing1.png" width="356" alt="image" /></p>
 </div>
 <p>For each class, the routing algorithm to be used on the outgoing links of the station is selected from this menu:<br />
 </p>
 <div class="center">
-<p><img src="images/jsim_strategy.png" alt="image" /></p>
+<p><img src="images/jsim_strategy.png" width="189" alt="image" /></p>
 </div>
 <p>By clicking an algorithm, a brief explanation of the selected algorithm is shown and routing options can be specified,where necessary:</p>
 <div class="center">
-<p><img src="images/jsim_routing2.png" alt="image" /></p>
+<p><img src="images/jsim_routing2.png" width="384" alt="image" /></p>
 </div>
 <p>You can choose among the following algorithms (NOTE: in each of the pictures illustrating the algorithms, the blue station implements the routing strategy to the other devices):</p>
 <div class="description*">
 <p>with this strategy, jobs are routed randomly to one of the stations connected to the routing device. The outgoing links are selected with the same probability.The figure illustrates the routing strategy with 3 output links. For each link the probability to be selected is 1/3.</p>
 <div class="center">
-<p><img src="images/jsim_random.png" alt="image" /></p>
+<p><img src="images/jsim_random.png" width="168" alt="image" /></p>
 </div>
 <p>with this algorithm, jobs are cyclically routed to the outgoing links according to a circular routing. As the figure shows, the first job is sent to the top station, the second job is sent to the central station, and the third job is sent to the bottom station. The next job would be sent to the top station again, and so on.</p>
 <div class="center">
-<p><img src="images/jsim_round_robin.png" alt="image" /></p>
+<p><img src="images/jsim_round_robin.png" width="165" alt="image" /></p>
 </div>
 <p>with this algorithm, you can define the routing probability for each outgoing link.The sum of all probabilities must equal 1. If the values provided do not satisfy the constraint, JSIM automatically normalizes the values before the simulation starts.</p>
 <div class="center">
-<p><img src="images/jsim_probability.png" alt="image" /></p>
+<p><img src="images/jsim_probability.png" width="164" alt="image" /></p>
 </div>
 <p>This strategy requires that you define the probability for each output link via the panel on the bottom right of the window.</p>
 <div class="center">
-<p><img src="images/jsim_prob1.png" alt="image" /></p>
+<p><img src="images/jsim_prob1.png" width="174" alt="image" /></p>
 </div>
 <p>with this strategy, each job is routed to the device that has the smallest queue length, i.e., number of jobs waiting, at the time the job leaves the routing station. The figure shows a case where the queue lengths at the devices are 3, 2, and 1 jobs, respectively, from top to bottom. The exiting job will be routed to the bottom station, since its queue is the shortest(1 job).</p>
 <div class="center">
-<p><img src="images/jsim_Q_length.png" alt="image" /></p>
+<p><img src="images/jsim_Q_length.png" width="182" alt="image" /></p>
 </div>
 <p>with this algorithm, jobs are sent to the station where the response time for the job’s class is the smallest at the moment a job leaves the routing station.The figure shows that at the time of routing, the middle station has the smallest response time, R, so the job will be sent to it.</p>
 <div class="center">
-<p><img src="images/jsim_R_length.png" alt="image" /></p>
+<p><img src="images/jsim_R_length.png" width="203" alt="image" /></p>
 </div>
 <p>with this strategy, the destination device is chosen as the one with the smallest utilization at the time the routing is performed. In the example depicted in the picture, the top station is the least utilized, so it will receive the next job to leave the blue station.</p>
 <div class="center">
-<p><img src="images/jsim_utilization.png" alt="image" /></p>
+<p><img src="images/jsim_utilization.png" width="169" alt="image" /></p>
 </div>
 <p>with this strategy, a job is routed to the device with the smallest service time, S, for the job’s class. In the figure, the exiting job will be routed to the top station since it service time is the minimum among the three.</p>
 <div class="center">
-<p><img src="images/jsim_S_time.png" alt="image" /></p>
+<p><img src="images/jsim_S_time.png" width="188" alt="image" /></p>
 </div>
 </div>
 </section>
@@ -376,20 +376,20 @@ The Queue section is part of the <strong>Station Parameters</strong> definition 
 <p>Delay stations are infinite servers with identical service time, therefore they only need the service time distribution. The infinite number of servers provides for equal average response time for all jobs, as no job waits in queue for service.</p>
 <p>In this section, the load dependent or independent nature of the service time is also specified for each class in server stations:</p>
 <div class="center">
-<p><img src="images/jsim_service_section1.png" alt="image" /></p>
+<p><img src="images/jsim_service_section1.png" width="481" alt="image" /></p>
 </div>
 <p>The number of servers in a server station can be modified using the corresponding input area:</p>
 <div class="center">
-<p><img src="images/jsim_num_servers.png" alt="image" /></p>
+<p><img src="images/jsim_num_servers.png" width="113" alt="image" /></p>
 </div>
 <p>For each class, you must specify whether the service time is Load Dependent or Load Independent using this menu:</p>
 <div class="center">
-<p><img src="images/jsim_load.png" alt="image" /></p>
+<p><img src="images/jsim_load.png" width="109" alt="image" /></p>
 </div>
 <p>A load independent service indicates that, regardless of the number of jobs that are in the station, the system will serve all jobs following a fixed policy modelled by the chosen statistical distribution.<br />
-For each class, the Service Time Distribution is set to Exponential with average equal to 1. It can be modified by clicking the <img src="images/jsim_edit.png" alt="image" /> button and inserting all the required parameters from this window:</p>
+For each class, the Service Time Distribution is set to Exponential with average equal to 1. It can be modified by clicking the <img src="images/jsim_edit.png" width="81" alt="image" /> button and inserting all the required parameters from this window:</p>
 <div class="center">
-<p><img src="images/jsim_erlang.png" alt="image" /></p>
+<p><img src="images/jsim_erlang.png" width="320" alt="image" /></p>
 </div>
 <p>Click the drop-down menu and choose the service time distribution among the following:</p>
 <div class="itemize*">
@@ -406,15 +406,15 @@ For each class, the Service Time Distribution is set to Exponential with average
 <p>Uniform</p>
 <p>Uniform</p>
 </div>
-<p>A load dependent service time indicates that the amount of time the server spends with each customer depends upon the current number of customers in the station. A set of intervals for the number of jobs in the station is specified, either by adding one range at a time via the <img src="images/jsim_add_range.png" alt="image" /> button or by specifying the total number at once. Each range must them be specified by its lower (<code>From</code>) and upper (<code>To</code>) extremes. Each such range can be associated with different service times, as for the distribution, the mean and the coefficient of variation, or a subset thereof. To set the parameters of a Load Dependent service time, click the <img src="images/jsim_edit.png" alt="image" /> button and then specify the parameters for each added range.</p>
+<p>A load dependent service time indicates that the amount of time the server spends with each customer depends upon the current number of customers in the station. A set of intervals for the number of jobs in the station is specified, either by adding one range at a time via the <img src="images/jsim_add_range.png" width="114" alt="image" /> button or by specifying the total number at once. Each range must them be specified by its lower (<code>From</code>) and upper (<code>To</code>) extremes. Each such range can be associated with different service times, as for the distribution, the mean and the coefficient of variation, or a subset thereof. To set the parameters of a Load Dependent service time, click the <img src="images/jsim_edit.png" width="81" alt="image" /> button and then specify the parameters for each added range.</p>
 <div class="center">
-<p><img src="images/jsim_load_dipendent.png" alt="image" /></p>
+<p><img src="images/jsim_load_dipendent.png" width="364" alt="image" /></p>
 </div>
 <p>For each customer number range you must specify the following parameters:</p>
 <div class="description*">
 <p>you can choose among Deterministic, Erlang, Exponential, Gamma, Hyperexponential, Normal, Pareto, Uniform distributions.</p>
 <p>the mean value of each distribution is specified in the <em>Mean</em> form by double clicking on it. Insert a number or an arithmetic expression that will be evaluated with JFEP - Java Fast Expression Parser. For a complete list of the command supported by JFEP you can read the <em>Help</em> tab or see the JFEP web site at http://jfep.sourceforge.net/</p>
-<p>the coefficient of variation of each distribution (when C exist) can be specified by double clicking on the <em>c</em> form. For example, in the previous picture two policies are defined: From 1 to 4 jobs in the station, the server will behave according to an Erlang distribution with mean = 1 and c=0.5. For any number of jobs greater or equal to 5 in the station, the system will behave according to an Exponential distribution with mean = 1. If you want to delete a range click <img src="images/jsim_delete.png" alt="image" /></p>
+<p>the coefficient of variation of each distribution (when C exist) can be specified by double clicking on the <em>c</em> form. For example, in the previous picture two policies are defined: From 1 to 4 jobs in the station, the server will behave according to an Erlang distribution with mean = 1 and c=0.5. For any number of jobs greater or equal to 5 in the station, the system will behave according to an Exponential distribution with mean = 1. If you want to delete a range click <img src="images/jsim_delete.png" width="16" alt="image" /></p>
 </div>
 </section>
 </section>
@@ -422,25 +422,25 @@ For each class, the Service Time Distribution is set to Exponential with average
 <h3 data-number="4.2.3"><span class="header-section-number">4.2.3</span> Define Connections</h3>
 <p>The <strong>Connections</strong> tab allows you to define how stations are connected with each other. In order to create a connection from station <em>i</em> to a station <em>j</em>, check the table entry (i,j) in the connection matrix (rows identify source stations, columns identify destination stations)</p>
 <div class="center">
-<p><img src="images/jsim_connections1.png" alt="image" /></p>
+<p><img src="images/jsim_connections1.png" width="319" alt="image" /></p>
 </div>
 <p><strong>NOTE:</strong> if there are open classes in the model, the Source and Sink station automatically created by the system appear in the connection matrix. A <em>Source</em> station may have only outgoing links, a <em>Sink</em> station may have only incoming links.</p>
 <div class="center">
-<p><img src="images/jsim_sink_source_connections.png" alt="image" /></p>
+<p><img src="images/jsim_sink_source_connections.png" width="331" alt="image" /></p>
 </div>
 <p>To define a consistent model a Source station must have at least one outgoing connection and a Sink station must have an incoming connection.<br />
 <br />
-<strong>Example 1:</strong> if you want to connect station1 to station2 in this way <img src="images/jsim_es1.png" alt="image" /> you must check this box</p>
+<strong>Example 1:</strong> if you want to connect station1 to station2 in this way <img src="images/jsim_es1.png" width="300" alt="image" /> you must check this box</p>
 <div class="center">
-<p><img src="images/jsim_connection1.png" alt="image" /></p>
+<p><img src="images/jsim_connection1.png" width="199" alt="image" /></p>
 </div>
-<p><strong>Example2:</strong> if you want to connect station1 to station2 in this way <img src="images/jsim_es2.png" alt="image" /> you must check this box</p>
+<p><strong>Example2:</strong> if you want to connect station1 to station2 in this way <img src="images/jsim_es2.png" width="300" alt="image" /> you must check this box</p>
 <div class="center">
-<p><img src="images/jsim_connection2.png" alt="image" /></p>
+<p><img src="images/jsim_connection2.png" width="199" alt="image" /></p>
 </div>
-<p><strong>Example3:</strong> if you want to connect station1 to itself (with a feedback loop) <img src="images/jsim_es3.png" alt="image" /> you must check this box</p>
+<p><strong>Example3:</strong> if you want to connect station1 to itself (with a feedback loop) <img src="images/jsim_es3.png" width="150" alt="image" /> you must check this box</p>
 <div class="center">
-<p><img src="images/jsim_connection3.png" alt="image" /></p>
+<p><img src="images/jsim_connection3.png" width="199" alt="image" /></p>
 </div>
 <p><strong>NOTE:</strong> if connections among the stations are inconsistent, the system displays error-warning messages. For more information about connection errors, read ref.</p>
 </section>
@@ -448,11 +448,11 @@ For each class, the Service Time Distribution is set to Exponential with average
 <h3 data-number="4.2.4"><span class="header-section-number">4.2.4</span> Station Parameters</h3>
 <p>The <strong>Station Parameters</strong> tab allows you to define the characteristic parameters of each station. For each station, a different menu is presented depending upon the station type. Queuing, service, routing and forking, or subsets thereof, are the characteristics to be defined through a series of tabs. Default settings are provided that can be modified at the user’s need. The Sink station does not have any parameter.</p>
 <div class="center">
-<p><img src="images/jsim_station_parameters1.png" alt="image" /></p>
+<p><img src="images/jsim_station_parameters1.png" width="505" alt="image" /></p>
 </div>
 <p><strong>Example</strong> (with a server station):</p>
 <div class="center">
-<p><img src="images/jsim_sub_tabs_menu.png" alt="image" /></p>
+<p><img src="images/jsim_sub_tabs_menu.png" width="496" alt="image" /></p>
 </div>
 <p><strong>NOTE:</strong> You can find detailed information about station parameters <a href="#sec:DefineStations" data-reference-type="autoref" data-reference="sec:DefineStations">[sec:DefineStations]</a>.</p>
 </section>
@@ -460,7 +460,7 @@ For each class, the Service Time Distribution is set to Exponential with average
 <h3 data-number="4.2.5"><span class="header-section-number">4.2.5</span> Define Performance Indices</h3>
 <p>Performance Indices are selected using the <strong>Performance Indices</strong> tab.</p>
 <div class="center">
-<p><img src="images/jsim_define_indices1.png" alt="image" /></p>
+<p><img src="images/jsim_define_indices1.png" width="508" alt="image" /></p>
 </div>
 <p>You can choose any subset of indices from the list below to be plotted as the model output:</p>
 <div class="description*">
@@ -481,20 +481,20 @@ For each class, the Service Time Distribution is set to Exponential with average
 <div class="enumerate*">
 <p>Select the index you want to add to the model from this menu:</p>
 <div class="center">
-<p><img src="images/jsim_indices1.png" alt="image" /></p>
+<p><img src="images/jsim_indices1.png" width="133" alt="image" /></p>
 </div>
-<p>Click <img src="images/jsim_add_indice.png" alt="image" /> and the index will be added to the panel. Next the index parameters must be set.</p>
+<p>Click <img src="images/jsim_add_indice.png" width="132" alt="image" /> and the index will be added to the panel. Next the index parameters must be set.</p>
 <p>Select from the Class menu a single class, or All Classes, for which the index must be computed.</p>
 <div class="center">
-<p><img src="images/jsim_classes.png" alt="image" /></p>
+<p><img src="images/jsim_classes.png" width="138" alt="image" /></p>
 </div>
 <p>Select the Station for which the index must be computed from Station menu. In case of system wide indices, namely, System Throughput and System Response Time, this option is not available.</p>
 <div class="center">
-<p><img src="images/jsim_station.png" alt="image" /></p>
+<p><img src="images/jsim_station.png" width="137" alt="image" /></p>
 </div>
 <p>Double click on the values to modify the default values for the Confidence Interval size of the solution and for the Max Relative Error of the greatest sample error, if you want more/less accurate results.</p>
 <div class="center">
-<p><img src="images/jsim_err_conf.png" alt="image" /></p>
+<p><img src="images/jsim_err_conf.png" width="274" alt="image" /></p>
 </div>
 <p>Repeat these steps for all the indices you want to include in the model output.</p>
 </div>
@@ -504,11 +504,11 @@ For each class, the Service Time Distribution is set to Exponential with average
 <h3 data-number="4.2.6"><span class="header-section-number">4.2.6</span> Reference Stations</h3>
 <p>The <strong>Reference Stations</strong> tab allows you to specify the Reference Station for each customer class. For each customer class, a reference station must be specified in order to compute system throughput for that class. For open classes, there is only one possible reference station, that is, the Source station. Such an association is done by the system automatically each time an open class is created and cannot be modified.</p>
 <div class="center">
-<p><img src="images/jsim_open_reference.png" alt="image" /></p>
+<p><img src="images/jsim_open_reference.png" width="327" alt="image" /></p>
 </div>
 <p>For each closed class, any of the existing stations can be selected using the scroll menu below</p>
 <div class="center">
-<p><img src="images/jsim_closed_reference.png" alt="image" /></p>
+<p><img src="images/jsim_closed_reference.png" width="317" alt="image" /></p>
 </div>
 <p><strong>NOTE:</strong> if a reference station is missing for any of the classes, an error message is returned when the simulation will start.</p>
 </section>
@@ -516,30 +516,30 @@ For each class, the Service Time Distribution is set to Exponential with average
 <h3 data-number="4.2.7"><span class="header-section-number">4.2.7</span> Finite Capacity Regions</h3>
 <p>The <strong>Finite Capacity Regions</strong> tab allows you to define Finite Capacity Regions in the model. Finite Capacity Regions can either be added one at a time by clicking the <em>Add Region</em> button or all at once by selecting the desired number in the <em>Regions</em> selector.</p>
 <div class="center">
-<p><img src="images/jsim_add_fcr.png" alt="image" /></p>
+<p><img src="images/jsim_add_fcr.png" width="151" alt="image" /></p>
 </div>
 <p>When a new region is created, two new sub areas devoted to the parameters of the region, namely the stations involved and class properties when in the region, appear on the screen on the right.</p>
 <div class="center">
-<p><img src="images/jsim_fcr_bottom.png" alt="image" /></p>
+<p><img src="images/jsim_fcr_bottom.png" width="469" alt="image" /></p>
 </div>
 <p>For each region, define first the capacity (infinite by default). If the check in the Infinity box is removed, the desidered number can be input in the Capacity field.</p>
 <div class="center">
-<p><img src="images/jsim_fcr_selection.png" alt="image" /></p>
+<p><img src="images/jsim_fcr_selection.png" width="234" alt="image" /></p>
 </div>
 <p>Then for each region define which stations are part of that region. Stations are added in alphabetical order on their names. If the model has more than one station, a drop-down menu from the station name allows you to change the station to add.</p>
 <div class="center">
-<p><img src="images/jsim_station_selection.png" alt="image" /></p>
+<p><img src="images/jsim_station_selection.png" width="245" alt="image" /></p>
 </div>
 <p>Finally, in the bottom right panel, you can define class specific properties for the Finite Capacity Region selected. Region capacity for that class (finite or infinite -the default value) and the dropping characteristic (true or false) in case the capacity is exceeded are defined here.</p>
 <div class="center">
-<p><img src="images/jsim_class_selection.png" alt="image" /></p>
+<p><img src="images/jsim_class_selection.png" width="244" alt="image" /></p>
 </div>
 </section>
 <section id="sec:DefineSimulationParameters" class="level3" data-number="4.2.8">
 <h3 data-number="4.2.8"><span class="header-section-number">4.2.8</span> Define Simulation Parameters</h3>
 <p>The Simulation Parameters and Initial State of the model are defined using the <strong>Simulation</strong> tab.</p>
 <div class="center">
-<p><img src="images/jsim_sim_tabs.png" alt="image" /></p>
+<p><img src="images/jsim_sim_tabs.png" width="474" alt="image" /></p>
 </div>
 <div class="description*">
 <p>In the top section of this windows you can edit general simulation parameters.</p>
@@ -559,24 +559,24 @@ For each class, the Service Time Distribution is set to Exponential with average
 </div>
 <p><strong>Initial state:</strong> The initial state is the model situation at time 0, typically described by the number of customers present in each station at the beginning of the simulation. For closed classes, all customers are allocated by default to their reference station. This arrangement can be modified as long as the total number of jobs remains the one defined in the Classes (<a href="#sec:jsim:DefineClasses" data-reference-type="autoref" data-reference="sec:jsim:DefineClasses">[sec:jsim:DefineClasses]</a>) tab. For open classes, it is possible to preload each station with any desired number of customers. The following table represents an example of the initial state of a model with three stations and two classes.</p>
 <div class="center">
-<p><img src="images/jsim_bottom_section.png" alt="image" /></p>
+<p><img src="images/jsim_bottom_section.png" width="333" alt="image" /></p>
 </div>
 </section>
 <section id="sec:DefineWhatIfAnalysis" class="level3" data-number="4.2.9">
 <h3 data-number="4.2.9"><span class="header-section-number">4.2.9</span> Define what if analysis</h3>
 <p>The parameters of a what-if analysis are defined using the <strong>What-if-analysis</strong> tab.</p>
 <div class="center">
-<p><img src="images/jsim_whatif_tab.png" alt="image" /></p>
+<p><img src="images/jsim_whatif_tab.png" width="185" alt="image" /></p>
 </div>
 <p>A What-If Analysis consists of a series of simulations in which one or more parameters are varied over a specified range. This allows the observation of system behavior under a spectrum of conditions, unlike the single JSIM simulation run where the system is observed under a specific set of configuration parameters. By default the what-if-analysis is not enabled. It must be activated explicitly and its parameters defined. <strong>Activating the What-If Analysis</strong><br />
 After completing the definition of the model and selecting the <strong>What-if analysis</strong> tab, check the Enable what-if analysis checkbox to activate it.</p>
 <div class="center">
-<p><img src="images/jsim_enable_box.png" alt="image" /></p>
+<p><img src="images/jsim_enable_box.png" width="423" alt="image" /></p>
 </div>
 <p><strong>Selecting the What-If Analysis Parameter</strong><br />
 After enabling the what-if analysis, it is possible to select the parameter to control the series of simulation runs using the menu below:</p>
 <div class="center">
-<p><img src="images/jsim_type_selection.png" alt="image" /></p>
+<p><img src="images/jsim_type_selection.png" width="484" alt="image" /></p>
 </div>
 <p>When you select a what-if analysis parameter, the bottom section of the window will change depending upon the parameter. In the right portion a description is provided of the selected parameter and of the impact of its variation. In the left portion the details of the parameter range (From and To fields) and the number of executions (Steps) on the range are provided. The set of modifiable parameters depends upon the number and type of classes in the model:</p>
 <div class="itemize*">
@@ -585,31 +585,31 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 </div>
 <p><em>Number of Customers (only for models with closed classes)</em> JSIM repeats the simulation changing the number of jobs in each run, starting from the number inserted in the <em>From N</em> field, to the value inserted in the <em>To N</em> field. The simulation is repeated <em>Steps (no. of exec.)</em> number of times.</p>
 <div class="center">
-<p><img src="images/jsim_customers.png" alt="image" /></p>
+<p><img src="images/jsim_customers.png" width="369" alt="image" /></p>
 </div>
 <p>In the figure above a what-if analysis is planned on a single class model. The initial value of the number of customers is not modifiable from this window, as it is part of the <strong>Classes</strong> tab. The final value is specified in the field <em>To N</em>. In this case, with a final value of 20 and 6 Steps, simulations are run for 10, 12, 14, 16, 18 and 20 customers, respectively. Only the customer number in the class selected in the <em>Class</em> (Chiusa, in the picture) will be changed. The remaining classes will keep their initial number of customers. The simulator makes sure that the sum of the percentages of customers in various classes add up to 1, as shown in the <em>Population mix</em> table on the bottom of the window. If the <em>all-classes</em> option is selected, the overall population is increased while keeping the relative proportion of jobs in the various classes constant. Because the number of customers in each class can only be an integer number, only the population vectors with integer components can be considered. Therefore, the actual number of executions may be smaller than the one specified.<br />
 <br />
 <em>Population Mix: (only for models with two closed classes)</em> The population mix describes the way the population is divided between the two class, i.e., the percentage of customers in each class over the total population. Because of the complexity of the underlying modelling, this type of analysis is possible only for models with two closed classes. Mixed class models can be analyzed too, as long as there are two closed classes. Only the closed classes will be considered.</p>
 <div class="center">
-<p><img src="images/jsim_popmix.png" alt="image" /></p>
+<p><img src="images/jsim_popmix.png" width="257" alt="image" /></p>
 </div>
 <p>In order to allow for a complete analysis of the population mix, in this case the initial value of the percentage of customers in one of the two classes, the one selected through the <strong>Class</strong> field, can be modified. Its default value is the ratio of the class population to the total population of closed customers, defined in the <strong>Class</strong> tab. Both the final and the initial <em>beta</em> are numbers on the range [0-1].<br />
 <br />
 <em>Arrival Rate: (only if there are open classes)</em> Arrival rate is the frequency at which jobs arrive at a station during a period of time. Similarly to the number of customers, the arrival rate can be changed for one specific open class or for all the open classes in the model. If a single class is selected, the final arrival rate and the number of steps must be specified. The initial arrival rate is specified in the Arrival Rate section of the <em>Classes</em> tab and it is not modifiable here. If the arrival rate is to be changed for all classes, the final value is expressed as a percentage, which is applied to all classes.</p>
 <div class="center">
-<p><img src="images/jsim_ex1.png" alt="image" /></p>
+<p><img src="images/jsim_ex1.png" width="272" alt="image" /></p>
 </div>
 <p>The figure above shows the settings for a what-if analysis on the arrival rate of all the open classes. The <em>To</em> field is seto to 150%, which means that for each class the final arrival rate will be one and a half times the initial value. 10 runs will be exectued with equally spaced (in percentage) intermediate values.<br />
 <br />
 <em>Service time (for all types of classes)</em> Service Time is the time required by a customer class at each visit at a station. In this case, besides the final value and the number of runs to be executed, the station and the customer class (or all the classes) whose service time will be varied must be specified.</p>
 <div class="center">
-<p><img src="images/jsim_ex2_service_time.png" alt="image" /></p>
+<p><img src="images/jsim_ex2_service_time.png" width="235" alt="image" /></p>
 </div>
 <p>The figure above shows the settings for a what-if analysis of the service time of class Class1 at station Server1. The service time distribution will not change. Only its average will be modified to span the range defined by the initial value (specified in the <strong>Station Parameters</strong> tab) and the final value specified here in the <em>To</em> field. If the <em>All classes</em> option is selected, the range of service time to explore is expressed in percentage, starting from the initial value specified at model definition (100%). The station where the service time change is applied must be specified.<br />
 <br />
 <em>Seed (for all types of classes)</em></p>
 <div class="center">
-<p><img src="images/jsim_sedd.png" alt="image" /></p>
+<p><img src="images/jsim_sedd.png" width="235" alt="image" /></p>
 </div>
 <p>Unlike the previous cases, where the analysis is performed for a range of values of one of the model parameters in order to investigate the system behavior under a variety of conditions, a what-if analysis on the seed aims at evaluating the sensitivity of the simulation engine to numerical conditions, in particular to the initial value fed to the pseudo-random number generator, i.e., the seed. The Simulation engine uses a pseudo-random number generator to generate the sequence of values used in each execution. By changing the seed, a different sequence of values is produced, thus leading to different numerical results. The first value is the one defined in the <strong>Simulation Parameters</strong> tab. In this panel, the number of executions is specified and the simulation engine generates as many pseudo-random seeds to be used in the executions.</p>
 </section>
@@ -618,11 +618,11 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 <h2 data-number="4.3"><span class="header-section-number">4.3</span> Import in JMVA</h2>
 <p>After creating a simulation model, you can export it to the analytic solver component of the JMT suite, namely JMVA. In the Action menu, click <em>Export to MVA</em>.</p>
 <div class="center">
-<p><img src="images/jsim_import_to_JMVA.png" alt="image" /></p>
+<p><img src="images/jsim_import_to_JMVA.png" width="375" alt="image" /></p>
 </div>
 <p>If there are errors in the model, i.e., conditions not allowed in models with analytical solution, a dialog window with information about such errors appears (See <a href="#sec:ErrorAndWarningMessages" data-reference-type="autoref" data-reference="sec:ErrorAndWarningMessages">[sec:ErrorAndWarningMessages]</a>). If you want to continue with the analytical solution, you must corret the errors. When the model satisfies all the constraints for analytical solution, a JMVA window appears on the screen and the model can be solved with JMVA.</p>
 <div class="center">
-<p><img src="images/jsim_jmva.png" alt="image" /></p>
+<p><img src="images/jsim_jmva.png" width="450" alt="image" /></p>
 </div>
 <p>Refer to JMVA user’s guide (<a href="jmva.html#cha:jmva" data-reference-type="autoref" data-reference="cha:jmva">[cha:jmva]</a>) for specific help on JMVA functionalities.</p>
 </section>
@@ -630,9 +630,9 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 <h2 data-number="4.4"><span class="header-section-number">4.4</span> Modify default parameters</h2>
 <p>The simulator default settings as for Class, Station, Simulation, and Finite Capacity Region parameters, may be changed using the <code>Define</code> menu in the menu bar. Click the <code>Default parameters</code></p>
 <div class="center">
-<p><img src="images/jsim_define1.png" alt="image" /></p>
+<p><img src="images/jsim_define1.png" width="406" alt="image" /></p>
 </div>
-<p>or the <img src="images/jsim_define2.png" alt="image" /> <em>Define default values of model parameters</em> button. In JSIM all parameters have predefined, or default, values. Such values can be change to suit the user’s most common modelling activities. Defaults can be modified for the following sections:</p>
+<p>or the <img src="images/jsim_define2.png" width="25" alt="image" /> <em>Define default values of model parameters</em> button. In JSIM all parameters have predefined, or default, values. Such values can be change to suit the user’s most common modelling activities. Defaults can be modified for the following sections:</p>
 <div class="itemize*">
 <p><code>Class Parameters</code></p>
 <p><code>Station Parameters</code></p>
@@ -641,7 +641,7 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 </div>
 <p><strong>Class Parameters</strong> These settings define the default class parameters used when a new class is created. For detailed information about classes, see <a href="#sec:jsim:DefineClasses" data-reference-type="autoref" data-reference="sec:jsim:DefineClasses">[sec:jsim:DefineClasses]</a>.</p>
 <div class="center">
-<p><img src="images/jsim_Class_Parameters.png" alt="image" /></p>
+<p><img src="images/jsim_Class_Parameters.png" width="294" alt="image" /></p>
 </div>
 <p><em>Name:</em> the default name for each newly created class of customers is <em>Class</em>, followed by a progressive integer, starting from 1, indicating how many classes you have created so far. It can be reset to any alphanumerical string, which will be followed by the same numbering scheme.<br />
 <br />
@@ -655,7 +655,7 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 <br />
 <strong>Station Parameters</strong> These settings are general parameters for every type of station. For a detailed description of station types, see <a href="#sec:DefineStations" data-reference-type="autoref" data-reference="sec:DefineStations">[sec:DefineStations]</a></p>
 <div class="center">
-<p><img src="images/jsim_Station_parameters.png" alt="image" /></p>
+<p><img src="images/jsim_Station_parameters.png" width="323" alt="image" /></p>
 </div>
 <p><em>Name:</em> the default name of each newly created station is <code>Station</code> followed by an increasing integer, starting from 1, indicating how many stations have been created so far. It can be reset to any alphanumerical string, which will be followed by the same numbering scheme.<br />
 <br />
@@ -683,7 +683,7 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 <br />
 </p>
 <div class="center">
-<p><embed src="images/jsim_Simulation_parameters.pdf.png" /></p>
+<p><embed src="images/jsim_Simulation_parameters.pdf.png" width="388" /></p>
 </div>
 <p><code>Confidence Interval Measure:</code> this parameter is set by default at 99%, a commonly used value as it provides a good trade-off between results accuracy and simulation time; larger values will lead to more accurate results at the expenses of an increase in the time the simulation takes to complete, smaller values will achieve the opposite effect.<br />
 <br />
@@ -717,9 +717,9 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 </section>
 <section id="sec:ModifyTheCurrentModel" class="level2" data-number="4.5">
 <h2 data-number="4.5"><span class="header-section-number">4.5</span> Modify the Current Model</h2>
-<p>After creating a model and possibly running a simulation, you can go back to the model and modify it. To modify the current model parameters after a simulation, close the simulation windows with the <img src="images/jsim_exit_simulation.png" alt="image" /> button and select the tab of the feature you wish to modify. No constraints on the order apply in this case, since all the model parameters are already defined. If no simulation was run, simply select the tab of interest.</p>
+<p>After creating a model and possibly running a simulation, you can go back to the model and modify it. To modify the current model parameters after a simulation, close the simulation windows with the <img src="images/jsim_exit_simulation.png" width="24" alt="image" /> button and select the tab of the feature you wish to modify. No constraints on the order apply in this case, since all the model parameters are already defined. If no simulation was run, simply select the tab of interest.</p>
 <div class="center">
-<p><img src="images/jsim_tabs_list_complete.png" alt="image" /></p>
+<p><img src="images/jsim_tabs_list_complete.png" width="432" alt="image" /></p>
 </div>
 <p>Parameters are changed the same way they were set when creating the model the first time <a href="#sec:jsim:DefiningANewModel" data-reference-type="autoref" data-reference="sec:jsim:DefiningANewModel">[sec:jsim:DefiningANewModel]</a>.</p>
 </section>
@@ -727,32 +727,32 @@ After enabling the what-if analysis, it is possible to select the parameter to c
 <h2 data-number="4.6"><span class="header-section-number">4.6</span> Error and warning messages</h2>
 <p>When you start the simulation, JSIM analyzes the model and if there are errors or inconsistencies, a diagnostic window will pop up, describing the problems found.</p>
 <div class="center">
-<p><img src="images/jsim_error_window.png" alt="image" /></p>
+<p><img src="images/jsim_error_window.png" width="443" alt="image" /></p>
 </div>
 <p>In what follows, a list of common problems and the respective solutions are presented:</p>
 <div class="itemize*">
-<p><img src="images/jsim_1.png" alt="image" /><br />
+<p><img src="images/jsim_1.png" width="255" alt="image" /><br />
 This error occurs when the station (source or join) has not outgoing, or forward, links to any other station in the model. Only Sink stations do not have forward links. To see how to connect two stations, see <a href="#sec:DefineConnections" data-reference-type="autoref" data-reference="sec:DefineConnections">[sec:DefineConnections]</a>.</p>
-<p><img src="images/jsim_2.png" alt="image" /><br />
+<p><img src="images/jsim_2.png" width="233" alt="image" /><br />
 Each sink station must have at least an incoming, or backward, link from other stations, for open class jobs to be able to leave the system. Only the Source station does not have a backward link. To see how to connect stations, see <a href="#sec:DefineConnections" data-reference-type="autoref" data-reference="sec:DefineConnections">[sec:DefineConnections]</a>.</p>
-<p><img src="images/jsim_3.png" alt="image" /><br />
+<p><img src="images/jsim_3.png" width="286" alt="image" /><br />
 For each class you must define a Reference Station that is used to compute the performance indices for the class. To see how to define a reference station, see <a href="#sec:ReferenceStations" data-reference-type="autoref" data-reference="sec:ReferenceStations">[sec:ReferenceStations]</a>.</p>
-<p><img src="images/jsim_4.png" alt="image" /><br />
+<p><img src="images/jsim_4.png" width="270" alt="image" /><br />
 This error occurs when you try to start the simulation but no performance index is defined. Performance indices are defined through <a href="#sec:DefinePerformanceIndices" data-reference-type="autoref" data-reference="sec:DefinePerformanceIndices">[sec:DefinePerformanceIndices]</a>.</p>
-<p><img src="images/jsim_5.png" alt="image" /><br />
-<img src="images/jsim_9.png" alt="image" /><br />
+<p><img src="images/jsim_5.png" width="206" alt="image" /><br />
+<img src="images/jsim_9.png" width="181" alt="image" /><br />
 Fork and Join stations should be inserted together in the model. If you have inserted only one of the two stations, when the simulation is run JSIM will show a diagnostic message. Having a Fork without a Join is possible, although it may lead the system to saturate quickly, hence the Warning message. Having a Join without a Fork is a mistake, hence the Error message. The missing station must be added with the corresponding links, see subsection <a href="#sec:DefineStations" data-reference-type="autoref" data-reference="sec:DefineStations">[sec:DefineStations]</a> and subsection <a href="#sec:DefineConnections" data-reference-type="autoref" data-reference="sec:DefineConnections">[sec:DefineConnections]</a> respectively.</p>
-<p><img src="images/jsim_6.png" alt="image" /><br />
+<p><img src="images/jsim_6.png" width="189" alt="image" /><br />
 Customer classes are a mandatory parameter of a model. If you forget to define any, the simulator will raise an error. Add classes as described in <a href="#sec:jsim:DefineClasses" data-reference-type="autoref" data-reference="sec:jsim:DefineClasses">[sec:jsim:DefineClasses]</a>.</p>
-<p><img src="images/jsim_10.png" alt="image" /><br />
+<p><img src="images/jsim_10.png" width="382" alt="image" /><br />
 In the definition of the model output, the same index has been added more than once for the same station and class. Multiple occurrences must be removed, see subsection <a href="#sec:DefinePerformanceIndices" data-reference-type="autoref" data-reference="sec:DefinePerformanceIndices">[sec:DefinePerformanceIndices]</a>.</p>
-<p><img src="images/jsim_11.png" alt="image" /><br />
+<p><img src="images/jsim_11.png" width="403" alt="image" /><br />
 Customers of closed classes keep circulating in the system. They may not visit a Sink station or a station that is connected on the outgoing link only to the Sink, since this would cause them to leave the system. The station connections must be changed, see <a href="#sec:DefineConnections" data-reference-type="autoref" data-reference="sec:DefineConnections">[sec:DefineConnections]</a>.</p>
-<p><img src="images/jsim_12.png" alt="image" /><br />
+<p><img src="images/jsim_12.png" width="315" alt="image" /><br />
 When exporting a JSIM model to JMVA, a few constraints apply as for the admissible routing strategies. Round Robin routing is not implemented in JMVA, so it will be automatically transformed into Random, if you click the <em>Continue</em> button. Otherwise, you can change it as described in subsetion <a href="#sec:StationParameters" data-reference-type="autoref" data-reference="sec:StationParameters">[sec:StationParameters]</a>.</p>
-<p><img src="images/jsim_13.png" alt="image" /><br />
+<p><img src="images/jsim_13.png" width="350" alt="image" /><br />
 When exporting a JSIM model to JMVA, a few constraints apply as for the admissible service time distributions. A FCFS station must have exponentially distributed service time with the same mean for all the classes of customers that visit the station. If you click the <em>Continue</em> button, the station service time is reset to the default value, the same for all classes. Otherwise, you can change it as described in <a href="#sec:StationParameters" data-reference-type="autoref" data-reference="sec:StationParameters">[sec:StationParameters]</a>.</p>
-<p><img src="images/jsim_14.png" alt="image" /><br />
+<p><img src="images/jsim_14.png" width="336" alt="image" /><br />
 When you add a new performance index, the station for which it is defined must be specified, otherwise the error message above appears. Specify the missing station as described in subsection <a href="#sec:DefinePerformanceIndices" data-reference-type="autoref" data-reference="sec:DefinePerformanceIndices">[sec:DefinePerformanceIndices]</a>.</p>
 </div>
 </section>
@@ -760,7 +760,7 @@ When you add a new performance index, the station for which it is defined must b
 <h2 data-number="4.7"><span class="header-section-number">4.7</span> Simulation Results</h2>
 <p>When a simulation terminates successfully, performance indices are plotted on tabbed windows, as illustrated below.</p>
 <div class="center">
-<p><img src="images/jsim_sim_window.png" alt="image" /></p>
+<p><img src="images/jsim_sim_window.png" width="520" alt="image" /></p>
 </div>
 <p>In each window, results for all the stations for which the performance index is specified are listed. Numerical values and graphs are given. Successful results are indicated by a checkmark sign on a green bullet. In case of errors or of early termination, a cross on a red bullet indicates that the results obtained are not within the requested confidence interval. In case of syntactically correct components that make no sense from a modelling point of view, e.g., a station that is never visited by any customer, a question mark on a yellow bullet indicates that the simulator could not compute the index for lack of measurements. Values are available for:</p>
 <div class="itemize*">
@@ -775,17 +775,17 @@ When you add a new performance index, the station for which it is defined must b
 </section>
 <section id="sec:StartSimulation" class="level2" data-number="4.8">
 <h2 data-number="4.8"><span class="header-section-number">4.8</span> Start Simulation</h2>
-<p>When a model is complete and the Simulation Parameters have been defined, you can start the simulation clicking the <img src="images/jsim_start2.png" alt="image" /> button or selecting <em>Start</em> Simulation from the Simulation menu</p>
+<p>When a model is complete and the Simulation Parameters have been defined, you can start the simulation clicking the <img src="images/jsim_start2.png" width="21" alt="image" /> button or selecting <em>Start</em> Simulation from the Simulation menu</p>
 <div class="center">
-<p><img src="images/jsim_start1.png" alt="image" /></p>
+<p><img src="images/jsim_start1.png" width="412" alt="image" /></p>
 </div>
 <p>If there are errors and/or potentially critical conditions, error and/or warning messages will appear, see <a href="#sec:ErrorAndWarningMessages" data-reference-type="autoref" data-reference="sec:ErrorAndWarningMessages">[sec:ErrorAndWarningMessages]</a>. In case of errors, the simulation may not start and errors must be corrected. In case of warnings, you can still start the simulation but the results may not be consistent. If another simulation was executed before the current one, JSIM will warn you that previous simulation results will be overwritten if you continue. Click Yes if you do not care about previous results, click No if you wish to save previous results first and then restart the simulation.</p>
 <div class="center">
-<p><img src="images/jsim_confirm.png" alt="image" /></p>
+<p><img src="images/jsim_confirm.png" width="408" alt="image" /></p>
 </div>
 <p>After the simulation has started, the results window appears, with partial values. In particular, for each performance index and for each station the index has been selected, the current number of analyzed samples, the current average value and the graph of the latter are constantly updated. The graph plots in blue the current average value estimated by the simulator and in red the confidence intervals. Confidence intervals appear in the graph when the simulator has gather sufficient samples to compute a reasonably accurate confidence interval: note that the number of samples required for the confidence intervals to appear is not constant and depends also on other factors such as the degree of fluctuation of the average value estimate.</p>
 <div class="center">
-<p><img src="images/jsim_running.png" alt="image" /></p>
+<p><img src="images/jsim_running.png" width="520" alt="image" /></p>
 </div>
 <p>An hourglass indicates that the computation of that index is not finished yet. A check mark in a green bullet indicates that the computation of that index has successfully terminated. In this case, the minimum and maximum average are reported as well. At the bottom of the result window are the simulation control buttons, namely the pause button (double bar), the start button (right pointing triangle), and the stop button (square).The status bar indicates the percentage of simulation executed so far, both graphically and numerically.</p>
 </section>
